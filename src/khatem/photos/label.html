@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khatem labelling</title>
+<style>
+  :root { --ink: #1f1f22; --muted: #66666d; --line: #dddcd8; --bg: #f5f4f0; --card: #fff; --accent: #1f5f8b; --pick: #b3261e; --warn: #9a5b00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline;
+           padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 16px; }
+  #counts, #left-count { color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(340px, 44%) 1fr; gap: 16px; padding: 16px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  #left { position: sticky; top: 58px; max-height: calc(100vh - 74px); overflow: auto; }
+  #frame { overflow: auto; max-height: 62vh; border-radius: 6px; background: #ebeae6; text-align: center; }
+  #stage { position: relative; display: inline-block; vertical-align: top; cursor: crosshair; user-select: none; }
+  #stage img { display: block; width: 100%; }
+  #overlay, #marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #overlay { overflow: visible; }
+  #overlay polygon, #overlay polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+  #overlay .halo { stroke: #fff; stroke-width: 5; opacity: .85; }
+  #overlay .open { stroke-width: 3; }
+  .dot { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--pick); border: 2px solid #fff; }
+  .num { position: absolute; transform: translate(-3px, -105%); padding: 0 5px; border-radius: 3px; color: #fff; font: 600 12px/1.4 system-ui, sans-serif; }
+  #howto { margin-top: 6px; }
+  #howto button, #zoom { font: inherit; font-size: 12px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 5px; background: #fbfbfa; cursor: pointer; }
+  #patchbox { display: none; gap: 10px; align-items: center; margin-top: 8px; }
+  #patchbox.on { display: flex; }
+  #patch { width: 160px; height: 160px; object-fit: contain; border-radius: 4px; background: #ebeae6; }
+  #title { margin: 10px 0 2px; font-weight: 600; overflow-wrap: anywhere; }
+  #title a { color: var(--accent); }
+  #byline, .hint { color: var(--muted); font-size: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 12px; background: #faf9f7; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  #items .chip.open { border-color: var(--pick); color: var(--pick); font-weight: 600; }
+  label.row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  label.row input[type=text] { flex: 1; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
+  #bcount { min-height: 18px; color: var(--muted); font-size: 12px; }
+  #bcount.full { color: var(--warn); font-weight: 600; }
+  #picked { min-height: 28px; }
+  #picked .chip { border-color: var(--pick); color: var(--pick); }
+  #actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  #actions button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fbfbfa; cursor: pointer; }
+  #actions button[data-act=library] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  #actions button:disabled { opacity: .45; cursor: not-allowed; }
+  kbd { font: 11px ui-monospace, monospace; padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; opacity: .7; }
+  #rule { margin-top: 8px; color: var(--muted); font-size: 12px; }
+  #msg { min-height: 20px; margin-top: 6px; color: var(--pick); }
+  h2 { font-size: 14px; margin: 4px 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  figure { margin: 0; padding: 3px; border: 2px solid transparent; border-radius: 6px; cursor: pointer; background: #fff; }
+  figure:hover { border-color: var(--line); }
+  figure.on { border-color: var(--pick); }
+  figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
+  figcaption { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+  #filters select, #filters input[type=search] { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; }
+  #stars label { margin-right: 6px; white-space: nowrap; }
+  #first { margin: 0 0 8px; font-size: 12px; color: var(--accent); }
+  #suggestions { margin-bottom: 14px; }
+  footer { padding: 4px 16px 18px; color: var(--muted); font-size: 12px; }
+  #done { display: none; padding: 40px; text-align: center; font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Khatem labelling</h1>
+  <span id="left-count"></span>
+  <span id="counts"></span>
+</header>
+<div id="done" class="panel">Every photo in the queue has a label. Thank you.</div>
+<main id="app">
+  <section id="left" class="panel">
+    <div id="frame"><div id="stage"><img id="photo" alt="The photo to label"><svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none"></svg><div id="marks"></div></div></div>
+    <div id="howto" class="hint">Click the four corners of one pattern; a fifth click starts a new frame. <kbd>Esc</kbd> clears it.
+      <button id="zoom" type="button">Zoom <kbd>Z</kbd></button></div>
+    <div id="patchbox"><img id="patch" alt="The framed pattern, straightened"><span class="hint">The framed pattern, straightened: what the app will see.</span></div>
+    <div id="title"></div>
+    <div id="byline"></div>
+    <div id="items-hint" class="hint">Items on this photo (click one to relabel it):</div>
+    <div id="items" class="chips"></div>
+    <div id="cats" class="chips" title="Click a category to use it as the building"></div>
+    <label class="row">Building <input type="text" id="building" list="buildings" placeholder="One name for every photo of this building"></label>
+    <datalist id="buildings"></datalist>
+    <div id="bcount"></div>
+    <div class="row">Material
+      <label><input type="radio" name="material" value="tile" checked> tile</label>
+      <label><input type="radio" name="material" value="other"> other</label>
+    </div>
+    <div class="hint">Selected patterns (click a thumbnail to add or remove it):</div>
+    <div id="picked" class="chips"></div>
+    <div id="actions">
+      <button data-act="library" disabled>In the library <kbd>Enter</kbd></button>
+      <button data-act="not_in_library">Not in the library <kbd>N</kbd></button>
+      <button data-act="unsure">Unsure <kbd>U</kbd></button>
+      <button data-act="skipitem" disabled>Skip this item <kbd>D</kbd></button>
+      <button data-act="nopattern">No pattern on this photo <kbd>X</kbd></button>
+      <button data-act="next">Next photo <kbd>S</kbd></button>
+      <button data-act="back" disabled>Back <kbd>B</kbd></button>
+    </div>
+    <div id="rule">Frame one pattern: at least one full repeat, sharp, and an answer you would bet on. Otherwise skip it.</div>
+    <div id="msg" role="status"></div>
+  </section>
+  <section class="panel">
+    <div id="suggestions">
+      <h2>Suggestions <span id="sstate" class="hint"></span> <span class="hint">· from an off-the-shelf model (DINOv2), never from Khatem's own network</span></h2>
+      <div id="sgrid" class="grid"></div>
+    </div>
+    <h2>Library <span id="shown" class="hint"></span></h2>
+    <div id="filters">
+      <span id="stars" title="Patterns with all the ticked star points"></span>
+      <select id="sym"><option value="">any symmetry</option></select>
+      <select id="region"><option value="">any region</option></select>
+      <input type="search" id="q" placeholder="search titles">
+    </div>
+    <div id="first"></div>
+    <div id="lgrid" class="grid"></div>
+  </section>
+</main>
+<footer>Drawings and pattern records: Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0.
+Photos: Wikimedia Commons, each with its author and licence on its page.</footer>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const CAP = 12;  // items from one building that the split keeps
+const NAMES = { library: "in the library", not_in_library: "not in the library", no_pattern: "no pattern", unsure: "unsure", skip: "skipped" };
+const COLOURS = { library: "#1f5f8b", not_in_library: "#9a5b00", no_pattern: "#66666d", unsure: "#66666d", skip: "#8d8d8d" };
+const S = { queue: [], lib: [], byId: {}, figs: {}, labels: [], picked: new Set(), cur: null, history: [],
+            corners: [], item: null, rank: null, stored: [], zoom: false, busy: false, seq: 0, frameSeq: 0, patchUrl: null };
+const NOISE = /^(CC[- ]|GFDL|PD[- ]|Public domain|Self-published|Files? |Uploaded|Taken with|Photo(graph)?s? (by|of|taken)|Pages |Media |Images? |Quality images|Valued|Featured|Wiki Loves|Licen|Supported by|Created with|Retouched|Panoram|Unidentified|Uncategori|Zellij|Zellige|Tiles|Tilework|Mosaic|Islamic|Moorish|Geometric|Ornament|Interior|Detail|Architectur|Ceramic|Azulejo|Arabesque)/i;
+const PLACE = /(Palace|Mosque|Madras|Medersa|Alhambra|Dar |Riad|Kasbah|Mausoleum|Tomb|Zaou|Zawiya|Synagogue|Church|Cathedral|Museum|Hammam|Fountain|Bab |Gate|Fondouk|Funduq|Citadel|Qasr|Alc[aá]zar|Minaret|Hall of|House of|Saadian|Bou Inania|Attarine|Ben Youssef)/i;
+const KINDS = /\b\w+s (in|of) (the )?[A-Z]/;  // "Riads in Morocco": a kind of building, not one building
+const KIND_WORDS = "Palace|Mosque|Madrasa|Medersa|Mausoleum|Tomb|Zaouia|Zawiya|Synagogue|Church|Cathedral|Museum|Hammam|Fountain|Gate|Fondouk|Kasbah|Riad|Alcazar|Alcázar|Minaret";
+const PHRASE = new RegExp("(?:[A-Z][\\p{L}'’-]+ ){1,3}(?:" + KIND_WORDS + ")\\b|(?:" + KIND_WORDS + "|Dar|Bab) (?:of |de |du |el |al |al-|el-)?(?:[A-Z][\\p{L}'’-]* ?){1,3}", "u");  // a lone capital too: "Mohammed V"
+
+async function api(url, options) {
+  const r = await fetch(url, options);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+  return data;
+}
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  Object.assign(e, props || {});
+  for (const k of kids) e.append(k);
+  return e;
+}
+function svg(tag, attrs) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+function msg(text) { $("msg").textContent = text || ""; }
+function building(c) {  // a guess from the categories and the title, when the library's records name no building
+  const hit = (c.categories || []).find((x) => !NOISE.test(x) && !KINDS.test(x) && PLACE.test(x));
+  if (hit) return hit;
+  const m = c.title.replace(/^File:/, "").replace(/\.\w+$/, "").match(PHRASE);
+  return m ? m[0].trim() : "";  // empty rather than a wrong guess: the building decides the side of the split
+}
+const itemsOf = (photo) => S.labels.filter((r) => r.photo === photo).sort((a, b) => a.item - b.item);
+const labelOf = (photo, item) => S.labels.find((r) => r.photo === photo && r.item === item);
+function nextItem(photo) {
+  const its = itemsOf(photo);
+  return its.length ? Math.max(...its.map((r) => r.item)) + 1 : 0;
+}
+function ordered(cs) {  // as the server stores them: clockwise on screen, from the corner with the smallest x + y
+  const cx = cs.reduce((s, p) => s + p[0], 0) / cs.length, cy = cs.reduce((s, p) => s + p[1], 0) / cs.length;
+  const pts = [...cs].sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  let start = 0;
+  pts.forEach((p, i) => { if (p[0] + p[1] < pts[start][0] + pts[start][1]) start = i; });
+  return pts.slice(start).concat(pts.slice(0, start));
+}
+const points = (cs) => cs.map((p) => p[0] + "," + p[1]).join(" ");
+const pct = (p) => "left:" + (p[0] * 100) + "%;top:" + (p[1] * 100) + "%";
+
+function fit() {  // the whole photo in view; Zoom doubles it
+  const img = $("photo"), stage = $("stage");
+  if (!img.complete || !img.naturalWidth) return;
+  stage.style.width = "100%";
+  const r = img.getBoundingClientRect();  // as shown, so upright whatever its EXIF orientation
+  const w = Math.min($("frame").clientWidth, window.innerHeight * 0.6 * r.width / r.height);
+  stage.style.width = Math.floor(S.zoom ? 2 * w : w) + "px";
+}
+function zoom() { S.zoom = !S.zoom; fit(); }
+
+function drawOverlay() {
+  const shapes = [], marks = [];
+  for (const r of itemsOf(S.cur.id)) {
+    if (!r.corners) continue;
+    const open = r.item === S.item, colour = open ? "#b3261e" : COLOURS[r.status];
+    const line = { points: points(r.corners), stroke: colour };
+    if (open) line.class = "open";
+    if (r.status === "skip") line["stroke-dasharray"] = "6 4";
+    shapes.push(svg("polygon", { points: points(r.corners), class: "halo" }), svg("polygon", line));
+    marks.push(el("span", { className: "num", textContent: String(r.item), style: pct(r.corners[0]) + ";background:" + colour }));
+  }
+  if (S.item === null && S.corners.length) {
+    const cs = S.corners.length === 4 ? ordered(S.corners) : S.corners, tag = cs.length === 4 ? "polygon" : "polyline";
+    if (cs.length > 1) shapes.push(svg(tag, { points: points(cs), class: "halo" }), svg(tag, { points: points(cs), stroke: "#b3261e" }));
+    for (const p of S.corners) marks.push(el("span", { className: "dot", style: pct(p) }));
+  }
+  $("overlay").replaceChildren(...shapes);
+  $("marks").replaceChildren(...marks);
+}
+function drawItems() {
+  const its = itemsOf(S.cur.id);
+  $("items").replaceChildren(...its.map((r) => {
+    const text = [String(r.item), r.corners ? "" : "whole photo", NAMES[r.status], r.patterns.join(", ")].filter(Boolean).join(" · ");
+    const chip = el("span", { className: "chip" + (r.item === S.item ? " open" : ""), textContent: text, title: "Reopen this item to relabel it" });
+    chip.addEventListener("click", () => openItem(r.item));
+    return chip;
+  }));
+  $("items-hint").style.display = its.length ? "" : "none";
+  document.querySelector("[data-act=nopattern]").disabled = its.length > 0;
+  document.querySelector("[data-act=skipitem]").disabled = S.item === null;
+  document.querySelector("[data-act=back]").disabled = S.history.length === 0;
+  drawOverlay();
+}
+function thumb(id, caption) {
+  const p = S.byId[id];
+  const f = el("figure", { title: p ? p.id + "  " + p.title : id });
+  f.dataset.id = id;
+  f.append(el("img", { src: "/" + (p ? p.thumb : ""), loading: "lazy", alt: p ? p.title : id }), el("figcaption", { textContent: caption }));
+  f.addEventListener("click", () => toggle(id));
+  return f;
+}
+function toggle(id) {
+  if (S.picked.has(id)) S.picked.delete(id); else S.picked.add(id);
+  drawPicked();
+}
+function drawPicked() {
+  $("picked").replaceChildren(...[...S.picked].map((id) => {
+    const c = el("span", { className: "chip", textContent: id + " ×", title: "Remove" });
+    c.addEventListener("click", () => toggle(id));
+    return c;
+  }));
+  document.querySelectorAll("figure").forEach((f) => f.classList.toggle("on", S.picked.has(f.dataset.id)));
+  document.querySelector("[data-act=library]").disabled = S.picked.size === 0;
+}
+function drawCounts() {
+  const n = {};
+  for (const r of S.labels) n[r.status] = (n[r.status] || 0) + 1;
+  $("counts").textContent = "Items: " + Object.keys(NAMES).map((k) => (n[k] || 0) + " " + NAMES[k]).join(" · ");
+  $("left-count").textContent = S.queue.length + " photos to label";
+}
+function drawBuildings() {
+  const names = [...new Set(S.labels.map((r) => r.building).filter(Boolean))].sort();
+  $("buildings").replaceChildren(...names.map((n) => el("option", { value: n })));
+}
+let countTimer = null;
+function refreshCount() {  // "n of 12 in the library from this building", however its name is spelt
+  clearTimeout(countTimer);
+  countTimer = setTimeout(async () => {
+    const name = $("building").value.trim();
+    if (!name) { $("bcount").textContent = ""; $("bcount").classList.remove("full"); return; }
+    const r = await api("/api/building?name=" + encodeURIComponent(name)).catch(() => null);
+    if (!r || $("building").value.trim() !== name) return;
+    const full = r.items >= CAP;
+    $("bcount").textContent = r.items + " of " + CAP + " in the library from this building" + (full ? ": more from it will be left out" : "");
+    $("bcount").classList.toggle("full", full);
+  }, 250);
+}
+function setMaterial(m) {
+  const box = document.querySelector("input[name=material][value=" + (m === "other" ? "other" : "tile") + "]");
+  box.checked = true;
+}
+function setPatch(url) {
+  if (S.patchUrl) URL.revokeObjectURL(S.patchUrl);
+  S.patchUrl = url;
+  $("patchbox").classList.toggle("on", !!url);
+  if (url) $("patch").src = url; else $("patch").removeAttribute("src");
+}
+function drawSuggestions(sug, where) {
+  $("sstate").textContent = sug.length ? where : (where === "on the frame" ? "no matches" : "none stored for this photo yet");
+  $("sgrid").replaceChildren(...sug.map(([id], i) => thumb(id, (i + 1) + ". " + id)));
+  drawPicked();
+}
+async function frameChanged() {  // the patch and the suggestions follow the frame
+  const seq = ++S.frameSeq, c = S.cur;
+  if (S.corners.length !== 4) { setPatch(null); drawSuggestions(S.stored, "on the whole photo"); return; }
+  const cs = ordered(S.corners);
+  $("sstate").textContent = "Finding matches…";
+  $("sgrid").replaceChildren();
+  fetch("/api/patch/" + encodeURIComponent(c.id) + "?c=" + cs.flat().join(",")).then(async (r) => {
+    if (seq !== S.frameSeq) return;
+    if (!r.ok) {
+      const e = await r.json().catch(() => ({}));
+      if (seq === S.frameSeq) { setPatch(null); msg(e.error || "HTTP " + r.status); }
+      return;
+    }
+    const url = URL.createObjectURL(await r.blob());
+    if (seq === S.frameSeq) setPatch(url); else URL.revokeObjectURL(url);
+  }).catch((e) => { if (seq === S.frameSeq) msg(e.message); });
+  try {
+    const sug = await api("/api/suggest", { method: "POST", headers: { "Content-Type": "application/json" },
+                                           body: JSON.stringify({ photo: c.id, corners: cs }) });
+    if (seq === S.frameSeq) drawSuggestions(sug, "on the frame");
+  } catch (e) {
+    if (seq === S.frameSeq) $("sstate").textContent = "on the frame: " + e.message;
+  }
+}
+function orderLibrary() {  // the library's own place records first: this building, this city, this region, the rest
+  const tiers = (S.rank && S.rank.tiers) || {};
+  const tier = (p) => (p.id in tiers ? tiers[p.id] : 3);
+  const order = S.lib.map((p, i) => [tier(p), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  $("lgrid").replaceChildren(...order.map((p) => S.figs[p.id]));
+  const n = [0, 0, 0];
+  for (const id in tiers) n[tiers[id]]++;
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const b = (S.rank && S.rank.building) || [], parts = [];
+  if (n[0]) parts.push((b[0] || "this building") + (b.length > 1 ? " +" + (b.length - 1) : "") + " (" + n[0] + ")");
+  if (n[1]) parts.push(S.rank.places.map(cap).join(", ") + " (" + n[1] + ")");
+  if (n[2]) parts.push(S.rank.regions.join(", ") + " (" + n[2] + ")");
+  $("first").textContent = parts.length ? "First: " + parts.join(" · ") : "";
+  filterLibrary();
+}
+async function show(c) {
+  S.cur = c; S.corners = []; S.item = null; S.picked.clear(); S.rank = null; S.stored = []; S.zoom = false;
+  S.frameSeq++; setPatch(null); msg("");
+  if (!c) { $("app").style.display = "none"; $("done").style.display = "block"; return; }
+  $("app").style.display = ""; $("done").style.display = "none";
+  $("stage").style.width = "100%";
+  $("photo").src = "/photo/" + encodeURIComponent(c.id);
+  const a = el("a", { href: c.page || "#", target: "_blank", rel: "noopener", textContent: c.title.replace(/^File:/, "") });
+  $("title").replaceChildren(a);
+  $("byline").textContent = [c.artist && "by " + c.artist, c.licence].filter(Boolean).join(" · ");
+  $("cats").replaceChildren(...(c.categories || []).map((name) => {
+    const chip = el("span", { className: "chip", textContent: name });
+    chip.addEventListener("click", () => { $("building").value = name; refreshCount(); });
+    return chip;
+  }));
+  const named = itemsOf(c.id).filter((r) => r.building).pop();
+  $("building").value = named ? named.building : "";
+  setMaterial(named ? named.material : "tile");
+  drawItems(); drawPicked();
+  $("sstate").textContent = ""; $("sgrid").replaceChildren(); $("first").textContent = "";
+  const seq = ++S.seq;
+  const [rank, sug] = await Promise.all([api("/api/place/" + encodeURIComponent(c.id)).catch(() => null),
+                                         api("/api/suggest/" + encodeURIComponent(c.id)).catch(() => [])]);
+  if (seq !== S.seq) return;
+  S.rank = rank; S.stored = sug;
+  if (!named && !$("building").value) $("building").value = (rank && rank.building[0]) || building(c);
+  orderLibrary(); refreshCount();
+  if (S.corners.length !== 4) drawSuggestions(S.stored, "on the whole photo");
+}
+function openItem(item) {
+  const r = labelOf(S.cur.id, item);
+  if (!r) return;
+  S.item = item; S.corners = r.corners ? r.corners.map((p) => [...p]) : [];
+  S.picked = new Set(r.patterns);
+  if (r.building) $("building").value = r.building;
+  setMaterial(r.material);
+  msg(""); drawItems(); drawPicked(); frameChanged(); refreshCount();
+}
+function clearFrame() {
+  if (!S.cur) return;
+  if (S.item !== null) S.picked.clear();
+  S.item = null; S.corners = []; msg("");
+  drawItems(); drawPicked(); frameChanged();
+}
+function fields(status) {
+  return { photo: S.cur.id, status, patterns: status === "library" ? [...S.picked] : [],
+           material: document.querySelector("input[name=material]:checked").value, building: $("building").value.trim() };
+}
+async function post(body) {  // one save at a time
+  if (S.busy) return null;
+  S.busy = true;
+  try {
+    const rec = await api("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const i = S.labels.findIndex((r) => r.photo === rec.photo && r.item === rec.item);
+    if (i >= 0) S.labels[i] = rec; else S.labels.push(rec);
+    S.queue = S.queue.filter((q) => q.id !== rec.photo);  // a photo with any label leaves the queue
+    drawCounts(); drawBuildings(); refreshCount();
+    return rec;
+  } catch (e) { msg(e.message); return null; } finally { S.busy = false; }
+}
+async function save(status) {  // Enter, N, U: the frame as the next free item, the reopened item, or the whole photo
+  const c = S.cur;
+  if (!c) return;
+  if (status === "library" && S.picked.size === 0) { msg("Select at least one pattern first."); return; }
+  let item, corners;
+  if (S.item !== null) { item = S.item; corners = (labelOf(c.id, S.item) || {}).corners || null; }
+  else if (S.corners.length === 4) { item = nextItem(c.id); corners = ordered(S.corners); }
+  else if (S.corners.length) { msg("Place all four corners first, or press Esc to clear them."); return; }
+  else if (!itemsOf(c.id).length) { item = 0; corners = null; }
+  else { msg("Frame the next pattern first: click its four corners. S opens the next photo."); return; }
+  const rec = await post({ ...fields(status), item, corners });
+  if (!rec || S.cur !== c) return;
+  S.item = null; S.corners = []; S.picked.clear();
+  drawItems(); drawPicked(); frameChanged();
+  msg("Saved item " + rec.item + ": " + NAMES[rec.status] + ".");
+}
+async function skipItem() {  // D: the open item becomes "skip"
+  const c = S.cur;
+  if (!c || S.item === null) { msg("D skips an item: open it from its chip first."); return; }
+  const r = labelOf(c.id, S.item);
+  const rec = await post({ ...fields("skip"), item: S.item, corners: r ? r.corners : null });
+  if (!rec || S.cur !== c) return;
+  S.item = null; S.corners = []; S.picked.clear();
+  drawItems(); drawPicked(); frameChanged();
+  msg("Item " + rec.item + " skipped.");
+}
+async function noPattern() {  // X: only for a photo with nothing saved, then the next photo
+  const c = S.cur;
+  if (!c) return;
+  if (itemsOf(c.id).length) { msg("This photo already has items. S opens the next photo."); return; }
+  const rec = await post({ ...fields("no_pattern"), item: 0, corners: null });
+  if (rec && S.cur === c) { S.history.push(c); show(S.queue.find((q) => q.id !== c.id)); }
+}
+async function nextPhoto() {  // S: a photo with nothing saved is skipped first
+  const c = S.cur;
+  if (!c) return;
+  if (!itemsOf(c.id).length && !(await post({ ...fields("skip"), item: 0, corners: null }))) return;
+  if (S.cur !== c) return;
+  S.history.push(c);
+  show(S.queue.find((q) => q.id !== c.id));
+}
+function back() { if (S.history.length) show(S.history.pop()); }
+
+function filterLibrary() {
+  const stars = [...document.querySelectorAll("#stars input:checked")].map((i) => +i.value);
+  const sym = $("sym").value, region = $("region").value, q = $("q").value.trim().toLowerCase();
+  let shown = 0;
+  for (const p of S.lib) {
+    const ok = stars.every((s) => p.stars.includes(s)) && (!sym || p.symmetry === sym)
+      && (!region || p.regions.includes(region)) && (!q || (p.title + " " + p.id).toLowerCase().includes(q));
+    S.figs[p.id].style.display = ok ? "" : "none";
+    shown += ok;
+  }
+  $("shown").textContent = shown + " of " + S.lib.length;
+}
+function buildLibrary() {
+  const uniq = (xs) => [...new Set(xs)].sort((a, b) => (typeof a === "number" ? a - b : String(a).localeCompare(String(b))));
+  $("stars").replaceChildren("stars:", ...uniq(S.lib.flatMap((p) => p.stars)).map((s) => {
+    const box = el("input", { type: "checkbox", value: s });
+    box.addEventListener("change", () => { box.blur(); filterLibrary(); });
+    return el("label", {}, box, " " + s);
+  }));
+  for (const s of uniq(S.lib.map((p) => p.symmetry))) $("sym").append(el("option", { value: s, textContent: s || "(none recorded)" }));
+  for (const r of uniq(S.lib.flatMap((p) => p.regions))) $("region").append(el("option", { value: r, textContent: r }));
+  ["sym", "region", "q"].forEach((id) => $(id).addEventListener("input", filterLibrary));
+  $("lgrid").replaceChildren(...S.lib.map((p) => (S.figs[p.id] = thumb(p.id, p.title))));
+  filterLibrary();
+}
+
+$("stage").addEventListener("click", (e) => {
+  if (!S.cur) return;
+  const r = $("stage").getBoundingClientRect();
+  const p = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map((v) => Math.min(1, Math.max(0, +v.toFixed(4))));
+  if (S.item !== null) { S.item = null; S.picked.clear(); S.corners = []; drawPicked(); }  // a new frame, not the reopened item
+  else if (S.corners.length === 4) S.corners = [];
+  S.corners.push(p);
+  msg(""); drawItems();
+  if (S.corners.length === 1 || S.corners.length === 4) frameChanged();
+});
+const ACTS = { library: () => save("library"), not_in_library: () => save("not_in_library"), unsure: () => save("unsure"),
+               skipitem: skipItem, nopattern: noPattern, next: nextPhoto, back };
+document.querySelectorAll("#actions button").forEach((b) => b.addEventListener("click", () => { b.blur(); ACTS[b.dataset.act](); }));
+document.querySelectorAll("input[name=material]").forEach((b) => b.addEventListener("change", () => b.blur()));
+$("zoom").addEventListener("click", () => { $("zoom").blur(); zoom(); });
+$("building").addEventListener("input", refreshCount);
+$("photo").addEventListener("load", fit);
+window.addEventListener("resize", fit);
+document.addEventListener("keydown", (e) => {
+  if (e.repeat) return;  // a key held down must not label the next photos unseen
+  const t = e.target.tagName;
+  if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const keys = { Enter: ACTS.library, n: ACTS.not_in_library, u: ACTS.unsure, d: skipItem, x: noPattern, s: nextPhoto, b: back,
+                 z: zoom, Escape: clearFrame };
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (keys[k]) { e.preventDefault(); keys[k](); }
+});
+(async () => {
+  try {
+    [S.lib, S.labels, S.queue] = await Promise.all([api("/api/library"), api("/api/labels"), api("/api/queue")]);
+  } catch (e) { msg("Could not load: " + e.message); return; }
+  S.lib.forEach((p) => (S.byId[p.id] = p));
+  buildLibrary(); drawCounts(); drawBuildings(); show(S.queue[0]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+ "cities": {
+  "Tipasa": [36.59, 2.45], "Timgad": [35.48, 6.47], "Djémila": [36.32, 5.74], "M'rikeb Thala": [35.83, 7.17], "Cherchell": [36.61, 2.19], "Tlemcen": [34.88, -1.32],
+  "Pompeii": [40.75, 14.49], "Acholla": [35.08, 11.02], "Corinth": [37.91, 22.88], "Nea Paphos": [34.76, 32.41], "Zahrani": [33.50, 35.34], "Trieste": [45.65, 13.77], "Volubilis": [34.07, -5.55], "Ampurias": [42.13, 3.12],
+  "Khirbat al-Mafjar": [31.88, 35.46], "Jerusalem": [31.78, 35.23], "Cairo": [30.04, 31.24], "Qus": [25.91, 32.76], "Aleppo": [36.20, 37.15],
+  "Portugal": [39.50, -8.00], "Seville": [37.39, -5.99], "Córdoba": [37.88, -4.78], "Granada": [37.18, -3.60], "Valencia": [39.47, -0.38], "Marrakesh": [31.63, -7.98], "Fez": [34.03, -5.00],
+  "Palermo": [38.11, 13.35], "Sicily": [37.60, 14.15], "Rome": [41.89, 12.49], "Pisa": [43.72, 10.40], "Venice": [45.43, 12.34], "Gubbio": [43.35, 12.58],
+  "Konya": [37.87, 32.48], "Tokat": [40.31, 36.55], "Sivas": [39.75, 37.02], "Malatya": [38.35, 38.31], "Dunaysir": [37.19, 40.59],
+  "Samarra": [34.20, 43.87], "Mosul": [36.34, 43.13], "Irbil": [36.19, 44.01],
+  "Takht-i Sulaiman": [36.60, 47.24], "Kharraqan": [35.84, 49.00], "Sultaniya": [36.43, 48.80], "Varamin": [35.32, 51.65], "Isfahan": [32.65, 51.67], "Shiraz": [29.59, 52.58], "Damghan": [36.17, 54.34], "Nishapur": [36.21, 58.80], "Mashhad": [36.29, 59.61], "Taybad": [34.74, 60.78],
+  "Herat": [34.35, 62.20], "Jam": [34.40, 64.52], "Balkh": [36.76, 66.90], "Khiva": [41.38, 60.36], "Bukhara": [39.77, 64.42], "Samarkand": [39.65, 66.98], "Shakhrisabz": [39.06, 66.83], "Uzgen": [40.77, 73.30],
+  "Lahore": [31.55, 74.34], "Jaisalmer": [26.92, 70.91], "Jodhpur": [26.30, 73.02], "Agra": [27.18, 78.01], "Fatehpur Sikri": [27.09, 77.66], "Delhi": [28.61, 77.21]
+ },
+ "patterns": [
+  {"key": "khatem", "name": "The khatem star", "id": "data191/ROMAN31", "across": 5.2,
+   "lead": "590 patterns contain this star. These are four Roman floors in Algeria, then the earliest well-dated record I found in twelve countries, plus Fez. The drawing is the floor at M'rikeb Thala.",
+   "stops": [
+    ["Tipasa", "R", "Roman era", 0, "Floor mosaic"], ["Timgad", "R", "Roman era", 0, "Floor mosaic, also recorded in Gloucester, England"], ["Djémila", "R", "Roman era", 0, "Floor mosaic"], ["M'rikeb Thala", "R", "Roman era", 0, "Floor mosaic"],
+    ["Balkh", "I", "800–850", 825, "No Gunbad mosque"], ["Uzgen", "I", "1012–13", 1012, "Tomb of Nasr ibn Ali"], ["Damghan", "I", "1026–29", 1027, "Minaret"], ["Cairo", "I", "1138–46", 1142, "Mausoleum of Sayyida Nafisa"], ["Tlemcen", "I", "12th century", 1150, "Great Mosque"],
+    ["Konya", "I", "1155", 1155, "Alaeddin Mosque, pulpit"], ["Sicily", "C", "1125–95", 1160, "Wooden panel, town not given"], ["Valencia", "I", "1199", 1199, "Qur'an"], ["Aleppo", "I", "1223", 1223, "Zahiriyya madrasa"], ["Delhi", "I", "1236", 1236, "Dargah of Qutb Sahib"], ["Mosul", "I", "1239", 1239, "Imam Yahya mosque, above the door"],
+    ["Marrakesh", "I", "1256", 1256, "Leather book binding"], ["Fez", "I", "1271", 1271, "Seffarine madrasa"]]},
+  {"key": "star-cross", "name": "Star and cross", "id": "data13/F15", "across": 5,
+   "lead": "Khatem tiles with crosses in the gaps. It was in a house in Samarra in the 800s, and it is in the royal chapel in Palermo. Jay Bonner reads its early spread, east and west, as a sign that Baghdad was the centre.",
+   "stops": [
+    ["Samarra", "I", "800–900", 850, "House 3, room 16, excavated by Herzfeld"], ["Palermo", "C", "1132–40", 1136, "Cappella Palatina, dated from another record of the chapel"], ["Varamin", "I", "1261–62", 1261, "Shrine of an imamzada"], ["Takht-i Sulaiman", "I", "1270–80", 1275, "Star and cross tiles"], ["Fatehpur Sikri", "I", "1571", 1571, "Raja Birbal's house"], ["Cairo", "I", "18th century", 1750, "Bayt al-Shalabi, ceiling"],
+    ["Nishapur", "I", "No date given", null, "Carved stucco"]]},
+  {"key": "long-hexagons", "name": "Squares and long hexagons", "id": "data6/I91", "across": 5,
+   "lead": "The most widely recorded pattern of the set. Romans laid it in what are now five countries, and it was in the Umayyad palace near Jericho by 743.",
+   "stops": [
+    ["Pompeii", "R", "Roman era", 0, "Floor mosaic"], ["Acholla", "R", "Roman era", 0, "Floor mosaic"], ["Corinth", "R", "Roman era", 0, "Floor mosaic"], ["Nea Paphos", "R", "Roman era", 0, "Floor mosaic"], ["Zahrani", "R", "Roman era", 0, "Floor mosaic"],
+    ["Khirbat al-Mafjar", "I", "724–43", 733, "Umayyad palace"], ["Cairo", "I", "876–79", 877, "Mosque of Ibn Tulun"], ["Portugal", "C", "15th century", 1450, "Town not given"], ["Fatehpur Sikri", "I", "1571", 1571, "Raja Birbal's house"], ["Agra", "I", "No date given", null, "Drawing"], ["Jodhpur", "I", "No date given", null, "Window of a merchant's house"]]},
+  {"key": "hexagons-triangles", "name": "Hexagons and triangles", "id": "data136/F3636", "across": 4.2,
+   "lead": "Simple enough to be invented twice, so a match proves little. It is on a Roman floor at Volubilis and in Ibn Tulun's mosque in Cairo.",
+   "stops": [
+    ["Trieste", "R", "Roman era", 0, "Floor mosaic"], ["Volubilis", "R", "Roman era", 0, "Floor mosaic"], ["Cairo", "I", "876–79", 877, "Mosque of Ibn Tulun"], ["Tokat", "I", "1295", 1295, "Building not named"], ["Shiraz", "I", "1527", 1527, "Manuscript"], ["Taybad", "I", "No date given", null, "Tomb of Zayn al-Din"]]},
+  {"key": "twelve", "name": "Woven twelve-point stars", "id": "data18/W85", "across": 6.4,
+   "lead": "First dated on a tomb tower in Iran, then in Cairo. It is also in the Alhambra and in the Saadian Tombs in Marrakesh.",
+   "stops": [
+    ["Kharraqan", "I", "1067–68", 1067, "Eastern tomb tower"], ["Cairo", "I", "1279–1304", 1291, "Salar and Sanjar complex, Qalawun complex"], ["Sultaniya", "I", "1305–13", 1309, "Mausoleum of Öljaitü"], ["Granada", "I", "1232–1417", 1325, "Alhambra, Mexuar"],
+    ["Marrakesh", "I", "No date given", null, "Saadian Tombs"], ["Aleppo", "I", "No date given", null, "Junblat House"], ["Herat", "I", "No date given", null, "Friday Mosque"], ["Shakhrisabz", "I", "No date given", null, "Kok Gumbaz mosque"]]},
+  {"key": "six", "name": "Woven six-point stars", "id": "data10/P018", "across": 7,
+   "lead": "Recorded in Jerusalem, Irbil, Dunaysir, Aleppo and Cairo between 1187 and 1298, and on the floor of the Baptistery in Pisa.",
+   "stops": [
+    ["Pisa", "C", "12th century", 1150, "Baptistery, mosaic floor"], ["Jerusalem", "I", "1187", 1187, "Al-Aqsa mosque, pulpit"], ["Irbil", "I", "1190", 1190, "Mudhafaria minaret"], ["Dunaysir", "I", "1200", 1200, "Great Mosque, mihrab"], ["Aleppo", "I", "1217 and 1223", 1217, "Zahiriyya madrasa"], ["Cairo", "I", "1298", 1298, "Tomb of Zayn al-Din Yusuf, window"],
+    ["Seville", "I", "No date given", null, "Alcázar"], ["Sivas", "I", "No date given", null, "Şifaiye madrasa"]]},
+  {"key": "petals", "name": "Khatem with petals", "id": "data10/P042", "across": 6,
+   "lead": "Bourgoin published it in 1879. A master craftsman in Marrakesh drew it too, and it is in the Alhambra.",
+   "stops": [
+    ["Malatya", "I", "12th century", 1150, "Hotem Dede"], ["Cairo", "I", "1284 and 1474", 1284, "Qalawun complex, al-Azhar"], ["Granada", "I", "1232–1417", 1325, "Alhambra, Mirador de Lindaraja"], ["Fatehpur Sikri", "I", "1581", 1581, "Tomb of Salim Chishti"], ["Khiva", "I", "1830–39", 1835, "Tosh-Hovli palace"],
+    ["Córdoba", "I", "No date given", null, "Great Mosque"], ["Isfahan", "I", "No date given", null, "Tomb of Baba Qasem"], ["Marrakesh", "I", "No date given", null, "Dar Beida, drawn by maâlem Moulay Hamed"]]},
+  {"key": "palermo", "name": "The Palermo chapel", "id": "data4/P112T", "across": 6.6,
+   "lead": "On a mosaic in a Christian king's chapel in Palermo, dated 1132–40. A mosque in Upper Egypt has the same pattern in 1156.",
+   "stops": [["Palermo", "C", "1132–40", 1136, "Cappella Palatina, mosaic"], ["Qus", "I", "1156", 1156, "Al-Amri mosque"], ["Cairo", "I", "No date given", null, "Sketchbook by James Wild"]]},
+  {"key": "bands", "name": "Khatem in woven bands", "id": "data15/CM066B", "across": 7,
+   "lead": "The khatem tied together by crossing bands. It is in Balkh in the 800s, and on a painted wall in Gubbio, in Umbria, in the 1300s.",
+   "stops": [
+    ["Balkh", "I", "800–850", 825, "No Gunbad mosque"], ["Jam", "I", "1190", 1190, "Minaret"], ["Cairo", "I", "1295–1303", 1299, "Madrasa of al-Nasir Muhammad"], ["Gubbio", "C", "14th century", 1350, "Palazzo Pretorio, painted wall"], ["Mashhad", "I", "1418", 1418, "Gowhar Shad mosque"], ["Agra", "I", "1573 and 1626", 1573, "Agra Fort, tomb of Itimad-ud-Daula"], ["Samarkand", "I", "1619–36", 1627, "Sher-Dor madrasa"], ["Lahore", "I", "1631", 1631, "Lahore Fort"],
+    ["Seville", "I", "No date given", null, "Glazed tile"], ["Aleppo", "I", "No date given", null, "Junblat House"], ["Isfahan", "I", "No date given", null, "Imamzada Darbi Islam"], ["Jaisalmer", "I", "No date given", null, "Merchant's house"]]},
+  {"key": "venice", "name": "Woven hexagons", "id": "data5/J30K", "across": 5,
+   "lead": "Recorded in Samarra in the 800s and on the marble floor of St Mark's in Venice.",
+   "stops": [["Samarra", "I", "800–900", 850, "Piece now in a Berlin museum"], ["Venice", "C", "11th–17th century", 1350, "St Mark's, marble floor"]]},
+  {"key": "diamonds", "name": "Squares on their points", "id": "data5/J30C", "across": 4.6,
+   "lead": "A Roman floor on the Catalan coast, a tomb in Bukhara, and church floors in Rome.",
+   "stops": [["Ampurias", "R", "Roman era", 0, "Floor mosaic"], ["Bukhara", "I", "No date given", null, "Tomb of Ismail Samani"], ["Rome", "C", "No date given", null, "Santa Maria in Cosmedin, Santa Maria Maggiore"]]},
+  {"key": "turning", "name": "Turning squares", "id": "data145/D257B", "across": 6,
+   "lead": "A Roman floor in Algeria and the Bahia Palace in Marrakesh, with nothing recorded in the centuries between. This data can't say whether one led to the other.",
+   "stops": [["Cherchell", "R", "Roman era", 0, "Floor mosaic"], ["Marrakesh", "I", "19th century", 1850, "Bahia Palace"]]}
+ ]
+}

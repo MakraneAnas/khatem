@@ -1,0 +1,70 @@
+# Khatem
+
+Khatem is a web app for your phone. You photograph a geometric pattern on a wall, mostly zellige, and Khatem shows which of the 1,335 known Mediterranean patterns look most like it. You pick the right one. Khatem then shows where else, and when, that pattern is recorded, and gives you its exact drawing to recolour and export. It all runs in the browser, so the photo never leaves the phone.
+
+The design is in [docs/superpowers/specs/2026-12-09-khatem-design.md](docs/superpowers/specs/2026-12-09-khatem-design.md) and the build plans in [docs/superpowers/plans/](docs/superpowers/plans/). The research behind it, with its data and the first network, is in [research/](research/README.md).
+
+## Setup
+
+Windows, Python 3.12 and an NVIDIA graphics card. From the repository root, in PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install --upgrade pip
+.\.venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python -m pip install -e ".[dev]"
+.\.venv\Scripts\python -m pytest
+```
+
+`requirements.lock` lists the exact versions used. Tests marked `gpu` need the graphics card; tests marked `net` need the internet and are skipped unless you ask for them with `-m net`.
+
+## Commands
+
+Plans 1 and 1b, in order. Everything they make goes to `data/` and `runs/`, which stay out of git. Run the Commons commands in PowerShell: Git Bash can garble the accent in "Alcázar".
+
+```powershell
+.\.venv\Scripts\python -m khatem.maps                         # training maps for the 1,335 patterns
+.\.venv\Scripts\python -m khatem.train --minutes 180 --name long-3h   # training, logged in MLflow
+.\.venv\Scripts\mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
+.\.venv\Scripts\python -m khatem.library                      # thumbnails and the browsing index
+.\.venv\Scripts\python -m khatem.photos.commons collect --category Zellij --depth 2
+# the second pass: tile photos of documented buildings
+.\.venv\Scripts\python -m khatem.photos.commons collect --depth 0 --category "Bou Inania Madrasa, Fes" --category "Main courtyard of the Bou Inania Madrasa, Fes" --category "Prayer hall of the Bou Inania Madrasa, Fes" --category "Lateral chambers of the Bou Inania Madrasa, Fes" --category "Mihrab of the Bou Inania Madrasa, Fes" --category "Main entrance of the Bou Inania Madrasa, Fes" --category "Vestibule of the Bou Inania Madrasa, Fes" --category "Azulejos in the Alcázar of Seville" --category "Azulejos alicatados in the Alcázar of Seville"
+.\.venv\Scripts\python -m khatem.photos.commons collect --depth 1 --category "Mausoleum of Moulay Ismail" --category "Zellij in Meknes" --category "Azulejos in the Alhambra" --category "Zellij in Fez"
+.\.venv\Scripts\python -m khatem.photos.commons download      # openly licensed photos, with author and licence; never prints or paintings
+.\.venv\Scripts\python -m khatem.photos.commons mark          # near-duplicates and unusable photos among those on disk; fetches nothing
+.\.venv\Scripts\python -m khatem.baseline refs                # the off-the-shelf model's references
+.\.venv\Scripts\python -m khatem.baseline suggest             # its 20 suggestions for each photo
+.\.venv\Scripts\python -m khatem.photos.label_server --port 8766   # the labelling page, http://localhost:8766
+.\.venv\Scripts\python -m khatem.photos.split                 # the photo set: items, split by building
+.\.venv\Scripts\python -m khatem.evaluate run --model runs/long-3h/ident.pt --side validation
+.\.venv\Scripts\python -m khatem.evaluate table "runs/eval/*-validation.json"
+```
+
+The label server also takes `--photos DIR` (default `data/photos`: the candidates, the photos and `labels.jsonl`) and `--library DIR` (default `data/library`: the thumbnails and the index).
+
+On the labelling page, a test item is a frame: click the four corners of one pattern, in any order. The page shows the frame straightened, keeping its own proportions, which is what gets scored. One photo can hold several items. Without a frame, a label covers the whole photo, as item 0. Click an item's chip to relabel it.
+
+| Key | Action |
+|---|---|
+| Enter | In the library, with the patterns picked |
+| N | Not in the library |
+| U | Unsure |
+| D | Skip the item opened from its chip |
+| X | No pattern on this photo (only while it has no items) |
+| S | Next photo |
+| B | Back to the photo before |
+| Z | Zoom the photo |
+| Esc | Clear the frame |
+
+`split` and `evaluate` work on these items. The last label of each item wins. At most three items share one list of patterns, and at most twelve come from one building, its library items first: the page's count next to the building counts those. All items of one building stay on one side of the split. Validation gets about a third of the library items, and each framed item is scored on its straightened patch.
+
+`data/photos/sides.json` holds two things:
+- `same_as` gives another name of one building, such as `"Mausoleum of Moulay Ismail": "Tomb of Moulay Ishmael, Meknes"`. Add one when a building appears under two names: its items then share one twelve and one side.
+- `sides` is written by the first score. From then on, each building keeps its side. `evaluate` refuses a photo set that moves one: run `split` again.
+
+Test items are scored only at milestones, with `--side test --milestone <name>`.
+
+## Credit
+
+Pattern drawings and records: Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0. No commercial use. Anything built from them, the trained network included, is shared under the same terms.

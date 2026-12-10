@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khatem"
+version = "0.1.0"
+description = "Name the geometric pattern in a photo of Mediterranean tile work"
+readme = "README.md"
+requires-python = ">=3.12"
+# torch and torchvision come from the CUDA 12.6 index: see README.md
+dependencies = [
+    "numpy",
+    "pandas",
+    "opencv-python",
+    "pillow",
+    "pypdf",
+    "mlflow",
+    "timm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"khatem.photos" = ["label.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs the graphics card",
+    "net: needs the internet",
+]
+addopts = "-m 'not net'"
