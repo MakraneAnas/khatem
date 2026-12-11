@@ -178,12 +178,17 @@ def find(polys) -> dict:
     return {"kind": "repeats", "a": a.tolist(), "b": b.tolist(), "check": round(score, 4)}
 
 
+def corner(polys, a, b) -> np.ndarray:
+    """o, the corner of the cell centred on the drawing's middle."""
+    x0, y0, x1, y1 = box_of(polys)
+    return np.array([(x0 + x1) / 2, (y0 + y1) / 2]) - (np.asarray(a, float) + np.asarray(b, float)) / 2
+
+
 def cell(polys, a, b) -> list:
     """The tiles whose centroid falls in o + s·a + t·b, 0 <= s, t < 1, the cell centred on the drawing's middle,
     as (index, colour, points) in the drawing's order. A tile on the cell's edge is kept once."""
     a, b = np.asarray(a, float), np.asarray(b, float)
-    x0, y0, x1, y1 = box_of(polys)
-    o = np.array([(x0 + x1) / 2, (y0 + y1) / 2]) - (a + b) / 2
+    o = corner(polys, a, b)
     F = features(polys)
     st = (F[0] - o) @ np.linalg.inv(np.column_stack([a, b])).T
     pick = np.flatnonzero(((st >= -EDGE) & (st < 1 + EDGE)).all(1))

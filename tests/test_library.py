@@ -1,3 +1,5 @@
+import json, re
+
 import numpy as np, pytest
 from khatem import catalogue, library, tiles
 
@@ -19,3 +21,25 @@ def test_index_entries(tmp_path):
                  "regions": ["Syria"], "thumb": "thumbs/data169__P165.png"}
     assert b["symmetry"] == "p4m" and b["stars"] == [] and b["regions"] == ["Egypt", "Other shores"]
     assert (tmp_path / b["thumb"]).exists()
+
+
+def test_a_repeating_pattern_file():
+    p = library.pattern("data211/BON21")
+    assert p["kind"] == "repeats" and abs(np.hypot(*p["cell"][0]) - 1) < 1e-3 and p["credit"] == library.CREDIT
+    assert p["page"] == "https://tilingsearch.mit.edu/HTML/data211/BON21.html"
+    assert all(re.fullmatch(r"#[0-9a-f]{6}", g) for g in p["groups"]) and {t["g"] for t in p["tiles"]} <= set(range(len(p["groups"])))
+
+def test_a_pattern_that_does_not_repeat_keeps_its_drawing():
+    p = library.pattern("data0/RD1")
+    pts = np.concatenate([t["pts"] for t in p["tiles"]])
+    assert p["kind"] == "drawn" and p["cell"] == [] and abs((pts.max(0) - pts.min(0)).max() - 1) < 1e-3
+
+def test_a_pattern_with_no_record():
+    assert library.pattern("data7/P54")["records"] == []
+
+def test_the_site_data(tmp_path):
+    counts = library.build_site(["data211/BON21", "data0/RD1"], tmp_path)
+    index = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
+    assert [e["id"] for e in index] == ["data211/BON21", "data0/RD1"] and counts["patterns"] == 2
+    assert (tmp_path / "p/data211__BON21.json").exists() and (tmp_path / index[0]["thumb"]).exists()
+    assert json.loads((tmp_path / "map.json").read_text(encoding="utf-8"))["land"]

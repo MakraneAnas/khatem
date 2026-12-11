@@ -1,0 +1,179 @@
+name,lat,lon,region
+Tipasa,36.59,2.45,Algeria
+Timgad,35.48,6.47,Algeria
+Djémila,36.32,5.74,Algeria
+M'rikeb Thala,35.83,7.17,Algeria
+Cherchell,36.61,2.19,Algeria
+Tlemcen,34.88,-1.32,Algeria
+Hippone,36.88,7.75,Algeria
+Tebessa,35.40,8.12,Algeria
+Constantine,36.37,6.61,Algeria
+Cairo,30.04,31.24,Egypt
+Qus,25.91,32.76,Egypt
+Rosetta,31.40,30.42,Egypt
+Alexandria,31.20,29.92,Egypt
+Volubilis,34.07,-5.55,Morocco
+Marrakesh,31.63,-7.98,Morocco
+Fez,34.03,-5.00,Morocco
+Meknes,33.89,-5.55,Morocco
+Rabat,34.02,-6.84,Morocco
+Tetouan,35.57,-5.37,Morocco
+Casablanca,33.57,-7.59,Morocco
+Telouet,31.29,-7.24,Morocco
+Sale,34.04,-6.80,Morocco
+Tangier,35.77,-5.80,Morocco
+Ifrane,33.53,-5.11,Morocco
+Ampurias,42.13,3.12,Spain
+Seville,37.39,-5.99,Spain
+Córdoba,37.88,-4.78,Spain
+Granada,37.18,-3.60,Spain
+Valencia,39.47,-0.38,Spain
+Toledo,39.86,-4.02,Spain
+Zaragoza,41.65,-0.88,Spain
+Malaga,36.72,-4.42,Spain
+Merida,38.92,-6.34,Spain
+Italica,37.44,-6.05,Spain
+Quesada,37.84,-3.07,Spain
+Pedrosa de la Vega,42.49,-4.70,Spain
+Konya,37.87,32.48,Turkey
+Tokat,40.31,36.55,Turkey
+Sivas,39.75,37.02,Turkey
+Malatya,38.35,38.31,Turkey
+Dunaysir,37.19,40.59,Turkey
+Istanbul,41.01,28.98,Turkey
+Uskudar,41.02,29.02,Turkey
+Kayseri,38.72,35.49,Turkey
+Edirne,41.68,26.56,Turkey
+Divrigi,39.37,38.12,Turkey
+Nigde,37.97,34.68,Turkey
+Amasya,40.65,35.83,Turkey
+Bursa,40.19,29.06,Turkey
+Iznik,40.43,29.72,Turkey
+Beysehir,37.68,31.72,Turkey
+Kubadabad,37.72,31.55,Turkey
+Karaman,37.18,33.22,Turkey
+Van,38.49,43.38,Turkey
+Ahlat,38.75,42.49,Turkey
+Erzurum,39.90,41.27,Turkey
+Erzerum,39.90,41.27,Turkey
+Aksehir,38.36,31.42,Turkey
+Aksaray,38.37,34.03,Turkey
+Antioche,36.20,36.16,Turkey
+Niksar,40.59,36.95,Turkey
+Cay,38.59,31.03,Turkey
+Ankara,39.93,32.86,Turkey
+Corum,40.55,34.95,Turkey
+Birgi,38.25,28.07,Turkey
+Balat,37.53,27.28,Turkey
+Silvan,38.14,41.01,Turkey
+Zaynal Bek,37.71,41.41,Turkey
+Antalya,36.90,30.70,Turkey
+Egirdir,37.87,30.85,Turkey
+Egridir,37.87,30.85,Turkey
+Karatay Han,38.64,35.94,Turkey
+Agzikara Han,38.45,34.14,Turkey
+Aleppo,36.20,37.15,Syria
+Damascus,33.51,36.29,Syria
+Hama,35.13,36.75,Syria
+Zahrani,33.50,35.34,Lebanon
+Tripoli,34.44,35.83,Lebanon
+Jerusalem,31.78,35.23,"Palestine, Israel, Jordan"
+Khirbat al-Mafjar,31.88,35.46,"Palestine, Israel, Jordan"
+Shavei Zion,33.00,35.09,"Palestine, Israel, Jordan"
+Samarra,34.20,43.87,Iraq
+Mosul,36.34,43.13,Iraq
+Irbil,36.19,44.01,Iraq
+Baghdad,33.34,44.40,Iraq
+Takht-i Sulaiman,36.60,47.24,Iran
+Kharraqan,35.84,49.00,Iran
+Sultaniya,36.43,48.80,Iran
+Sultaniyeh,36.43,48.80,Iran
+Varamin,35.32,51.65,Iran
+Tehran,35.69,51.39,Iran
+Isfahan,32.65,51.67,Iran
+Golpayegan,33.45,50.29,Iran
+Natanz,33.51,51.92,Iran
+Qom,34.64,50.88,Iran
+Hamadan,34.80,48.51,Iran
+Ardebil,38.25,48.29,Iran
+Orumiyeh,37.55,45.08,Iran
+Amol,36.47,52.35,Iran
+Shiraz,29.59,52.58,Iran
+Kerman,30.28,57.08,Iran
+Yazd,31.90,54.37,Iran
+Damghan,36.17,54.34,Iran
+Nishapur,36.21,58.80,Iran
+Mashhad,36.29,59.61,Iran
+Taybad,34.74,60.78,Iran
+Herat,34.35,62.20,Central Asia
+Gazargah,34.39,62.25,Central Asia
+Jam,34.40,64.52,Central Asia
+Lashkar-i Bazar,31.56,64.36,Central Asia
+Balkh,36.76,66.90,Central Asia
+Termez,37.22,67.28,Central Asia
+Khiva,41.38,60.36,Central Asia
+Bukhara,39.77,64.42,Central Asia
+Samarkand,39.65,66.98,Central Asia
+Shakhrisabz,39.06,66.83,Central Asia
+Uzgen,40.77,73.30,Central Asia
+Nakhchivan,39.21,45.41,Central Asia
+Nakhicheven,39.21,45.41,Central Asia
+Nakhichvan,39.21,45.41,Central Asia
+Sheki,41.19,47.17,Central Asia
+Lahore,31.55,74.34,India and Pakistan
+Multan,30.20,71.47,India and Pakistan
+Thatta,24.75,67.92,India and Pakistan
+Tata,24.75,67.92,India and Pakistan
+Jaisalmer,26.92,70.91,India and Pakistan
+Jaiselmere,26.92,70.91,India and Pakistan
+Jodhpur,26.30,73.02,India and Pakistan
+Jaipur,26.91,75.79,India and Pakistan
+Agra,27.18,78.01,India and Pakistan
+Sikandra,27.22,77.95,India and Pakistan
+Fatehpur Sikri,27.09,77.66,India and Pakistan
+Delhi,28.61,77.21,India and Pakistan
+Acholla,35.08,11.02,Tunisia
+Tunis,36.80,10.18,Tunisia
+Carthage,36.85,10.33,Tunisia
+Utique,37.06,10.06,Tunisia
+Dougga,36.42,9.22,Tunisia
+Kairouan,35.68,10.10,Tunisia
+Sousse,35.83,10.64,Tunisia
+El Jem,35.30,10.71,Tunisia
+Pompeii,40.75,14.49,Italy
+Naples,40.85,14.27,Italy
+Trieste,45.65,13.77,Italy
+Aquilee,45.77,13.37,Italy
+Grado,45.68,13.39,Italy
+Venice,45.43,12.34,Italy
+Ravenna,44.42,12.20,Italy
+Pisa,43.72,10.40,Italy
+Gubbio,43.35,12.58,Italy
+Assisi,43.07,12.61,Italy
+Rome,41.89,12.49,Italy
+Ostia,41.76,12.29,Italy
+Lucus Feroniae,42.13,12.60,Italy
+Canosa,41.22,16.07,Italy
+Palermo,38.11,13.35,Italy
+Catane,37.50,15.09,Italy
+Corinth,37.91,22.88,Greece
+Eressos,39.17,25.93,Greece
+Nea Paphos,34.76,32.41,Cyprus
+Split,43.51,16.44,Croatia
+Pula,44.87,13.85,Croatia
+Porec,45.23,13.60,Croatia
+Saranda,39.87,20.00,Albania
+Autun,46.95,4.30,France
+Lyon,45.76,4.84,France
+Vienne,45.52,4.87,France
+Sainte-Colombe,45.53,4.87,France
+Saint-Romain-en-Gal,45.53,4.86,France
+Nimes,43.84,4.36,France
+Reims,49.26,4.03,France
+Bavay,50.30,3.79,France
+Montcaret,44.86,0.07,France
+Ouzouer-sur-Trezee,47.67,2.80,France
+Treves,49.75,6.64,other Europe
+Colchester,51.89,0.90,other Europe
+Colchester,51.89,0.90,other
+Fishbourne,50.84,-0.81,other

@@ -29,6 +29,8 @@ Plans 1, 1b and 2, in order. Everything they make goes to `data/` and `runs/`, w
 .\.venv\Scripts\python -m khatem.train --minutes 180 --name notsure-3h --none 0.25   # a quarter of each batch shows such walls
 .\.venv\Scripts\mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
 .\.venv\Scripts\python -m khatem.library                      # thumbnails and the browsing index
+.\.venv\Scripts\python -m khatem.cells                        # repeat cells of the 1,335 drawings, into data/library/cells.json
+.\.venv\Scripts\python -m khatem.library site                 # the site's data, in site/public/library
 .\.venv\Scripts\python -m khatem.photos.commons collect --category Zellij --depth 2
 # the second pass: tile photos of documented buildings
 .\.venv\Scripts\python -m khatem.photos.commons collect --depth 0 --category "Bou Inania Madrasa, Fes" --category "Main courtyard of the Bou Inania Madrasa, Fes" --category "Prayer hall of the Bou Inania Madrasa, Fes" --category "Lateral chambers of the Bou Inania Madrasa, Fes" --category "Mihrab of the Bou Inania Madrasa, Fes" --category "Main entrance of the Bou Inania Madrasa, Fes" --category "Vestibule of the Bou Inania Madrasa, Fes" --category "Azulejos in the Alcázar of Seville" --category "Azulejos alicatados in the Alcázar of Seville"
@@ -48,6 +50,8 @@ Plans 1, 1b and 2, in order. Everything they make goes to `data/` and `runs/`, w
 - `--none 0.25` gives a quarter of each batch to walls that hold no library pattern. Their loss pulls the network's answer towards no pattern at all, so it can learn to say "not sure".
 
 The pattern-free walls are a plain wall and simple grids. `fakes check-none` keeps only those whose tile shapes no library drawing has, and writes `data/maps/none.json`. On 11 December it kept the plain wall and bricks: the library holds a square grid (data5/J09D), a hexagon one (data136/F666) and a triangle one (data136/F33).
+
+`library site` writes what the site reads: `index.json` for browsing, one file per pattern in `p/`, a 192-pixel thumbnail per pattern in `thumbs/`, and `map.json`, the land outlines of the atlas. A pattern file holds the drawing's repeat cell, its colour groups, its tiles and its records, with the credit. A drawing that doesn't repeat (a panel, a border, a single rosette) keeps its whole drawing instead. Each record gets a point on the map from `src/khatem/gazetteer.csv`, typed by hand, when it names one of its places; otherwise it stays in the list only. `library site` takes the repeat cells from `data/library/cells.json` when it exists, and measures them itself otherwise.
 
 The label server also takes `--photos DIR` (default `data/photos`: the candidates, the photos and `labels.jsonl`) and `--library DIR` (default `data/library`: the thumbnails and the index).
 

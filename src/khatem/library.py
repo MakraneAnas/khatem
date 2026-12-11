@@ -1,19 +1,29 @@
-"""Drawing renders and the browsing index of the library.
+"""Drawing renders, the browsing index of the library, and the library files of the site.
+
+    python -m khatem.library        thumbnails and the browsing index, in data/library
+    python -m khatem.library site   the site's data, in site/public/library
 
 Drawings and records: Tiling Database, Brian Wichmann, MIT Libraries and
 Aga Khan Documentation Center, CC BY-NC-SA 2.0.
 """
+import argparse
 import csv
 import json
 import os
+import re
+import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image
 
-from khatem import catalogue, paths, tiles
+from khatem import catalogue, cells, paths, records, tiles
+
+CREDIT = "Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0"
+PAGE = "https://tilingsearch.mit.edu/HTML/{}.html"
 
 
 def render(polys, size: int) -> np.ndarray:
@@ -71,10 +81,90 @@ def build_index(ids: list[str], out: Path, thumb: int = 256) -> list[dict]:
     return index
 
 
-def main():
+def hexcolour(c) -> str:
+    return "#" + "".join(f"{int(round(min(max(float(v), 0), 1) * 255)):02x}" for v in c)
+
+
+def _file(pid: str, polys: list, lat: dict) -> dict:
+    """The pattern file, y pointing down as in SVG. For "repeats" the tiles are the cell's, its corner at the origin
+    and |a| = 1; otherwise the whole drawing, its longest side 1 and its top left at the origin."""
+    rows, groups = _records()
+    r = rows[pid]
+    if lat["kind"] == "repeats":
+        a, b = np.asarray(lat["a"], float), np.asarray(lat["b"], float)
+        o, size = cells.corner(polys, a, b), float(np.hypot(*a))
+        shapes = [(c, p) for _, c, p in cells.cell(polys, a, b)]
+        move = lambda p: np.column_stack([(p[:, 0] - o[0]) / size, (o[1] - p[:, 1]) / size])
+        cell = [[round(float(a[0]) / size, 6), round(-float(a[1]) / size, 6)], [round(float(b[0]) / size, 6), round(-float(b[1]) / size, 6)]]
+    else:
+        x0, y0, x1, y1 = cells.box_of(polys); size = max(x1 - x0, y1 - y0)
+        shapes, cell = polys, []
+        move = lambda p: np.column_stack([(p[:, 0] - x0) / size, (y1 - p[:, 1]) / size])
+    colours, out = {}, []
+    for c, p in shapes:
+        q = tiles.clean([tuple(v) for v in move(np.asarray(p, float))], 1.0)
+        if q is None:
+            continue
+        g = colours.setdefault(hexcolour(c), len(colours))
+        out.append({"g": g, "pts": [[round(float(x), 4), round(float(y), 4)] for x, y in q]})
+    return {"id": pid, "title": r["title"], "page": PAGE.format(pid), "symmetry": r["group"],
+            "stars": sorted({int(n) for n, _ in json.loads(r["stars"] or "[]")}), "regions": groups[pid]["g"],
+            "kind": lat["kind"], "cell": cell, "groups": list(colours), "tiles": out, "records": records.records(pid),
+            "credit": CREDIT}
+
+
+def pattern(pid: str, lattice: dict | None = None) -> dict:
+    """The spec's pattern file for one pattern: its repeat cell (or whole drawing), colour groups, tiles and records.
+    `lattice` is cells.find's answer for the drawing, when it is known already."""
+    polys = tiles.read_pdf(catalogue.drawing(pid))[0]
+    return _file(pid, polys, lattice if lattice is not None else cells.find(polys))
+
+
+def atlas() -> dict:
+    """research/atlas/data.js, read as the data it holds."""
+    text = (paths.RESEARCH / "atlas/data.js").read_text(encoding="utf-8")
+    return json.loads(re.sub(r"^\s*const DATA\s*=\s*", "", text).rstrip().rstrip(";"))
+
+
+def build_site(ids: list[str], out: Path, lattices: dict | None = None) -> dict:
+    """Write the site's data into `out`: index.json, p/<id>.json, thumbs/<id>.webp (192 px) and map.json.
+    `lattices` maps ids to cells.find's answers (data/library/cells.json); missing ones are measured.
+    Returns the counts: patterns, each kind, records, and records on the map."""
+    out = Path(out)
+    (out / "p").mkdir(parents=True, exist_ok=True); (out / "thumbs").mkdir(parents=True, exist_ok=True)
+    index, counts = [], Counter()
+    for pid in ids:
+        polys = tiles.read_pdf(catalogue.drawing(pid))[0]
+        lat = (lattices or {}).get(pid) or cells.find(polys)
+        p, name = _file(pid, polys, lat), pid.replace("/", "__")
+        (out / "p" / f"{name}.json").write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        Image.fromarray(render(polys, 192)).save(out / "thumbs" / f"{name}.webp", quality=88)
+        dated = [x["years"][0] for x in p["records"] if x["years"]]
+        index.append({k: p[k] for k in ("id", "title", "symmetry", "stars", "regions", "kind")}
+                     | {"records": len(p["records"]), "first": min(dated) if dated else None, "thumb": f"thumbs/{name}.webp"})
+        counts.update({"patterns": 1, p["kind"]: 1, "records": len(p["records"]), "on_map": sum(x["at"] is not None for x in p["records"])})
+    (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "map.json").write_text(json.dumps({"land": atlas()["land"]}, separators=(",", ":")), encoding="utf-8")
+    return dict(counts)
+
+
+def main(argv=None):
+    sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(prog="python -m khatem.library")
+    p.add_argument("command", nargs="?", choices=["index", "site"], default="index",
+                   help="index: thumbnails and the browsing index in data/library; site: the site's data in site/public/library")
+    a = p.parse_args(argv)
     t = time.time()
-    index = build_index(catalogue.mediterranean_ids(), paths.LIBRARY)
-    print(f"{len(index)} patterns indexed in {time.time() - t:.0f} s")
+    if a.command == "index":
+        index = build_index(catalogue.mediterranean_ids(), paths.LIBRARY)
+        print(f"{len(index)} patterns indexed in {time.time() - t:.0f} s")
+        return
+    known = paths.LIBRARY / "cells.json"
+    lattices = json.loads(known.read_text(encoding="utf-8")) if known.exists() else None
+    c = build_site(catalogue.mediterranean_ids(), paths.ROOT / "site/public/library", lattices)
+    print(f"{c['patterns']} patterns: {c.get('repeats', 0)} repeat, {c.get('border', 0)} borders, {c.get('drawn', 0)} as drawn; "
+          f"{c['records']} records, {c['on_map']} on the map ({time.time() - t:.0f} s"
+          + (", repeat cells from data/library/cells.json)" if lattices else ")"))
 
 
 if __name__ == "__main__":
