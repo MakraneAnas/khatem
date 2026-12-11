@@ -4,6 +4,7 @@ import "./style.css";
 import { browsePage } from "./browse";
 import { loadIndex, type Entry } from "./data";
 import { CREDIT, LICENCE, esc } from "./html";
+import { patternPage } from "./pattern";
 import { route } from "./router";
 
 const app = document.getElementById("app")!;
@@ -19,10 +20,6 @@ let index: Promise<Entry[]> | undefined, browseBuilt = false, browseScroll = 0, 
 
 const failed = (root: HTMLElement, e: unknown) =>
   root.innerHTML = `<p class="error">${esc(e instanceof Error ? e.message : String(e))}</p>`;
-
-async function patternPage(root: HTMLElement, id: string, current: () => boolean): Promise<void> {
-  if (current()) root.innerHTML = `<p><a href="#/">All patterns</a></p><h1>${esc(id)}</h1>`;
-}
 
 async function show(): Promise<void> {
   const r = route(location.hash), mine = ++visit;

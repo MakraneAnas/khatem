@@ -90,7 +90,7 @@ npm --prefix site run build
 
 `dev` serves the site at http://localhost:5173. `test` runs its tests once with `-- --run`, or watches them without. `build` writes the site to `site/dist`. Any static file server can serve that folder, under any path (`npm --prefix site run preview` is one). Opened straight from the disk, the browser won't let the page read its data.
 
-The browse page filters the 1,335 patterns by region, star, symmetry and text.
+The browse page filters the 1,335 patterns by region, star, symmetry and text. A pattern's page shows its drawing repeated to fill a frame, or once as drawn when it doesn't repeat, and its passport: a map of the places where the catalogue records it, a timeline of the dated records, and the list of records. A mark is a record, not where the pattern was invented.
 
 ## Credit
 

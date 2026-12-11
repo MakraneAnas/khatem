@@ -38,3 +38,34 @@ button:hover, select:hover, input:hover { border-color: var(--dim); }
 .grid a:hover { border-color: var(--eme); }
 .grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #fff; }
 .grid span { display: block; padding: .45rem .6rem .55rem; font-size: .85rem; line-height: 1.3; }
+
+/* The pattern page */
+.back { margin: .9rem 0 .3rem; }
+#pattern h1 { margin: .2rem 0 .3rem; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 750; }
+.facts { margin: 0 0 1rem; color: var(--dim); }
+.drawing { margin: 0 0 1.5rem; }
+.drawing svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.drawing figcaption { margin-top: .4rem; color: var(--dim); font-size: .9rem; }
+.passport { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem clamp(1rem, 3vw, 1.75rem) 1.25rem; }
+.passport h2 { margin: .2rem 0 .35rem; font-size: 1.4rem; }
+.note { margin: 0 0 .3rem; }
+.counts, .empty { color: var(--dim); }
+.where svg, .when svg { display: block; width: 100%; height: auto; margin: .75rem 0; }
+.map { border-radius: 10px; max-height: 70vh; }
+.map .sea { fill: var(--sea); }
+.map .land { fill: var(--pap); fill-opacity: .9; }
+.mark { stroke: var(--card); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.map .mark { fill-opacity: .9; }
+.isl { fill: var(--isl); background: var(--isl); }
+.rom { fill: var(--rom); background: var(--rom); }
+.chr { fill: var(--chr); background: var(--chr); }
+.other { fill: var(--dim); background: var(--dim); }
+.timeline .axis, .timeline line { stroke: var(--dim); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.timeline text { fill: var(--dim); font: 13px var(--d); text-anchor: middle; }
+.records { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .92rem; }
+.records th { text-align: left; color: var(--dim); font-weight: 600; border-bottom: 1px solid var(--line); padding: .35rem .5rem .35rem 0; }
+.records td { vertical-align: top; border-bottom: 1px solid var(--line); padding: .45rem .75rem .45rem 0; }
+.records td:first-child { white-space: nowrap; }
+.records small { display: block; color: var(--dim); }
+.dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
+.source { margin: 1.25rem 0 0; }
