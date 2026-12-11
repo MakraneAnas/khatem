@@ -20,11 +20,13 @@ py -3.12 -m venv .venv
 
 ## Commands
 
-Plans 1 and 1b, in order. Everything they make goes to `data/` and `runs/`, which stay out of git. Run the Commons commands in PowerShell: Git Bash can garble the accent in "Alcázar".
+Plans 1, 1b and 2, in order. Everything they make goes to `data/` and `runs/`, which stay out of git. Run the Commons commands in PowerShell: Git Bash can garble the accent in "Alcázar".
 
 ```powershell
 .\.venv\Scripts\python -m khatem.maps                         # training maps for the 1,335 patterns
 .\.venv\Scripts\python -m khatem.train --minutes 180 --name long-3h   # training, logged in MLflow
+.\.venv\Scripts\python -m khatem.fakes check-none             # walls with no library pattern, checked against the 1,335 drawings
+.\.venv\Scripts\python -m khatem.train --minutes 180 --name notsure-3h --none 0.25   # a quarter of each batch shows such walls
 .\.venv\Scripts\mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
 .\.venv\Scripts\python -m khatem.library                      # thumbnails and the browsing index
 .\.venv\Scripts\python -m khatem.photos.commons collect --category Zellij --depth 2
@@ -40,6 +42,12 @@ Plans 1 and 1b, in order. Everything they make goes to `data/` and `runs/`, whic
 .\.venv\Scripts\python -m khatem.evaluate run --model runs/long-3h/ident.pt --side validation
 .\.venv\Scripts\python -m khatem.evaluate table "runs/eval/*-validation.json"
 ```
+
+`train` also takes `--off` and `--none`:
+- `--off perspective,joints` leaves those fake-photo effects out. The effects are perspective, joints, relief, light, stains, shadow, edge, colour and blur.
+- `--none 0.25` gives a quarter of each batch to walls that hold no library pattern. Their loss pulls the network's answer towards no pattern at all, so it can learn to say "not sure".
+
+The pattern-free walls are a plain wall and simple grids. `fakes check-none` keeps only those whose tile shapes no library drawing has, and writes `data/maps/none.json`. On 11 December it kept the plain wall and bricks: the library holds a square grid (data5/J09D), a hexagon one (data136/F666) and a triangle one (data136/F33).
 
 The label server also takes `--photos DIR` (default `data/photos`: the candidates, the photos and `labels.jsonl`) and `--library DIR` (default `data/library`: the thumbnails and the index).
 
