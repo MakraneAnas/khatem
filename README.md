@@ -77,6 +77,21 @@ On the labelling page, a test item is a frame: click the four corners of one pat
 
 Test items are scored only at milestones, with `--side test --milestone <name>`.
 
+## The site
+
+The site is static files: there is no server, and nothing leaves the browser. It needs Node.js, and the site's data from `python -m khatem.library site`. From the repository root:
+
+```powershell
+npm --prefix site install
+npm --prefix site run dev
+npm --prefix site test
+npm --prefix site run build
+```
+
+`dev` serves the site at http://localhost:5173. `test` runs its tests once with `-- --run`, or watches them without. `build` writes the site to `site/dist`. Any static file server can serve that folder, under any path (`npm --prefix site run preview` is one). Opened straight from the disk, the browser won't let the page read its data.
+
+The browse page filters the 1,335 patterns by region, star, symmetry and text.
+
 ## Credit
 
 Pattern drawings and records: Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0. No commercial use. Anything built from them, the trained network included, is shared under the same terms.

@@ -1,0 +1,40 @@
+/* The atlas's colours and type, light and dark. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ECEADB, #0F1836); --card: light-dark(#F7F5EC, #17234B); --ink: light-dark(#1B2D5C, #ECEADB);
+  --dim: light-dark(#4A5778, #AEB7D2); --line: light-dark(#C7C8C2, #33416F); --eme: light-dark(#0C6450, #5CC4A5);
+  --rose: light-dark(#B82A68, #F27BAA); --pap: #ECEADB; --sea: #13214A; --rom: #D08A12; --isl: #2A9D8F; --chr: #C65BD6;
+  --d: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --pad: clamp(1rem, 4vw, 3rem);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--d); }
+a { color: var(--eme); }
+h1, h2 { line-height: 1.15; letter-spacing: -.01em; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: 1.25rem var(--pad) .25rem; }
+.name { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.tag { color: var(--dim); }
+main { padding: 0 var(--pad) 2.5rem; min-height: 70vh; }
+.credit { padding: 1.25rem var(--pad) 2rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
+.error { color: var(--rose); }
+
+select, input, button { font: inherit; font-size: .95rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; padding: .35rem .6rem; }
+button { cursor: pointer; }
+button:hover, select:hover, input:hover { border-color: var(--dim); }
+:focus-visible { outline: 2px solid var(--eme); outline-offset: 2px; }
+
+.filters { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem;
+  padding: .75rem 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.filters label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--dim); }
+.filters .text { flex: 1 1 12rem; }
+.count { margin: .75rem 0; color: var(--dim); }
+.none { color: var(--dim); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.grid a { display: block; height: 100%; overflow: hidden; background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; color: var(--ink); text-decoration: none; }
+.grid a:hover { border-color: var(--eme); }
+.grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #fff; }
+.grid span { display: block; padding: .45rem .6rem .55rem; font-size: .85rem; line-height: 1.3; }
