@@ -69,3 +69,11 @@ button:hover, select:hover, input:hover { border-color: var(--dim); }
 .records small { display: block; color: var(--dim); }
 .dot { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .4rem; vertical-align: baseline; }
 .source { margin: 1.25rem 0 0; }
+
+/* The export panel */
+.export { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; margin: 0 0 1.5rem; }
+.export label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--dim); }
+.export input { width: 7.5rem; }
+.export button { font-weight: 650; }
+.export button:disabled { opacity: .5; cursor: not-allowed; }
+.export .hint { flex: 1 1 100%; margin: 0; color: var(--dim); font-size: .9rem; }
