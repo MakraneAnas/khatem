@@ -84,6 +84,26 @@ Each report also measures "not sure". An item's score is the voted score of its 
 
 ## Scores
 
+### Week 1 (test)
+
+Three models were scored on the test side, once, on 15 December 2026, each with the vote rule from its validation run. The table covers the 47 tile items: 44 photos from 11 buildings, none of them on the validation side.
+
+| model | right first | in the first five | in the first twenty |
+|---|---|---|---|
+| long-3h: 3 hours of training on fake photos | 53% (38% to 68%) | 83% (72% to 94%) | 87% (77% to 96%) |
+| first: the research's network, 20 minutes on fake photos | 47% (32% to 60%) | 72% (60% to 85%) | 79% (66% to 89%) |
+| DINOv2, off the shelf | 2% (0% to 6%) | 17% (6% to 28%) | 30% (17% to 43%) |
+
+- **Against the target:** the right pattern in the first five for at least 3 in 4 tile photos. The long run has it for 39 of 47. Other walls could still fall under the target: photos of one building are alike, and when whole buildings are resampled the interval is 70% to 93%.
+- **Against DINOv2:** the long run has 31 more items in its first five, and misses none that DINOv2 has (+66 points, +52 to +78 when buildings are resampled). Training on fake photos helps.
+- **Against the first network:** the long run has 5 more and misses none that the first network has. That lead isn't settled (+11 points, 0 to +23 when buildings are resampled).
+
+What this test can't say:
+- It is smaller than planned: 48 items with a library pattern, not about 80. The 48th isn't tile.
+- Each item is a pattern the labeller was sure of, so walls that are hard to recognise are missing.
+- 41 of the 47 come from buildings the library documents. For 26, the library names the pattern in that very building, so its drawing may come from the same wall. Walls from elsewhere may be harder.
+- The labels were made with DINOv2's suggestions and never with Khatem's network. If they favour a model, it's DINOv2.
+
 ### Week 2 (validation only)
 
 **The fake-photo study** of 12 December 2026, on the 24 validation items. Two full runs, different only in their seed, differ by +0.007 in MRR (-0.064 to +0.086):
