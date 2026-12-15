@@ -27,6 +27,7 @@ Plans 1, 1b and 2, in order. Everything they make goes to `data/` and `runs/`, w
 .\.venv\Scripts\python -m khatem.train --minutes 180 --name long-3h   # training, logged in MLflow
 .\.venv\Scripts\python -m khatem.fakes check-none             # walls with no library pattern, checked against the 1,335 drawings
 .\.venv\Scripts\python -m khatem.train --minutes 180 --name notsure-3h --none 0.25   # a quarter of each batch shows such walls
+.\.venv\Scripts\python -m khatem.study --minutes 30           # the fake-photo study: 11 runs of 30 minutes, about 6 hours
 .\.venv\Scripts\mlflow ui --backend-store-uri sqlite:///runs/mlflow.db
 .\.venv\Scripts\python -m khatem.library                      # thumbnails and the browsing index
 .\.venv\Scripts\python -m khatem.cells                        # repeat cells of the 1,335 drawings, into data/library/cells.json
@@ -50,6 +51,8 @@ Plans 1, 1b and 2, in order. Everything they make goes to `data/` and `runs/`, w
 - `--none 0.25` gives a quarter of each batch to walls that hold no library pattern. Their loss pulls the network's answer towards no pattern at all, so it can learn to say "not sure".
 
 The pattern-free walls are a plain wall and simple grids. `fakes check-none` keeps only those whose tile shapes no library drawing has, and writes `data/maps/none.json`. On 11 December it kept the plain wall and bricks: the library holds a square grid (data5/J09D), a hexagon one (data136/F666) and a triangle one (data136/F33).
+
+`study` asks which fake-photo effects help on real photos. It trains eleven runs of 30 minutes: the full recipe twice, with seeds 0 and 1, then each effect left out once. It scores them all on validation with the full run's vote rule, compares each with the full run item by item, and writes `runs/study/study.md`. The two full runs show how far two runs differ by chance alone. If the night is cut short, the same command finishes the study: a run with a network but no fake test is moved aside and trained again. Its results are under Scores.
 
 `library site` writes what the site reads: `index.json` for browsing, one file per pattern in `p/`, a 192-pixel thumbnail per pattern in `thumbs/`, and `map.json`, the land outlines of the atlas. A pattern file holds the drawing's repeat cell, its colour groups, its tiles and its records, with the credit. A drawing that doesn't repeat (a panel, a border, a single rosette) keeps its whole drawing instead. Each record gets a point on the map from `src/khatem/gazetteer.csv`, typed by hand, when it names one of its places; otherwise it stays in the list only. `library site` takes the repeat cells from `data/library/cells.json` when it exists, and measures them itself otherwise.
 
@@ -78,6 +81,30 @@ On the labelling page, a test item is a frame: click the four corners of one pat
 Test items are scored only at milestones, with `--side test --milestone <name>`.
 
 Each report also measures "not sure". An item's score is the voted score of its best pattern, and under a threshold the answer is "not sure". Validation sets the threshold: the one with the best mean of two shares, library items answered and items with no library pattern left unsure. The test reuses it. The table gives both shares of unsure answers: "not sure, with a pattern" should be low, and "not sure, without one" high. A week 1 validation report has no threshold, so a test report made from it has none either, and both columns read n/a.
+
+## Scores
+
+### Week 2 (validation only)
+
+**The fake-photo study** of 12 December 2026, on the 24 validation items. Two full runs, different only in their seed, differ by +0.007 in MRR (-0.064 to +0.086):
+
+| run | effect left out | fake photos right first | validation MRR | in the first five | against the full run |
+|---|---|---|---|---|---|
+| full | none | 89.7% | 0.498 | 15 of 24 | the reference |
+| full-seed1 | none | 90.1% | 0.505 | 14 of 24 | +0.007 (-0.064 to +0.086) |
+| no-perspective | perspective | 85.7% | 0.468 | 14 of 24 | -0.030 (-0.123 to +0.063) |
+| no-joints | joints | 63.2% | 0.427 | 14 of 24 | -0.071 (-0.280 to +0.155) |
+| no-relief | relief | 89.2% | 0.484 | 14 of 24 | -0.014 (-0.105 to +0.074) |
+| no-light | light | 89.9% | 0.480 | 14 of 24 | -0.018 (-0.078 to +0.044) |
+| no-stains | stains | 90.0% | 0.475 | 14 of 24 | -0.022 (-0.089 to +0.047) |
+| no-shadow | shadow | 90.0% | 0.508 | 15 of 24 | +0.010 (-0.057 to +0.087) |
+| no-edge | edge | 88.9% | 0.485 | 14 of 24 | -0.012 (-0.076 to +0.055) |
+| no-colour | colour | 89.4% | 0.492 | 15 of 24 | -0.006 (-0.064 to +0.057) |
+| no-blur | blur | 49.5% | 0.140 | 6 of 24 | -0.357 (-0.511 to -0.211) |
+
+MRR is the mean reciprocal rank: an item counts 1 when its pattern comes first, 1/2 when second, and so on. The new fake photos carry all nine effects, whatever a run left out.
+
+An effect counts only when leaving it out costs more than the gap between the two full runs and the interval stays below zero. Only blur does: without it, 6 items have their pattern in the first five instead of 15. For the other eight the study sees no difference. That doesn't make them useless, since 24 photos can only show a large effect. The fake photos don't settle it either: without joints, the network gets 63% of them right first instead of 90%, yet its loss on the real photos can't be told from zero. No effect does harm that the study can see, so the recipe keeps all nine.
 
 ## The site
 

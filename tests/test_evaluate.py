@@ -130,3 +130,7 @@ def test_a_week_1_report_still_serves_the_test(tmp_path, monkeypatch):
     (tmp_path / "runs/eval/t-validation.json").write_text(json.dumps({"rule": ["max", 1]}), encoding="utf-8")
     rep = evaluate.run("x/ident.pt", "test", milestone="m", name="t")
     assert "not_sure" not in rep and "n/a" in evaluate.table([tmp_path / "runs/eval/t-test.json"])
+
+def test_a_fixed_rule_is_for_validation_only():
+    with pytest.raises(ValueError, match="validation rule"):
+        evaluate.run("x/ident.pt", "test", milestone="m", rule=("max", 1))

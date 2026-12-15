@@ -105,14 +105,19 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def run(model: str, side: str, milestone: str | None = None, name: str | None = None) -> dict:
+def run(model: str, side: str, milestone: str | None = None, name: str | None = None,
+        rule: tuple[str, int] | None = None) -> dict:
+    """Scores the side's items and writes runs/eval/<name>-<side>.json. A given rule is used instead of choosing one,
+    on validation only: the test reuses the validation rule."""
     if side not in SIDES:
         raise ValueError(f"the side is {side!r}: it must be one of {', '.join(SIDES)}")
+    if side == "test" and rule is not None:
+        raise ValueError("a rule is given on validation only: the test reuses the validation rule")
     if side == "test" and not milestone:
         raise ValueError("test items are scored only at milestones")
     name = name or ("dinov2" if model == "dinov2" else Path(model).parent.name)
     folder = paths.RUNS / "eval"
-    rule = threshold = None
+    threshold = None
     if side == "test":
         val = folder / f"{name}-validation.json"
         if not val.exists():
@@ -140,7 +145,7 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
         lps[p["id"]] = scorer(frame.patch(load_photo(paths.PHOTOS / p["file"]), p.get("corners")))
         truth[p["id"]] = t
         kept.append(p)
-    rule = rule or choose_rule(lps, truth)
+    rule = tuple(rule) if rule else choose_rule(lps, truth)
     rows = []
     for p in kept:
         s = vote(lps[p["id"]], rule)
