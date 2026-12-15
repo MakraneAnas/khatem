@@ -106,6 +106,17 @@ What this test can't say:
 
 ### Week 2 (validation only)
 
+**"Not sure".** Four models on the 24 validation items with a library pattern, and on the 30 without one:
+
+| model | right first | in the first five | in the first twenty | not sure, with a pattern | not sure, without one |
+|---|---|---|---|---|---|
+| long-3h | 42% (25% to 62%) | 71% (50% to 88%) | 75% (58% to 92%) | 25% (8% to 42%) | 90% (77% to 100%) |
+| notsure-3h | 46% (25% to 67%) | 75% (58% to 92%) | 88% (71% to 100%) | 21% (4% to 38%) | 73% (57% to 90%) |
+| first | 38% (21% to 58%) | 67% (46% to 83%) | 79% (62% to 92%) | 17% (4% to 33%) | 43% (27% to 63%) |
+| DINOv2 | 0% (0% to 0%) | 8% (0% to 21%) | 17% (4% to 29%) | 46% (29% to 67%) | 83% (70% to 97%) |
+
+notsure-3h trained like long-3h, with a quarter of each batch on plain and brick walls. It was meant to be the best at staying unsure when there is no pattern, and it isn't: 22 of the 30, against 27 for long-3h. The intervals overlap, so the gap may be chance, but these fake walls show no gain. Each threshold is set on the same items it is measured on, so all the "not sure" shares look better here than they will on new photos.
+
 **The fake-photo study** of 12 December 2026, on the 24 validation items. Two full runs, different only in their seed, differ by +0.007 in MRR (-0.064 to +0.086):
 
 | run | effect left out | fake photos right first | validation MRR | in the first five | against the full run |
@@ -125,6 +136,8 @@ What this test can't say:
 MRR is the mean reciprocal rank: an item counts 1 when its pattern comes first, 1/2 when second, and so on. The new fake photos carry all nine effects, whatever a run left out.
 
 An effect counts only when leaving it out costs more than the gap between the two full runs and the interval stays below zero. Only blur does: without it, 6 items have their pattern in the first five instead of 15. For the other eight the study sees no difference. That doesn't make them useless, since 24 photos can only show a large effect. The fake photos don't settle it either: without joints, the network gets 63% of them right first instead of 90%, yet its loss on the real photos can't be told from zero. No effect does harm that the study can see, so the recipe keeps all nine.
+
+**Repeat cells.** Of the 1,335 drawings, 1,150 repeat, so the site can fill any size with them. 110 are borders and 75 don't repeat: both are shown once, as drawn.
 
 ## The site
 
