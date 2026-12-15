@@ -1,11 +1,13 @@
 """Honest scores on real photos: crop votes, ranks, bootstrap intervals and reports.
 
 An item is a frame on a photo, scored on its straightened patch, or item 0 the whole photo.
-The vote rule and any choice between runs use validation items only. Test items are scored only at milestones.
+The vote rule, the "not sure" threshold and any choice between runs use validation items only.
+Test items are scored only at milestones.
 """
 import argparse
 import glob
 import json
+import math
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +23,7 @@ Scorer = Callable[[np.ndarray], np.ndarray]
 RULES = ([("mean", 0)] + [("top", k) for k in (1, 3, 5, 10, 20, 40)] + [("logtop", k) for k in (3, 5, 10, 20)]
          + [("max", k) for k in (1, 2, 3, 5)] + [("sharp", k) for k in (1, 2, 3)])
 SIDES = ("validation", "test")
+OTHER = ("not_in_library", "no_pattern")   # items with no library pattern
 
 
 def network_scorer(path: Path, device: str = "cuda") -> tuple[Scorer, list[str]]:
@@ -72,6 +75,27 @@ def topk(ranks: list[int], ks=(1, 5, 20), n_boot: int = 2000, seed: int = 0) -> 
     return out
 
 
+def share(flags: list[bool], n_boot: int = 2000, seed: int = 0) -> dict:
+    """The share of true flags, with a 95% bootstrap interval, under the keys topk uses."""
+    f = np.asarray(flags, bool)
+    n = len(f)
+    if not n:
+        return {"hits": 0, "n": 0, "rate": None, "lo": None, "hi": None}
+    b = f[np.random.default_rng(seed).integers(0, n, (n_boot, n))].mean(1)
+    return {"hits": int(f.sum()), "n": n, "rate": int(f.sum()) / n,
+            "lo": float(np.percentile(b, 2.5)), "hi": float(np.percentile(b, 97.5))}
+
+
+def choose_threshold(lib: list[float], other: list[float]) -> float:
+    """The score under which an answer becomes "not sure". It maximises the mean of two shares: library items
+    scoring at or above it (answered) and other items scoring below it (not sure). The candidates are every
+    observed score and -inf, never "not sure"; on a tie the lowest wins. With no other item, -inf."""
+    if not len(other):
+        return -math.inf
+    a, o = np.asarray(lib, float), np.asarray(other, float)
+    return max(sorted({-math.inf, *a.tolist(), *o.tolist()}), key=lambda t: ((a >= t).mean() + (o < t).mean()) / 2)
+
+
 def choose_rule(lps: dict[str, np.ndarray], truth: dict[str, list[int]]) -> tuple[str, int]:
     """The rule with the best mean reciprocal rank (the first such rule on a tie)."""
     return max(RULES, key=lambda rule: np.mean([1 / rank(vote(lps[k], rule), truth[k]) for k in lps]))
@@ -88,12 +112,15 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
         raise ValueError("test items are scored only at milestones")
     name = name or ("dinov2" if model == "dinov2" else Path(model).parent.name)
     folder = paths.RUNS / "eval"
-    rule = None
+    rule = threshold = None
     if side == "test":
         val = folder / f"{name}-validation.json"
         if not val.exists():
             raise ValueError(f"there is no validation report for {name!r}: run it on the validation side first")
-        rule = tuple(json.loads(val.read_text(encoding="utf-8"))["rule"])
+        before = json.loads(val.read_text(encoding="utf-8"))
+        rule = tuple(before["rule"])
+        if "not_sure" in before:   # a week 1 report has none, and then neither has the test
+            threshold = before["not_sure"]["threshold"]
     every = json.loads((paths.PHOTOS / "photoset.json").read_text(encoding="utf-8"))["items"]
     items = [p for p in every if p["status"] == "library" and p["side"] == side]
     if not items:
@@ -121,8 +148,16 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
                      "guesses": [ids[i] for i in np.argsort(-s, kind="stable")[:5]]})
     report = {"model": str(model), "name": name, "side": side, "milestone": milestone, "rule": list(rule), "n": len(rows),
               "tile": topk([r["rank"] for r in rows if r["material"] == "tile"]),
-              "other": topk([r["rank"] for r in rows if r["material"] != "tile"]),
-              "not_in_model": missing, "items": rows, "at": _now()}
+              "other": topk([r["rank"] for r in rows if r["material"] != "tile"])}
+    if side == "validation" or threshold is not None:
+        sure = lambda lp: float(vote(lp, rule).max())   # an item's score: its best voted pattern
+        lib = [sure(lps[p["id"]]) for p in kept]
+        other = [sure(scorer(frame.patch(load_photo(paths.PHOTOS / p["file"]), p.get("corners"))))
+                 for p in every if p["status"] in OTHER and p["side"] == side]
+        threshold = choose_threshold(lib, other) if threshold is None else threshold
+        report["not_sure"] = {"threshold": threshold, "library": share([x < threshold for x in lib]),
+                              "other": share([x < threshold for x in other])}
+    report.update({"not_in_model": missing, "items": rows, "at": _now()})
     folder.mkdir(parents=True, exist_ok=True)
     out = folder / f"{name}-{side}.json"
     tmp = out.with_name(out.name + ".tmp")
@@ -137,12 +172,15 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
 def table(reports: list[Path]) -> str:
     def cell(t):
         return "n/a" if t["rate"] is None else f"{t['rate']:.0%} ({t['lo']:.0%} to {t['hi']:.0%})"
-    lines = ["| name | side | tile items | right first | in the first five | in the first twenty |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| name | side | tile items | right first | in the first five | in the first twenty "
+             "| not sure, with a pattern | not sure, without one |",
+             "|---|---|---|---|---|---|---|---|"]
     for f in reports:
         r = json.loads(Path(f).read_text(encoding="utf-8"))
-        t = r["tile"]
-        lines.append(f"| {r['name']} | {r['side']} | {t['1']['n']} | {cell(t['1'])} | {cell(t['5'])} | {cell(t['20'])} |")
+        t, ns = r["tile"], r.get("not_sure")
+        unsure = f"{cell(ns['library'])} | {cell(ns['other'])}" if ns else "n/a | n/a"
+        lines.append(f"| {r['name']} | {r['side']} | {t['1']['n']} | {cell(t['1'])} | {cell(t['5'])} | {cell(t['20'])} "
+                     f"| {unsure} |")
     return "\n".join(lines)
 
 

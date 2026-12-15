@@ -1,4 +1,5 @@
 import json
+import math
 import numpy as np, pytest
 from PIL import Image
 from khatem import catalogue, evaluate, library, paths, tiles
@@ -88,3 +89,44 @@ def test_a_photo_set_that_moves_a_fixed_building_is_refused(tmp_path, monkeypatc
     (tmp_path / "photos/sides.json").write_text(json.dumps({"sides": {"darbatha": "test"}}), encoding="utf-8")
     with pytest.raises(ValueError, match="split again"):
         evaluate.run("runs/x/ident.pt", "validation")
+
+def test_the_threshold_balances_both_errors():
+    assert evaluate.choose_threshold([.9, .8, .7, .2], [.1, .3, .75]) == .8
+
+def test_with_nothing_to_tell_apart_it_is_never_unsure():
+    assert evaluate.choose_threshold([.9, .8], []) == -math.inf
+
+def shade_scorer(n):
+    def score(img):
+        v = int(round(float(img.mean()))); p = np.full(n, (1 - v / 255) / (n - 1)); p[v % n] = v / 255
+        return np.log(p)[None]
+    return score, [f"p{i}" for i in range(n)]
+
+def shade_set(tmp_path, items):        # items: (id, side, status, shade, patterns)
+    (tmp_path / "photos/raw").mkdir(parents=True)
+    rows = []
+    for i, (iid, side, status, v, pats) in enumerate(items):
+        Image.fromarray(np.full((200, 200, 3), v, np.uint8)).save(tmp_path / f"photos/raw/{iid}.png")
+        rows.append({"id": f"{iid}#0", "photo": iid, "item": 0, "corners": None, "file": f"raw/{iid}.png", "status": status,
+                     "patterns": pats, "material": "tile", "building": f"b{i}", "side": side})
+    (tmp_path / "photos/photoset.json").write_text(json.dumps({"items": rows, "counts": {}}), encoding="utf-8")
+
+def test_validation_sets_the_threshold_and_the_test_reuses_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "PHOTOS", tmp_path / "photos"); monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(evaluate, "network_scorer", lambda path: shade_scorer(10))
+    shade_set(tmp_path, [("a", "validation", "library", 230, ["p0"]), ("b", "validation", "library", 201, ["p1"]),
+                         ("c", "validation", "no_pattern", 52, []), ("d", "test", "library", 222, ["p2"]),
+                         ("e", "test", "not_in_library", 63, [])])
+    val = evaluate.run("x/ident.pt", "validation", name="t")
+    assert val["not_sure"]["library"]["n"] == 2 and val["not_sure"]["other"]["hits"] == 1
+    test = evaluate.run("x/ident.pt", "test", milestone="m", name="t")
+    assert test["not_sure"]["threshold"] == val["not_sure"]["threshold"] and test["not_sure"]["other"]["n"] == 1
+
+def test_a_week_1_report_still_serves_the_test(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "PHOTOS", tmp_path / "photos"); monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(evaluate, "network_scorer", lambda path: shade_scorer(10))
+    shade_set(tmp_path, [("a", "validation", "library", 230, ["p0"]), ("d", "test", "library", 222, ["p2"])])
+    (tmp_path / "runs/eval").mkdir(parents=True)
+    (tmp_path / "runs/eval/t-validation.json").write_text(json.dumps({"rule": ["max", 1]}), encoding="utf-8")
+    rep = evaluate.run("x/ident.pt", "test", milestone="m", name="t")
+    assert "not_sure" not in rep and "n/a" in evaluate.table([tmp_path / "runs/eval/t-test.json"])

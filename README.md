@@ -77,6 +77,8 @@ On the labelling page, a test item is a frame: click the four corners of one pat
 
 Test items are scored only at milestones, with `--side test --milestone <name>`.
 
+Each report also measures "not sure". An item's score is the voted score of its best pattern, and under a threshold the answer is "not sure". Validation sets the threshold: the one with the best mean of two shares, library items answered and items with no library pattern left unsure. The test reuses it. The table gives both shares of unsure answers: "not sure, with a pattern" should be low, and "not sure, without one" high. A week 1 validation report has no threshold, so a test report made from it has none either, and both columns read n/a.
+
 ## The site
 
 The site is static files: there is no server, and nothing leaves the browser. It needs Node.js, and the site's data from `python -m khatem.library site`. From the repository root:
