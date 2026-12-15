@@ -1,5 +1,5 @@
 /** The pattern page: the drawing repeated to fill its frame, and its passport. */
-import { bounds, svg, type Box, type Pattern } from "./draw";
+import { bounds, svg, type Box, type Pattern, type Rec } from "./draw";
 import { MAX_TILES, download, exportName, exportSvg, tileCount } from "./export";
 import { LIBRARY, count, esc, fileName } from "./html";
 import { mapSvg, recordsTable, timelineSvg } from "./passport";
@@ -62,11 +62,25 @@ export async function patternPage(root: HTMLElement, id: string, current: () => 
       <p class="note">A mark is a place where the catalogue records this exact pattern. The date is usually the building's.</p>
       <p class="counts">${p.records.length === 0 ? "No record." : `${count(p.records.length)} ${p.records.length === 1 ? "record" : "records"}, ${count(placedOnMap)} on the map.`}</p>
       <div class="where">${mapSvg(p.records, map)}</div>
-      <div class="when">${timelineSvg(p.records)}</div>
+      <div class="when"></div>
       ${recordsTable(p.records)}
     </section>
     <p class="source"><a href="${esc(p.page)}" rel="noreferrer">Its page in the Tiling Database</a></p>`;
+  fitTimeline(root.querySelector<HTMLElement>(".when")!, p.records);
   exportPanel(root.querySelector<HTMLFormElement>("form.export")!, p);
+}
+
+/** The timeline at its box's own width, drawn again when that changes, as when a phone is turned. */
+function fitTimeline(box: HTMLElement, records: Rec[]): void {
+  let drawn = 0;
+  const draw = () => {
+    const width = Math.round(box.clientWidth);
+    if (width === 0 || width === drawn) return;
+    drawn = width;
+    box.innerHTML = timelineSvg(records, width);
+  };
+  draw();
+  new ResizeObserver(draw).observe(box);
 }
 
 /** Width and height in cm, the repeat size in cm, and [ SVG ]: the file is made and saved in the browser. */

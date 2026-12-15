@@ -8,6 +8,11 @@ def test_max_rule_takes_each_patterns_best_crop():
     lp = np.log(np.array([[.7, .2, .1], [.1, .1, .8]]))
     assert evaluate.vote(lp, ("max", 1)).argmax() == 2
 
+@pytest.mark.parametrize("rule", [("mean", 0), ("sharp", 1), ("sharp", 2), ("sharp", 3)])
+def test_more_crops_of_the_same_wall_are_no_surer(rule):  # or one threshold couldn't serve small and large photos
+    lp = np.log(np.array([[.7, .2, .1], [.1, .1, .8]]))
+    assert np.allclose(evaluate.vote(np.tile(lp, (4, 1)), rule), evaluate.vote(lp, rule))
+
 def test_rank_takes_the_best_of_several_true_patterns():
     assert evaluate.rank(np.array([.1, .5, .3, .9]), [2, 1]) == 2
 

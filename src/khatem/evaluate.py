@@ -43,7 +43,9 @@ def network_scorer(path: Path, device: str = "cuda") -> tuple[Scorer, list[str]]
 
 
 def vote(lp: np.ndarray, rule: tuple[str, int]) -> np.ndarray:
-    """The score() of research/scripts/test_real.py: one score per pattern from the crops' log-probabilities."""
+    """The score() of research/scripts/test_real.py: one score per pattern from the crops' log-probabilities.
+    "sharp" was a sum there. Here it is a mean, which ranks the same but doesn't grow with the number of crops,
+    so one "not sure" threshold serves small and large photos."""
     kind, k = rule; p = np.exp(lp); conf = p.max(1)
     if kind == "mean": return p.mean(0)
     if kind == "top":  # average the surest crops
@@ -51,7 +53,7 @@ def vote(lp: np.ndarray, rule: tuple[str, int]) -> np.ndarray:
     if kind == "logtop":
         j = np.argsort(-conf)[:k]; return lp[j].clip(-12).mean(0)
     if kind == "max": return np.sort(p, 0)[-k:].mean(0)
-    if kind == "sharp": return (p * conf[:, None] ** k).sum(0)
+    if kind == "sharp": return (p * conf[:, None] ** k).mean(0)
     raise ValueError(f"unknown rule {rule!r}")
 
 

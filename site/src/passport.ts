@@ -64,12 +64,15 @@ export function mapSvg(records: Rec[], land: number[][]): string {
     `<path class="land" d="${paths.join("")}"/>${dots.join("")}</svg>`;
 }
 
-/** Years 0 to 1900, as in the atlas, longer only if a record is later; one mark per dated record. */
-export function timelineSvg(records: Rec[]): string {
+/**
+ * Years 0 to 1900, as in the atlas, longer only if a record is later; one mark per dated record. W is the width it
+ * will have on the page, in pixels, so the years read the same on a phone: only their spacing changes.
+ */
+export function timelineSvg(records: Rec[], W = 1000): string {
   const dated = records.map(r => ({ r, y: years(r) })).filter((d): d is { r: Rec, y: [number, number] } => d.y !== null);
   if (dated.length === 0) return `<p class="empty">No dated record.</p>`;
   const end = Math.max(1900, Math.ceil(Math.max(...dated.map(d => d.y[1])) / 50) * 50);
-  const W = 1000, L = 20, R = 20, row = 18, x = (year: number) => L + year / end * (W - L - R);
+  const L = 20, R = 20, row = 18, x = (year: number) => L + year / end * (W - L - R);
   const lanes: number[] = [], bars: string[] = [];
   for (const { r, y } of [...dated].sort((a, b) => a.y[0] - b.y[0])) {
     const a = x(y[0]), b = Math.max(x(y[1]), a + 8);
@@ -79,7 +82,8 @@ export function timelineSvg(records: Rec[]): string {
       `<title>${esc(when(y))}: ${esc(r.place)}</title></rect>`);
   }
   const top = lanes.length * row + 4, ticks: string[] = [];
-  for (let t = 0; t <= end; t += 200) {
+  const step = [200, 400, 500].find(s => x(s) - x(0) >= 40) ?? 1000;   // "1800" is about 30 pixels wide
+  for (let t = 0; t <= end; t += step) {
     ticks.push(`<line x1="${f(x(t))}" x2="${f(x(t))}" y1="${top}" y2="${top + 5}"/>` +
       `<text x="${f(x(t))}" y="${top + 19}">${t}</text>`);
   }
