@@ -17,6 +17,9 @@ dependencies = [
     "pypdf",
     "mlflow",
     "timm",
+    "onnx",
+    "onnxscript",
+    "onnxruntime",
 ]
 
 [project.optional-dependencies]

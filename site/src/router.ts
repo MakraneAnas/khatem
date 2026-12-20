@@ -1,13 +1,25 @@
 /** Pages live in the address's hash, so the site needs no server. */
 
-export type Route = { page: "browse" } | { page: "pattern", id: string };
+export type Route = { page: "home" | "browse" | "photo" | "matches" } | { page: "pattern", id: string };
 
-/** "#/p/<id>" is a pattern page; anything else is browse. */
+/** "#/p/<id>" is a pattern page, "#/browse", "#/photo" and "#/matches" are themselves, and anything else is home. */
 export function route(hash: string): Route {
-  const m = /^#\/p\/(.+)$/.exec(hash);
-  if (!m) return { page: "browse" };
-  try { return { page: "pattern", id: decodeURIComponent(m[1]) }; } catch { return { page: "pattern", id: m[1] }; }
+  const p = /^#\/p\/(.+)$/.exec(hash);
+  if (p) {
+    try { return { page: "pattern", id: decodeURIComponent(p[1]) }; } catch { return { page: "pattern", id: p[1] }; }
+  }
+  const own = /^#\/(browse|photo|matches)$/.exec(hash);
+  return { page: own ? own[1] as "browse" | "photo" | "matches" : "home" };
+}
+
+/** Where a visit ends up. A reload forgets the photo, so its page leads home. Matches without an answer lead to the photo. */
+export function arrive(r: Route, photo: boolean, answer: boolean): Route {
+  const page = r.page === "matches" && !answer ? "photo" : r.page;
+  if (page === "photo") return { page: photo ? "photo" : "home" };
+  return r;
 }
 
 /** Ids are like "data5/J09A": safe in a hash as they are. */
 export const patternHash = (id: string): string => "#/p/" + id;
+
+export const hashOf = (r: Route): string => r.page === "pattern" ? patternHash(r.id) : r.page === "home" ? "#/" : "#/" + r.page;

@@ -99,7 +99,7 @@ export function recordsTable(records: Rec[]): string {
     const y = years(r), date = r.date && y && r.date !== String(y[0]) ? `<small>${esc(r.date)}</small>` : "";
     const note = r.note ? `<small>${esc(r.note)}</small>` : "";
     return `<tr><td>${y ? esc(when(y)) : "No date"}${date}</td><td>${esc(r.place)}${note}</td>` +
-      `<td><span class="dot ${tone(r.culture)}"></span>${esc(r.culture)}</td></tr>`;
+      `<td><span class="culture"><span class="dot ${tone(r.culture)}"></span>${esc(r.culture)}</span></td></tr>`;
   });
   return `<table class="records"><thead><tr><th>When</th><th>Where</th><th>Culture</th></tr></thead>` +
     `<tbody>${rows.join("")}</tbody></table>`;

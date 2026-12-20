@@ -20,3 +20,7 @@ private/
 site/node_modules/
 site/dist/
 site/public/library/
+
+# the network for the phone and the sample photos, built by python -m khatem.phone
+site/public/model/
+site/public/samples/

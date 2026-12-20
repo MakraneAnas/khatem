@@ -11,7 +11,7 @@ export type Entry = {
 export type Filter = { region?: string, star?: number, symmetry?: string, text?: string };
 
 export async function loadIndex(): Promise<Entry[]> {
-  const r = await fetch(LIBRARY + "index.json");
+  const r = await fetch(LIBRARY + "index.json").catch(() => { throw new Error("This list isn't saved yet. Open it once with a connection."); });
   if (!r.ok) throw new Error(`The library's index is missing (${r.status}). Build it with: python -m khatem.library site`);
   return r.json();
 }

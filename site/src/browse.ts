@@ -1,14 +1,29 @@
 /** The browse page: filters, the count, and the grid of thumbnails. */
-import { facets, filterIndex, type Entry, type Filter } from "./data";
+import { facets, filterIndex, loadIndex, type Filter } from "./data";
+import { svg } from "./draw";
 import { LIBRARY, count, esc } from "./html";
+import { kept } from "./offline";
+import { view } from "./pattern";
 import { patternHash } from "./router";
 
 const options = (values: [string | number, number][], name: (v: string | number) => string): string =>
   values.map(([v, n]) => `<option value="${esc(String(v))}">${esc(name(v))} (${count(n)})</option>`).join("");
 
-export function browsePage(root: HTMLElement, all: Entry[]): void {
-  const f = facets(all);
-  root.innerHTML = `
+/** A thumbnail that didn't come, drawn from the pack when it's on this phone. As an image, however many tiles it has. */
+async function redraw(img: HTMLImageElement, id: string): Promise<void> {
+  const p = await kept(id);
+  if (!p) return;
+  const { box, cell } = view(p, { w: 192, h: 192, across: 2.5, tiles: 2000 });
+  const url = URL.createObjectURL(new Blob([svg(p, box, cell)], { type: "image/svg+xml" }));
+  img.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });
+  img.src = url;
+}
+
+export async function browsePage(root: HTMLElement): Promise<void> {
+  const heading = `<h1 tabindex="-1">All patterns</h1>`;
+  root.innerHTML = `${heading}<p class="empty">Loading the library…</p>`;
+  const all = await loadIndex(), f = facets(all);
+  root.innerHTML = `${heading}
     <form class="filters" role="search">
       <label>Region <select name="region"><option value="">All regions</option>${options(f.regions, String)}</select></label>
       <label>Star <select name="star"><option value="">Any star</option>${options(f.stars, v => `${v}-pointed`)}</select></label>
@@ -26,6 +41,11 @@ export function browsePage(root: HTMLElement, all: Entry[]): void {
   const form = root.querySelector("form")!;
   const cards = [...root.querySelectorAll<HTMLLIElement>(".grid li")];
   const shownLine = root.querySelector<HTMLElement>(".count")!, none = root.querySelector<HTMLElement>(".none")!;
+
+  for (const c of cards) {
+    const img = c.querySelector("img")!;
+    img.addEventListener("error", () => void redraw(img, c.dataset.id!), { once: true });
+  }
 
   const update = () => {
     const v = new FormData(form);

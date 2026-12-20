@@ -2,6 +2,7 @@
 import { bounds, svg, type Box, type Pattern, type Rec } from "./draw";
 import { MAX_TILES, download, exportName, exportSvg, tileCount } from "./export";
 import { LIBRARY, count, esc, fileName } from "./html";
+import { kept } from "./offline";
 import { mapSvg, recordsTable, timelineSvg } from "./passport";
 
 /** At most about this many tiles in the page's frame, so a cell of thousands of tiles still draws quickly. */
@@ -9,26 +10,33 @@ const VIEW_TILES = 20000;
 
 let land: Promise<number[][]> | undefined;
 const loadLand = (): Promise<number[][]> => land ??= fetch(LIBRARY + "map.json")
-  .then(r => r.ok ? r.json() : { land: [] }).then(d => d.land ?? []).catch(() => []);
+  .then(r => r.ok ? r.json() : { land: [] }).then(d => d.land ?? []).catch(() => { land = undefined; return []; });
 
+/** From the pack once it's on this phone, which needs no signal, and from the library otherwise. */
 export async function loadPattern(id: string): Promise<Pattern> {
-  const r = await fetch(`${LIBRARY}p/${fileName(id)}.json`);
-  const p = r.ok ? await r.json().catch(() => null) : null;
+  let p = await kept(id);
+  if (!p) try {
+    const r = await fetch(`${LIBRARY}p/${fileName(id)}.json`);
+    if (r.ok) p = await r.json();
+  } catch (e) {
+    if (!(e instanceof SyntaxError)) throw new Error("This drawing isn't saved yet. Open it once with a connection.");
+  }
   if (!p) throw new Error(`The library has no pattern with the id ${id}.`);
   return p;
 }
 
-/** The frame and the cell size: a few repeats across for a pattern that repeats; a drawing fitted with a margin. */
-export function view(p: Pattern): { box: Box, cell: number } {
-  const w = 1200;
+/** The frame and the cell size: a few repeats across for a pattern that repeats; a drawing fitted with a margin. The
+ * page's own frame, or one of `w` by `h` with that many repeats across and at most about that many tiles. */
+export function view(p: Pattern, o?: { w: number, h: number, across: number, tiles: number }): { box: Box, cell: number } {
+  const { w, across, tiles } = o ?? { w: 1200, across: 3.5, tiles: VIEW_TILES }, margin = w / 30;
   if (p.kind === "repeats" && p.cell.length === 2) {
-    const [a, b] = p.cell, area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1, h = 600;
-    const cell = Math.max(w / (3.5 * Math.max(1, Math.hypot(b[0], b[1]))), Math.sqrt(p.tiles.length * w * h / (VIEW_TILES * area)));
+    const [a, b] = p.cell, area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1, h = o?.h ?? 600;
+    const cell = Math.max(w / (across * Math.max(1, Math.hypot(b[0], b[1]))), Math.sqrt(p.tiles.length * w * h / (tiles * area)));
     return { box: { w, h }, cell };
   }
   const [x0, y0, x1, y1] = bounds(p.tiles), dw = Math.max(x1 - x0, 1e-9), dh = Math.max(y1 - y0, 1e-9);
-  const h = Math.round(Math.min(1000, Math.max(360, w * dh / dw)));
-  return { box: { w, h }, cell: Math.min((w - 40) / dw, (h - 40) / dh) * Math.max(dw, dh) };
+  const h = o?.h ?? Math.round(Math.min(1000, Math.max(360, w * dh / dw)));
+  return { box: { w, h }, cell: Math.min((w - margin) / dw, (h - margin) / dh) * Math.max(dw, dh) };
 }
 
 function stars(s: number[]): string {
@@ -37,16 +45,24 @@ function stars(s: number[]): string {
   return (n.length === 1 ? n[0] : `${n.slice(0, -1).join(", ")} and ${n[n.length - 1]}`) + "-pointed stars";
 }
 
-export async function patternPage(root: HTMLElement, id: string, current: () => boolean): Promise<void> {
-  root.innerHTML = `<p class="back"><a href="#/">All patterns</a></p><p class="empty">Loading ${esc(id)}…</p>`;
-  const [p, map] = await Promise.all([loadPattern(id), loadLand()]);
+/** `matches` says the page was opened from the matches, so the way back leads there. */
+export async function patternPage(root: HTMLElement, id: string, current: () => boolean, matches: boolean): Promise<void> {
+  const back = `<p class="back">${matches ? `<a href="#/matches">Back to the matches</a>` : `<a href="#/browse">All patterns</a>`}</p>`;
+  root.innerHTML = `${back}<p class="empty">Loading ${esc(id)}…</p>`;
+  let p: Pattern, map: number[][];
+  try { [p, map] = await Promise.all([loadPattern(id), loadLand()]); } catch (e) {
+    if (!current()) return;
+    document.title = "This pattern can't be shown: Khatem";
+    root.innerHTML = `${back}<h1 tabindex="-1">This pattern can't be shown</h1><p class="error">${esc(e instanceof Error ? e.message : String(e))}</p>`;
+    return;
+  }
   if (!current()) return;
   document.title = `${p.title}: Khatem`;
   const { box, cell } = view(p), placedOnMap = p.records.filter(r => r.at).length;
   const facts = [p.id, p.symmetry ? `symmetry ${p.symmetry}` : "", stars(p.stars), p.regions.join(", ")].filter(Boolean);
   root.innerHTML = `
-    <p class="back"><a href="#/">All patterns</a></p>
-    <h1>${esc(p.title)}</h1>
+    ${back}
+    <h1 tabindex="-1">${esc(p.title)}</h1>
     <p class="facts">${facts.map(esc).join(" · ")}</p>
     <figure class="drawing">${svg(p, box, cell)}
       <figcaption>${p.kind === "repeats" ? "Repeated to fill the frame." : "Shown as drawn: this drawing doesn't repeat."}</figcaption></figure>

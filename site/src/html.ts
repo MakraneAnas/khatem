@@ -1,4 +1,5 @@
-/** Small things every page shares: escaping, the credit, the library's folder. */
+/** Small things every page shares: escaping, the credits, the library's folder. */
+import type { Sample } from "./shot";
 
 export const CREDIT = "Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0";
 export const LICENCE = "https://creativecommons.org/licenses/by-nc-sa/2.0/";
@@ -16,3 +17,10 @@ export const esc = (s: string): string => s.replace(/[&<>"']/g, c => ENTITY[c]);
 
 /** 1335 -> "1,335". */
 export const count = (n: number): string => n.toLocaleString("en-US");
+
+/** How many patterns the library holds, for the pages that don't load its index. */
+export const PATTERNS = "1,335";
+
+/** A sample photo's place, author and licence, with their links. */
+export const photoCredit = (s: Sample): string => `<a href="${esc(s.page)}" rel="noreferrer">${esc(s.place)}</a>, by ${esc(s.author)},
+  <a href="${esc(s.licence_url)}" rel="license noreferrer">${esc(s.licence)}</a>`;

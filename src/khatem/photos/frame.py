@@ -53,11 +53,16 @@ def check(corners, w: int, h: int, min_side: int = MIN_SIDE) -> str | None:
     return None
 
 
-def shape(corners, w: int, h: int, longest: int | None = None) -> tuple[int, int]:
-    """The frame's width and height in pixels on a w x h photo: the means of its opposite sides, scaled whole to fit
-    between MIN_SIDE and MAX_SIDE, or so that the longer is `longest`."""
+def measure(corners, w: int, h: int) -> tuple[float, float]:
+    """The frame's own width and height in pixels on a w x h photo: the means of its opposite sides."""
     s = _sides(_pixels(corners, w, h).astype(np.float64))
-    fw, fh = float(s[0] + s[2]) / 2, float(s[1] + s[3]) / 2
+    return float(s[0] + s[2]) / 2, float(s[1] + s[3]) / 2
+
+
+def shape(corners, w: int, h: int, longest: int | None = None) -> tuple[int, int]:
+    """What `measure` gives, in whole pixels, scaled whole to fit between MIN_SIDE and MAX_SIDE, or so that the longer
+    side is `longest`."""
+    fw, fh = measure(corners, w, h)
     if longest:
         f = longest / max(fw, fh)
     elif max(fw, fh) > MAX_SIDE:

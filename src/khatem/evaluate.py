@@ -117,7 +117,7 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
         raise ValueError("a rule is given on validation only: the test reuses the validation rule")
     if side == "test" and not milestone:
         raise ValueError("test items are scored only at milestones")
-    name = name or ("dinov2" if model == "dinov2" else Path(model).parent.name)
+    name = name or (model if model in ("dinov2", "phone") else Path(model).parent.name)
     folder = paths.RUNS / "eval"
     threshold = None
     if side == "test":
@@ -133,9 +133,14 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
     if not items:
         raise ValueError(f"photoset.json has no library items on the {side} side")
     split.fix_sides(every, paths.PHOTOS / "sides.json")   # from the first score on, no item changes side
+    look = lambda p: frame.patch(load_photo(paths.PHOTOS / p["file"]), p.get("corners"))
     if model == "dinov2":
         from khatem import baseline
         scorer, ids = baseline.scorer()
+    elif model == "phone":   # what the app does, through the app's own files
+        from khatem import phone
+        scorer, ids, look = phone.scorer()
+        rule = rule or phone.exported()["rule"]
     else:
         scorer, ids = network_scorer(Path(model))
     pos = {p: i for i, p in enumerate(ids)}
@@ -144,7 +149,7 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
         t = [pos[x] for x in p["patterns"] if x in pos]
         if not t:
             missing.append(p["id"]); continue
-        lps[p["id"]] = scorer(frame.patch(load_photo(paths.PHOTOS / p["file"]), p.get("corners")))
+        lps[p["id"]] = scorer(look(p))
         truth[p["id"]] = t
         kept.append(p)
     rule = tuple(rule) if rule else choose_rule(lps, truth)
@@ -159,8 +164,7 @@ def run(model: str, side: str, milestone: str | None = None, name: str | None = 
     if side == "validation" or threshold is not None:
         sure = lambda lp: float(vote(lp, rule).max())   # an item's score: its best voted pattern
         lib = [sure(lps[p["id"]]) for p in kept]
-        other = [sure(scorer(frame.patch(load_photo(paths.PHOTOS / p["file"]), p.get("corners"))))
-                 for p in every if p["status"] in OTHER and p["side"] == side]
+        other = [sure(scorer(look(p))) for p in every if p["status"] in OTHER and p["side"] == side]
         threshold = choose_threshold(lib, other) if threshold is None else threshold
         report["not_sure"] = {"threshold": threshold, "library": share([x < threshold for x in lib]),
                               "other": share([x < threshold for x in other])}
@@ -195,7 +199,7 @@ def main():
     ap = argparse.ArgumentParser(prog="python -m khatem.evaluate")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--model", required=True, help="a checkpoint path, or dinov2")
+    r.add_argument("--model", required=True, help="a checkpoint path, dinov2, or phone: the app's own files")
     r.add_argument("--side", required=True, choices=SIDES)
     r.add_argument("--milestone")
     r.add_argument("--name")

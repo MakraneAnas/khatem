@@ -1,4 +1,4 @@
-import json, re
+import gzip, json, re
 
 import numpy as np, pytest
 from khatem import catalogue, library, tiles
@@ -43,3 +43,10 @@ def test_the_site_data(tmp_path):
     assert [e["id"] for e in index] == ["data211/BON21", "data0/RD1"] and counts["patterns"] == 2
     assert (tmp_path / "p/data211__BON21.json").exists() and (tmp_path / index[0]["thumb"]).exists()
     assert json.loads((tmp_path / "map.json").read_text(encoding="utf-8"))["land"]
+
+def test_the_pack_holds_every_pattern_file(tmp_path):
+    texts = {"data5__J09A": '{"id": "data5/J09A"}', "data8__PG155": '{"title": "Médersa"}'}; (tmp_path / "p").mkdir()
+    for name, t in texts.items(): (tmp_path / f"p/{name}.json").write_text(t, encoding="utf-8")
+    assert library.pack(tmp_path) == 2
+    where, data = json.loads((tmp_path / "patterns.json").read_text(encoding="utf-8")), (tmp_path / "patterns.bin").read_bytes()
+    assert {k: gzip.decompress(data[a:a + n]).decode("utf-8") for k, (a, n) in where.items()} == texts

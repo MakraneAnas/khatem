@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khatem: the browser against Python</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 1rem; max-width: 60rem; }
+  #now { font-weight: 700; font-size: 1.15rem; }
+  #out { white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+  canvas { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<h1>The browser against Python</h1>
+<p>For development only. Each validation photo goes through the app's own code in this browser, and its answer is compared with Python's.</p>
+<p id="now" role="status">Starting…</p>
+<p><label>A photo of your own: <input id="own" type="file" accept="image/*" disabled></label> It stays on this device. Ready once the check is done.</p>
+<p id="mine" role="status"></p>
+<canvas id="crop" width="0" height="0"></canvas>
+<div id="out"></div>
+<script type="module" src="./check.ts"></script>
+</body>
+</html>

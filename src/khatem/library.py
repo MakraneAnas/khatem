@@ -2,12 +2,14 @@
 
     python -m khatem.library        thumbnails and the browsing index, in data/library
     python -m khatem.library site   the site's data, in site/public/library
+    python -m khatem.library pack   only its pack: every pattern in one file, for a phone to keep
 
 Drawings and records: Tiling Database, Brian Wichmann, MIT Libraries and
 Aga Khan Documentation Center, CC BY-NC-SA 2.0.
 """
 import argparse
 import csv
+import gzip
 import json
 import os
 import re
@@ -126,8 +128,22 @@ def atlas() -> dict:
     return json.loads(re.sub(r"^\s*const DATA\s*=\s*", "", text).rstrip().rstrip(";"))
 
 
+def pack(out: Path) -> int:
+    """Put the pattern files of `out`/p in patterns.bin, each gzipped by itself, one after the other, so that a phone
+    keeps one file and opens one pattern of it at a time. patterns.json says where: {"data5__J09A": [start, length]}.
+    Returns how many there are."""
+    out, where, at = Path(out), {}, 0
+    with open(out / "patterns.bin", "wb") as f:
+        for p in sorted((out / "p").glob("*.json")):
+            b = gzip.compress(p.read_bytes(), 9, mtime=0)  # no date: the same patterns give the same file
+            where[p.stem] = [at, f.write(b)]
+            at += len(b)
+    (out / "patterns.json").write_text(json.dumps(where, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(where)
+
+
 def build_site(ids: list[str], out: Path, lattices: dict | None = None) -> dict:
-    """Write the site's data into `out`: index.json, p/<id>.json, thumbs/<id>.webp (192 px) and map.json.
+    """Write the site's data into `out`: index.json, p/<id>.json, thumbs/<id>.webp (192 px), map.json and the pack.
     `lattices` maps ids to cells.find's answers (data/library/cells.json); missing ones are measured.
     Returns the counts: patterns, each kind, records, and records on the map."""
     out = Path(out)
@@ -145,23 +161,30 @@ def build_site(ids: list[str], out: Path, lattices: dict | None = None) -> dict:
         counts.update({"patterns": 1, p["kind"]: 1, "records": len(p["records"]), "on_map": sum(x["at"] is not None for x in p["records"])})
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "map.json").write_text(json.dumps({"land": atlas()["land"]}, separators=(",", ":")), encoding="utf-8")
+    pack(out)
     return dict(counts)
 
 
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="python -m khatem.library")
-    p.add_argument("command", nargs="?", choices=["index", "site"], default="index",
-                   help="index: thumbnails and the browsing index in data/library; site: the site's data in site/public/library")
+    p.add_argument("command", nargs="?", choices=["index", "site", "pack"], default="index",
+                   help="index: thumbnails and the browsing index in data/library; site: the site's data in site/public/library; "
+                        "pack: only the one file of every pattern in it")
     a = p.parse_args(argv)
     t = time.time()
     if a.command == "index":
         index = build_index(catalogue.mediterranean_ids(), paths.LIBRARY)
         print(f"{len(index)} patterns indexed in {time.time() - t:.0f} s")
         return
+    out = paths.ROOT / "site/public/library"
+    if a.command == "pack":
+        n = pack(out)
+        print(f"{n:,} patterns in {out / 'patterns.bin'}, {(out / 'patterns.bin').stat().st_size / 1e6:.1f} MB ({time.time() - t:.0f} s)")
+        return
     known = paths.LIBRARY / "cells.json"
     lattices = json.loads(known.read_text(encoding="utf-8")) if known.exists() else None
-    c = build_site(catalogue.mediterranean_ids(), paths.ROOT / "site/public/library", lattices)
+    c = build_site(catalogue.mediterranean_ids(), out, lattices)
     print(f"{c['patterns']} patterns: {c.get('repeats', 0)} repeat, {c.get('border', 0)} borders, {c.get('drawn', 0)} as drawn; "
           f"{c['records']} records, {c['on_map']} on the map ({time.time() - t:.0f} s"
           + (", repeat cells from data/library/cells.json)" if lattices else ")"))
