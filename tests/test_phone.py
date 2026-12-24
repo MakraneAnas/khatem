@@ -1,4 +1,5 @@
 import gzip, json
+from pathlib import Path
 import numpy as np, pytest, torch
 from PIL import Image
 from khatem import evaluate, net, paths, phone
@@ -12,11 +13,17 @@ def test_a_frame_is_brought_to_800_px_before_it_is_straightened():
     assert phone.view(img, None).shape[:2] == (600, 800)
     assert phone.view(img, [[.1, .1], [.3, .1], [.3, .3], [.1, .3]]).shape[:2] == (300, 400)   # small already: left alone
 
-def test_the_8_bit_file_answers_like_the_network():
-    x, data = torch.rand(3, 3, 160, 160), phone.to_onnx(tiny())
+@pytest.fixture(scope="module")
+def network(): return phone.to_onnx(tiny())
+
+def test_the_8_bit_file_answers_like_the_network(network):
+    x = torch.rand(3, 3, 160, 160)
     with torch.no_grad(): want = tiny()(x).numpy()
-    got = phone.session(data).run(None, {"crops": x.numpy()})[0]
-    assert len(data) < 12e6 and np.abs(got - want).max() < .1
+    got = phone.session(network).run(None, {"crops": x.numpy()})[0]
+    assert len(network) < 12e6 and np.abs(got - want).max() < .1
+
+def test_the_network_file_names_no_folder_of_this_computer(network):   # PyTorch notes where the code of each step is
+    assert not any(x in network for x in (str(Path(net.__file__).parent).encode(), b"site-packages", b"pkg.torch"))
 
 @pytest.fixture
 def exported(tmp_path, monkeypatch):

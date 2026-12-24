@@ -81,6 +81,8 @@ def to_onnx(model) -> bytes:
     nodes += list(m.graph.node)
     del m.graph.initializer[:], m.graph.node[:]
     m.graph.initializer.extend(kept); m.graph.node.extend(nodes)
+    for part in (m.graph, *m.graph.node, *m.graph.value_info, *m.graph.input, *m.graph.output):
+        part.ClearField("metadata_props")   # PyTorch's notes: they name the folders of this computer
     onnx.checker.check_model(m)
     return m.SerializeToString()
 
