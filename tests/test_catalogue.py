@@ -15,6 +15,7 @@ def test_zip_slip_is_refused(tmp_path):
     assert not (tmp_path / "evil.txt").exists() and not (tmp_path / "out").exists()
 
 
+@pytest.mark.catalogue
 def test_the_whole_catalogue_is_there():
     tiling = catalogue.unzip()
     assert len(list((tiling / "pdf").glob("*.pdf"))) == 2937

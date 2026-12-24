@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from khatem import catalogue, cells, tiles
 
@@ -47,6 +48,7 @@ def test_layers_keep_the_drawing_order():
     assert min(k for k, c in enumerate(order) if c == RED) > max(k for k, c in enumerate(order) if c == BLUE)
 
 
+@pytest.mark.catalogue
 def test_real_drawings():
     polys = tiles.read_pdf(catalogue.drawing("data211/BON21"))[0]
     lat = cells.find(polys)

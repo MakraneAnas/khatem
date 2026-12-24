@@ -71,17 +71,17 @@ def test_the_sites_fixture_is_what_python_answers_today():
 
 def test_samples_keep_the_photo_and_its_credit(exported, monkeypatch):
     _, root = exported
-    monkeypatch.setattr(paths, "SAMPLES", root / "samples"); monkeypatch.setattr(phone, "SAMPLES", ("p0#0",))
+    monkeypatch.setattr(paths, "SAMPLES", root / "samples"); monkeypatch.setattr(phone, "SAMPLES", {"p0#0": "a pillar"})
     phone.samples()
     s = json.loads((root / "samples/samples.json").read_text(encoding="utf-8"))[0]
     assert (root / "samples" / s["file"]).read_bytes() == (root / "photos/raw/p0.png").read_bytes()
     assert (s["author"], s["licence"], s["patterns"]) == ("A. Person", "CC BY-SA 4.0", ["a/0"]) and s["page"].startswith("https://commons")
-    assert s["licence_url"] == "https://creativecommons.org/licenses/by-sa/4.0/" and s["place"] == "b0"
+    assert s["licence_url"] == "https://creativecommons.org/licenses/by-sa/4.0/" and s["place"] == "b0 (a pillar)"   # two photos may show one building
     with Image.open(root / "samples" / s["thumb"]) as im: assert min(im.size) == 320
 
 def test_a_test_photo_is_never_a_sample(exported, monkeypatch):
     f = exported[1] / "photos/photoset.json"; f.write_text(f.read_text(encoding="utf-8").replace('"validation"', '"test"'), encoding="utf-8")
-    monkeypatch.setattr(phone, "SAMPLES", ("p0#0",))
+    monkeypatch.setattr(phone, "SAMPLES", {"p0#0": ""})
     with pytest.raises(ValueError, match="validation"): phone.samples(exported[1] / "samples")
     assert not (exported[1] / "samples").exists()
 

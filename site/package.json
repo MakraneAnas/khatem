@@ -3,8 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The Khatem pattern library: browse the 1,335 patterns, read where they are recorded, export them.",
-  "license": "CC-BY-NC-SA-2.0",
+  "description": "Khatem: find a wall's geometric pattern among 1,335, in the browser.",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

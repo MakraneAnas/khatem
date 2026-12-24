@@ -2,8 +2,8 @@ import { expect, test } from "vitest";
 import { arrive, route } from "./router";
 
 test("routes", () => {
-  expect(["", "#/", "#/nowhere", "#/browse", "#/photo", "#/matches"].map(h => route(h).page))
-    .toEqual(["home", "home", "home", "browse", "photo", "matches"]);
+  expect(["", "#/", "#/nowhere", "#/browse", "#/photo", "#/matches", "#/saved", "#/how"].map(h => route(h).page))
+    .toEqual(["home", "home", "home", "browse", "photo", "matches", "saved", "how"]);
   expect(route("#/p/data5/J09A")).toEqual({ page: "pattern", id: "data5/J09A" });
 });
 test("a page without its photo leads back", () => {

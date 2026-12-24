@@ -34,7 +34,10 @@ function runtime(): Plugin {
 }
 
 /** What the Python side writes in public/: a file of each folder, and its command. */
-const DATA = { "library/patterns.bin": "khatem.library pack", "model/model.json": "khatem.phone export", "samples/samples.json": "khatem.phone samples" };
+const DATA = { "library/patterns.bin": "khatem.library pack", "model/model.json": "khatem.phone export", "samples/samples.json": "khatem.phone samples",
+  "results/results.json": "khatem.results" };
+
+const LINKED = "preview.jpg";   // shown with a link to the site, and never on it
 
 /** sw.js, told what this build is made of: the files to keep at once, and a name for each cache, made from what it holds.
  * So a new network replaces the network, and nothing else. */
@@ -54,10 +57,12 @@ function offline(): Plugin {
     name: "khatem-offline", apply: "build", enforce: "post",
     generateBundle(_, bundle) {
       for (const [f, command] of Object.entries(DATA)) if (!existsSync(resolve(HERE, "public", f)))
-        this.warn(`public/${f} is missing: run python -m ${command}, then build again`);
+        this.warn(`public/${f} is missing. Unzip site-data.zip in site/public (see README.md), or run python -m ${command}. Then build again.`);
       const built = Object.values(bundle).map((f): File => [f.fileName, f.type === "chunk" ? f.code : f.source]);
+      const beside = readdirSync(resolve(HERE, "public"), { withFileTypes: true }).filter(f => f.isFile() && f.name !== LINKED && !f.name.startsWith("."))
+        .map((f): File => [f.name, readFileSync(resolve(HERE, "public", f.name))]);   // the icons and the manifest
       const ort = ([name]: File): boolean => name.startsWith("ort/");
-      const files = { site: built.filter(f => !ort(f)), ort: built.filter(ort), model: inFolder("model"), library: inFolder("library"), samples: inFolder("samples") };
+      const files = { site: [...built.filter(f => !ort(f)), ...beside], ort: built.filter(ort), model: inFolder("model"), library: inFolder("library"), samples: inFolder("samples"), results: inFolder("results") };
       const names = Object.fromEntries(Object.entries(files).map(([kind, some]) => [kind, `${kind}-${stamp(some)}`]));
       const first = { site: files.site.map(([f]) => f === "index.html" ? "./" : f), samples: files.samples.map(([f]) => f).filter(f => !f.endsWith(".jpg")) };
       this.emitFile({ type: "asset", fileName: "sw.js", source: readFileSync(resolve(HERE, "src/sw.js"), "utf-8")

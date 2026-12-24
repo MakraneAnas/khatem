@@ -1,0 +1,4417 @@
+{
+ "N": 1335,
+ "n_test": 165,
+ "n_tune": 42,
+ "skipped": [
+  "egy_1319.jpg",
+  "tur_0921.jpg",
+  "tur_1002.jpg"
+ ],
+ "how": [
+  "max",
+  1
+ ],
+ "top": {
+  "1": 0.2909090909090909,
+  "5": 0.43636363636363634,
+  "10": 0.5272727272727272,
+  "20": 0.5818181818181818,
+  "50": 0.6909090909090909
+ },
+ "by": {
+  "egy": {
+   "n": 35,
+   "top1": 0.11428571428571428,
+   "top5": 0.11428571428571428,
+   "top20": 0.3142857142857143
+  },
+  "mor": {
+   "n": 48,
+   "top1": 0.5,
+   "top5": 0.7083333333333334,
+   "top20": 0.8541666666666666
+  },
+  "spa": {
+   "n": 44,
+   "top1": 0.36363636363636365,
+   "top5": 0.5454545454545454,
+   "top20": 0.5909090909090909
+  },
+  "syr": {
+   "n": 16,
+   "top1": 0.0625,
+   "top5": 0.1875,
+   "top20": 0.5
+  },
+  "tur": {
+   "n": 22,
+   "top1": 0.13636363636363635,
+   "top5": 0.3181818181818182,
+   "top20": 0.45454545454545453
+  }
+ },
+ "photos": {
+  "egy_0203x.jpg": {
+   "truth": [
+    "data147/F254J"
+   ],
+   "rank": 333,
+   "guess": [
+    "data217/ASL17",
+    "data217/MIRX4",
+    "data193/ISMUS1",
+    "data198/KON2",
+    "data187/F2"
+   ],
+   "score": [
+    0.844,
+    0.737,
+    0.592,
+    0.405,
+    0.393
+   ],
+   "part": "tune"
+  },
+  "egy_0204x.jpg": {
+   "truth": [
+    "data147/F255A"
+   ],
+   "rank": 1239,
+   "guess": [
+    "data18/P4B",
+    "data1/E2",
+    "data198/KON2",
+    "data12/P182-B",
+    "data192/SYR0237"
+   ],
+   "score": [
+    0.906,
+    0.697,
+    0.639,
+    0.499,
+    0.489
+   ],
+   "part": "test"
+  },
+  "egy_0221x.jpg": {
+   "truth": [
+    "data173/EGY0221"
+   ],
+   "rank": 44,
+   "guess": [
+    "data193/TUR0108",
+    "data211/BON45",
+    "data203/COP1",
+    "data199/MIR2",
+    "data198/AJL6"
+   ],
+   "score": [
+    0.741,
+    0.662,
+    0.595,
+    0.589,
+    0.427
+   ],
+   "part": "test"
+  },
+  "egy_0307x.jpg": {
+   "truth": [
+    "data181/EGY0307X"
+   ],
+   "rank": 561,
+   "guess": [
+    "data18/RIG3",
+    "data0/SYR0517B",
+    "data175/MAK1",
+    "data0/FEZ1",
+    "data199/MIR2"
+   ],
+   "score": [
+    0.836,
+    0.764,
+    0.664,
+    0.468,
+    0.459
+   ],
+   "part": "test"
+  },
+  "egy_0334x.jpg": {
+   "truth": [
+    "data13/F52"
+   ],
+   "rank": 1,
+   "guess": [
+    "data13/F52",
+    "data192/TUR0126",
+    "data208/CL41",
+    "data164/PA90",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.948,
+    0.929,
+    0.453,
+    0.425,
+    0.414
+   ],
+   "part": "test"
+  },
+  "egy_0418x.jpg": {
+   "truth": [
+    "data21/P39"
+   ],
+   "rank": 324,
+   "guess": [
+    "data194/FEZ1",
+    "data193/TUR0108",
+    "data0/SYR0517B",
+    "data161/P202B",
+    "data187/F7"
+   ],
+   "score": [
+    0.535,
+    0.461,
+    0.406,
+    0.38,
+    0.368
+   ],
+   "part": "tune"
+  },
+  "egy_0520.jpg": {
+   "truth": [
+    "data18/ELPL34"
+   ],
+   "rank": 557,
+   "guess": [
+    "data217/ASL17",
+    "data159/P218",
+    "data0/FEZ1",
+    "data199/MIR1",
+    "data164/PA90"
+   ],
+   "score": [
+    0.712,
+    0.603,
+    0.576,
+    0.432,
+    0.423
+   ],
+   "part": "test"
+  },
+  "egy_0526.jpg": {
+   "truth": [
+    "data193/B99A"
+   ],
+   "rank": 6,
+   "guess": [
+    "data193/B99",
+    "data198/KON2",
+    "data198/AJL8",
+    "data217/ASL17",
+    "data188/B153"
+   ],
+   "score": [
+    0.809,
+    0.78,
+    0.768,
+    0.672,
+    0.547
+   ],
+   "part": "test"
+  },
+  "egy_0527.jpg": {
+   "truth": [
+    "data11/P100"
+   ],
+   "rank": 8,
+   "guess": [
+    "data198/AJL8",
+    "data217/ASL17",
+    "data8/F421",
+    "data198/AJL9",
+    "data187/F2"
+   ],
+   "score": [
+    0.851,
+    0.775,
+    0.576,
+    0.505,
+    0.433
+   ],
+   "part": "test"
+  },
+  "egy_0608.jpg": {
+   "truth": [
+    "data180/EGY0608"
+   ],
+   "rank": 1073,
+   "guess": [
+    "data0/SYR0517B",
+    "data193/KONYA3",
+    "data0/FEZ1",
+    "data4/P75MR",
+    "data190/MOR0815"
+   ],
+   "score": [
+    0.754,
+    0.606,
+    0.559,
+    0.499,
+    0.42
+   ],
+   "part": "test"
+  },
+  "egy_0613.jpg": {
+   "truth": [
+    "data172/EGY0613"
+   ],
+   "rank": 466,
+   "guess": [
+    "data193/KONYA3",
+    "data211/BON38",
+    "data161/E303A",
+    "data4/P75MR",
+    "data164/PA90"
+   ],
+   "score": [
+    0.795,
+    0.676,
+    0.396,
+    0.335,
+    0.328
+   ],
+   "part": "tune"
+  },
+  "egy_0631.jpg": {
+   "truth": [
+    "data168/WAH1"
+   ],
+   "rank": 16,
+   "guess": [
+    "data164/PA90",
+    "data0/SYR0517B",
+    "data195/N1",
+    "data159/P218",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.516,
+    0.352,
+    0.341,
+    0.332,
+    0.331
+   ],
+   "part": "test"
+  },
+  "egy_0632.jpg": {
+   "truth": [
+    "data160/P120"
+   ],
+   "rank": 1028,
+   "guess": [
+    "data164/PA90",
+    "data215/AL3",
+    "data0/FEZ1",
+    "data181/MOR0501",
+    "data111/G08A"
+   ],
+   "score": [
+    0.535,
+    0.416,
+    0.409,
+    0.353,
+    0.32
+   ],
+   "part": "test"
+  },
+  "egy_0709.jpg": {
+   "truth": [
+    "data184/EGY0709"
+   ],
+   "rank": 1,
+   "guess": [
+    "data184/EGY0709",
+    "data159/P218",
+    "data10/P018",
+    "data194/FEZ1",
+    "data164/PA90"
+   ],
+   "score": [
+    0.855,
+    0.741,
+    0.685,
+    0.653,
+    0.618
+   ],
+   "part": "test"
+  },
+  "egy_0717.jpg": {
+   "truth": [
+    "data188/EGY0717"
+   ],
+   "rank": 405,
+   "guess": [
+    "data195/N4",
+    "data215/AL3",
+    "data198/KON2",
+    "data216/CORDOBA1",
+    "data159/P218"
+   ],
+   "score": [
+    0.641,
+    0.591,
+    0.573,
+    0.483,
+    0.362
+   ],
+   "part": "test"
+  },
+  "egy_0831.jpg": {
+   "truth": [
+    "data187/FIG9"
+   ],
+   "rank": 561,
+   "guess": [
+    "data193/ISMUS1",
+    "data194/FEZ1",
+    "data164/PA90",
+    "data161/E303A",
+    "data191/ROMAN101"
+   ],
+   "score": [
+    0.936,
+    0.808,
+    0.794,
+    0.617,
+    0.435
+   ],
+   "part": "tune"
+  },
+  "egy_0901.jpg": {
+   "truth": [
+    "data4/P43"
+   ],
+   "rank": 70,
+   "guess": [
+    "data0/FEZ1",
+    "data12/P182-C",
+    "data190/BER1",
+    "data174/P2009JR",
+    "data0/SYR0517B"
+   ],
+   "score": [
+    0.673,
+    0.646,
+    0.613,
+    0.569,
+    0.459
+   ],
+   "part": "test"
+  },
+  "egy_0923.jpg": {
+   "truth": [
+    "data8/PG320"
+   ],
+   "rank": 1098,
+   "guess": [
+    "data0/SYR0517B",
+    "data0/FEZ1",
+    "data193/ISMUS1",
+    "data167/P71",
+    "data164/PA90"
+   ],
+   "score": [
+    0.92,
+    0.74,
+    0.553,
+    0.51,
+    0.502
+   ],
+   "part": "test"
+  },
+  "egy_0930.jpg": {
+   "truth": [
+    "data172/EGY0930"
+   ],
+   "rank": 96,
+   "guess": [
+    "data0/FEZ1",
+    "data162/P066B",
+    "data164/PA90",
+    "data195/N1",
+    "data161/E303A"
+   ],
+   "score": [
+    0.583,
+    0.565,
+    0.465,
+    0.42,
+    0.42
+   ],
+   "part": "test"
+  },
+  "egy_0932.jpg": {
+   "truth": [
+    "data12/P179-A",
+    "data12/P179"
+   ],
+   "rank": 212,
+   "guess": [
+    "data12/P182-B",
+    "data164/PA90",
+    "data217/ASL17",
+    "data199/MIR2",
+    "data191/ROMAN103"
+   ],
+   "score": [
+    0.643,
+    0.618,
+    0.587,
+    0.531,
+    0.447
+   ],
+   "part": "test"
+  },
+  "egy_0933.jpg": {
+   "truth": [
+    "data12/P164"
+   ],
+   "rank": 740,
+   "guess": [
+    "data193/KONYA3",
+    "data159/P218",
+    "data164/PA90",
+    "data217/ASL17",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.605,
+    0.586,
+    0.55,
+    0.511,
+    0.465
+   ],
+   "part": "tune"
+  },
+  "egy_0935.jpg": {
+   "truth": [
+    "data12/P179",
+    "data12/P179-A"
+   ],
+   "rank": 48,
+   "guess": [
+    "data10/P018",
+    "data217/ASL17",
+    "data12/P182-C",
+    "data188/B153",
+    "data12/P182-B"
+   ],
+   "score": [
+    0.929,
+    0.927,
+    0.787,
+    0.52,
+    0.482
+   ],
+   "part": "test"
+  },
+  "egy_1022.jpg": {
+   "truth": [
+    "data175/EGY1022"
+   ],
+   "rank": 650,
+   "guess": [
+    "data216/CORDOBA1",
+    "data193/ISMUS1",
+    "data161/E303A",
+    "data217/ASL17",
+    "data159/P218"
+   ],
+   "score": [
+    0.8,
+    0.734,
+    0.707,
+    0.637,
+    0.534
+   ],
+   "part": "test"
+  },
+  "egy_1027.jpg": {
+   "truth": [
+    "data160/ALW"
+   ],
+   "rank": 553,
+   "guess": [
+    "data217/MB1",
+    "data217/ASL17",
+    "data159/P218",
+    "data8/PG140",
+    "data214/MIR13"
+   ],
+   "score": [
+    0.96,
+    0.729,
+    0.616,
+    0.457,
+    0.397
+   ],
+   "part": "test"
+  },
+  "egy_1032.jpg": {
+   "truth": [
+    "data160/ALW"
+   ],
+   "rank": 144,
+   "guess": [
+    "data217/ASL17",
+    "data159/P218",
+    "data10/P018",
+    "data195/N1",
+    "data198/KON2"
+   ],
+   "score": [
+    0.737,
+    0.672,
+    0.616,
+    0.418,
+    0.362
+   ],
+   "part": "test"
+  },
+  "egy_1105.jpg": {
+   "truth": [
+    "data10/P025"
+   ],
+   "rank": 834,
+   "guess": [
+    "data195/N4",
+    "data164/PA90",
+    "data193/ISMUS1",
+    "data0/FEZ1",
+    "data187/F2"
+   ],
+   "score": [
+    0.888,
+    0.789,
+    0.683,
+    0.586,
+    0.535
+   ],
+   "part": "tune"
+  },
+  "egy_1109.jpg": {
+   "truth": [
+    "data192/TUR0129",
+    "data209/BON10",
+    "data161/P222"
+   ],
+   "rank": 122,
+   "guess": [
+    "data164/PA90",
+    "data0/FEZ1",
+    "data195/N4",
+    "data190/MOR0815",
+    "data188/ERD1"
+   ],
+   "score": [
+    0.793,
+    0.779,
+    0.512,
+    0.383,
+    0.341
+   ],
+   "part": "test"
+  },
+  "egy_1110.jpg": {
+   "truth": [
+    "data174/EGY1110"
+   ],
+   "rank": 20,
+   "guess": [
+    "data164/PA90",
+    "data217/MIRX4",
+    "data0/FEZ1",
+    "data203/S32A",
+    "data193/ISMUS1"
+   ],
+   "score": [
+    0.734,
+    0.679,
+    0.652,
+    0.468,
+    0.425
+   ],
+   "part": "test"
+  },
+  "egy_1130.jpg": {
+   "truth": [
+    "data10/P008"
+   ],
+   "rank": 36,
+   "guess": [
+    "data0/SYR0517B",
+    "data217/ASL17",
+    "data159/P218",
+    "data188/ERD1",
+    "data1/E2"
+   ],
+   "score": [
+    0.717,
+    0.706,
+    0.627,
+    0.508,
+    0.444
+   ],
+   "part": "test"
+  },
+  "egy_1217.jpg": {
+   "truth": [
+    "data172/EGY1217"
+   ],
+   "rank": 19,
+   "guess": [
+    "data212/BON126",
+    "data159/P218",
+    "data190/MOR1118",
+    "data217/ASL17",
+    "data169/P165"
+   ],
+   "score": [
+    0.8,
+    0.729,
+    0.618,
+    0.522,
+    0.47
+   ],
+   "part": "test"
+  },
+  "egy_1221.jpg": {
+   "truth": [
+    "data172/EGY1221"
+   ],
+   "rank": 3,
+   "guess": [
+    "data10/P018",
+    "data186/P075",
+    "data172/EGY1221",
+    "data187/F2",
+    "data159/P218"
+   ],
+   "score": [
+    0.738,
+    0.719,
+    0.549,
+    0.546,
+    0.544
+   ],
+   "part": "tune"
+  },
+  "egy_1301.jpg": {
+   "truth": [
+    "data187/FIG6",
+    "data162/P082",
+    "data188/CRES3"
+   ],
+   "rank": 37,
+   "guess": [
+    "data164/PA90",
+    "data0/SYR0517B",
+    "data174/SPA1700A",
+    "data0/FEZ1",
+    "data10/P023-D"
+   ],
+   "score": [
+    0.871,
+    0.785,
+    0.529,
+    0.51,
+    0.441
+   ],
+   "part": "test"
+  },
+  "egy_1302.jpg": {
+   "truth": [
+    "data182/EGY1302"
+   ],
+   "rank": 1,
+   "guess": [
+    "data182/EGY1302",
+    "data0/SYR0517B",
+    "data164/PA90",
+    "data216/CORDOBA1",
+    "data217/MB1"
+   ],
+   "score": [
+    0.969,
+    0.954,
+    0.744,
+    0.691,
+    0.616
+   ],
+   "part": "test"
+  },
+  "egy_1307.jpg": {
+   "truth": [
+    "data184/HAT2"
+   ],
+   "rank": 548,
+   "guess": [
+    "data164/PA90",
+    "data191/FEZ6",
+    "data194/FEZ1",
+    "data190/MOR0825",
+    "data4/P55MR"
+   ],
+   "score": [
+    0.841,
+    0.502,
+    0.456,
+    0.422,
+    0.377
+   ],
+   "part": "test"
+  },
+  "egy_1322.jpg": {
+   "truth": [
+    "data9/H421"
+   ],
+   "rank": 290,
+   "guess": [
+    "data177/NC02C",
+    "data183/SPA0107",
+    "data195/N4",
+    "data0/S48P4",
+    "data174/SPA1700A"
+   ],
+   "score": [
+    0.745,
+    0.581,
+    0.556,
+    0.469,
+    0.445
+   ],
+   "part": "test"
+  },
+  "egy_1325.jpg": {
+   "truth": [
+    "data173/B127"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/B127",
+    "data200/SHAF20",
+    "data192/TUR0216",
+    "data195/N1",
+    "data174/FIG6"
+   ],
+   "score": [
+    0.989,
+    0.594,
+    0.498,
+    0.491,
+    0.454
+   ],
+   "part": "tune"
+  },
+  "egy_1401.jpg": {
+   "truth": [
+    "data174/P117"
+   ],
+   "rank": 22,
+   "guess": [
+    "data10/P018",
+    "data216/CORDOBA1",
+    "data184/EGY0709",
+    "data187/F2",
+    "data214/MIR13"
+   ],
+   "score": [
+    0.799,
+    0.732,
+    0.716,
+    0.688,
+    0.667
+   ],
+   "part": "test"
+  },
+  "egy_1404.jpg": {
+   "truth": [
+    "data175/EGY1404L"
+   ],
+   "rank": 9,
+   "guess": [
+    "data198/BR1",
+    "data168/WAH1",
+    "data159/P218",
+    "data188/ERD1",
+    "data187/F2"
+   ],
+   "score": [
+    0.845,
+    0.788,
+    0.479,
+    0.43,
+    0.389
+   ],
+   "part": "test"
+  },
+  "egy_1405.jpg": {
+   "truth": [
+    "data188/FIG2",
+    "data169/P108"
+   ],
+   "rank": 1,
+   "guess": [
+    "data188/FIG2",
+    "data198/AJL5",
+    "data212/BON121",
+    "data217/MB1",
+    "data216/CORDOBA1"
+   ],
+   "score": [
+    0.777,
+    0.689,
+    0.644,
+    0.539,
+    0.473
+   ],
+   "part": "test"
+  },
+  "egy_1407.jpg": {
+   "truth": [
+    "data12/P110"
+   ],
+   "rank": 26,
+   "guess": [
+    "data217/ASL17",
+    "data10/P018",
+    "data0/FEZ1",
+    "data216/SK9",
+    "data187/F2"
+   ],
+   "score": [
+    0.747,
+    0.687,
+    0.616,
+    0.481,
+    0.409
+   ],
+   "part": "test"
+  },
+  "egy_1514.jpg": {
+   "truth": [
+    "data168/P106"
+   ],
+   "rank": 6,
+   "guess": [
+    "data159/P218",
+    "data213/MIR6",
+    "data211/BON38",
+    "data216/MIR26",
+    "data195/N4"
+   ],
+   "score": [
+    0.722,
+    0.636,
+    0.605,
+    0.426,
+    0.406
+   ],
+   "part": "tune"
+  },
+  "egy_1527.jpg": {
+   "truth": [
+    "data11/P094"
+   ],
+   "rank": 409,
+   "guess": [
+    "data0/SYR0517B",
+    "data216/CORDOBA1",
+    "data164/PA90",
+    "data10/P018",
+    "data196/P509"
+   ],
+   "score": [
+    0.866,
+    0.573,
+    0.563,
+    0.485,
+    0.479
+   ],
+   "part": "test"
+  },
+  "egy_1603.jpg": {
+   "truth": [
+    "data11/P093"
+   ],
+   "rank": 9,
+   "guess": [
+    "data174/SPA1700A",
+    "data217/ASL17",
+    "data201/JWW6",
+    "data8/F421",
+    "data198/AJL9"
+   ],
+   "score": [
+    0.893,
+    0.87,
+    0.806,
+    0.521,
+    0.479
+   ],
+   "part": "test"
+  },
+  "egy_1619.jpg": {
+   "truth": [
+    "data162/P076"
+   ],
+   "rank": 77,
+   "guess": [
+    "data162/P077",
+    "data217/ASL17",
+    "data217/MB1",
+    "data198/KON2",
+    "data159/P218"
+   ],
+   "score": [
+    0.879,
+    0.791,
+    0.717,
+    0.678,
+    0.562
+   ],
+   "part": "test"
+  },
+  "mor_0202.jpg": {
+   "truth": [
+    "data174/MOR0202"
+   ],
+   "rank": 2,
+   "guess": [
+    "data162/P058",
+    "data174/MOR0202",
+    "data195/N2",
+    "data174/SPA1013A",
+    "data153/P164"
+   ],
+   "score": [
+    0.844,
+    0.823,
+    0.697,
+    0.595,
+    0.438
+   ],
+   "part": "test"
+  },
+  "mor_0203.jpg": {
+   "truth": [
+    "data166/P71TL"
+   ],
+   "rank": 4,
+   "guess": [
+    "data162/P058",
+    "data164/A233",
+    "data177/MOR0206",
+    "data166/P71TL",
+    "data188/C124"
+   ],
+   "score": [
+    0.926,
+    0.819,
+    0.754,
+    0.624,
+    0.582
+   ],
+   "part": "tune"
+  },
+  "mor_0206.jpg": {
+   "truth": [
+    "data177/MOR0206"
+   ],
+   "rank": 1,
+   "guess": [
+    "data177/MOR0206",
+    "data190/SPA0426X",
+    "data162/P058",
+    "data187/F2",
+    "data195/N4"
+   ],
+   "score": [
+    0.977,
+    0.815,
+    0.741,
+    0.527,
+    0.516
+   ],
+   "part": "test"
+  },
+  "mor_0208.jpg": {
+   "truth": [
+    "data167/P71"
+   ],
+   "rank": 1,
+   "guess": [
+    "data167/P71",
+    "data0/SYR0517B",
+    "data208/CL64",
+    "data189/MOR0312",
+    "data214/DW1A"
+   ],
+   "score": [
+    0.923,
+    0.858,
+    0.688,
+    0.651,
+    0.47
+   ],
+   "part": "test"
+  },
+  "mor_0321.jpg": {
+   "truth": [
+    "data175/MOR0321"
+   ],
+   "rank": 1,
+   "guess": [
+    "data175/MOR0321",
+    "data190/MOR0607",
+    "data194/FEZ1",
+    "data195/N16",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.981,
+    0.899,
+    0.661,
+    0.604,
+    0.538
+   ],
+   "part": "test"
+  },
+  "mor_0325.jpg": {
+   "truth": [
+    "data8/PG364"
+   ],
+   "rank": 1,
+   "guess": [
+    "data8/PG364",
+    "data217/MB1",
+    "data159/P051",
+    "data191/ROMAN10",
+    "data192/ROMAN13"
+   ],
+   "score": [
+    0.958,
+    0.495,
+    0.466,
+    0.437,
+    0.422
+   ],
+   "part": "test"
+  },
+  "mor_0328.jpg": {
+   "truth": [
+    "data189/MOR0328"
+   ],
+   "rank": 1,
+   "guess": [
+    "data189/MOR0328",
+    "data203/S32A",
+    "data186/P254BL",
+    "data166/F18",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.969,
+    0.739,
+    0.705,
+    0.686,
+    0.468
+   ],
+   "part": "tune"
+  },
+  "mor_0405.jpg": {
+   "truth": [
+    "data189/MOR0405"
+   ],
+   "rank": 1,
+   "guess": [
+    "data189/MOR0405",
+    "data166/F18",
+    "data203/S32A",
+    "data190/MOR1237",
+    "data189/MOR0328"
+   ],
+   "score": [
+    0.929,
+    0.887,
+    0.869,
+    0.458,
+    0.354
+   ],
+   "part": "test"
+  },
+  "mor_0406.jpg": {
+   "truth": [
+    "data190/MOR0406"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0406",
+    "data190/MOR0511",
+    "data191/FEZ5",
+    "data189/MOR0405",
+    "data196/N1"
+   ],
+   "score": [
+    0.974,
+    0.691,
+    0.666,
+    0.615,
+    0.581
+   ],
+   "part": "test"
+  },
+  "mor_0408.jpg": {
+   "truth": [
+    "data21/P38"
+   ],
+   "rank": 1,
+   "guess": [
+    "data21/P38",
+    "data159/P052A",
+    "data169/P181D3",
+    "data8/PG234",
+    "data152/C269A"
+   ],
+   "score": [
+    0.991,
+    0.828,
+    0.823,
+    0.651,
+    0.593
+   ],
+   "part": "test"
+  },
+  "mor_0421.jpg": {
+   "truth": [
+    "data172/MOR0323",
+    "data190/MOR0421"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0421",
+    "data190/MOR0910",
+    "data8/PG229",
+    "data0/FEZ1",
+    "data187/F2"
+   ],
+   "score": [
+    0.981,
+    0.583,
+    0.455,
+    0.451,
+    0.375
+   ],
+   "part": "test"
+  },
+  "mor_0501.jpg": {
+   "truth": [
+    "data181/MOR0501"
+   ],
+   "rank": 1,
+   "guess": [
+    "data181/MOR0501",
+    "data195/N16",
+    "data20/D3",
+    "data190/MOR0815",
+    "data199/FEZ1"
+   ],
+   "score": [
+    0.992,
+    0.749,
+    0.735,
+    0.565,
+    0.437
+   ],
+   "part": "tune"
+  },
+  "mor_0503.jpg": {
+   "truth": [
+    "data194/MOR0503"
+   ],
+   "rank": 2,
+   "guess": [
+    "data181/MOR0501",
+    "data194/MOR0503",
+    "data0/FEZ1",
+    "data190/MOR1118",
+    "data8/PG140"
+   ],
+   "score": [
+    0.969,
+    0.677,
+    0.675,
+    0.596,
+    0.408
+   ],
+   "part": "test"
+  },
+  "mor_0511.jpg": {
+   "truth": [
+    "data190/MOR0511"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0511",
+    "data191/FEZ5",
+    "data203/S32A",
+    "data0/FEZ1",
+    "data191/FEZ7"
+   ],
+   "score": [
+    0.9,
+    0.67,
+    0.628,
+    0.61,
+    0.569
+   ],
+   "part": "test"
+  },
+  "mor_0517.jpg": {
+   "truth": [
+    "data190/MOR0517"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0517",
+    "data164/PA90",
+    "data192/HILL1",
+    "data161/E303A",
+    "data217/MB1"
+   ],
+   "score": [
+    0.932,
+    0.849,
+    0.552,
+    0.457,
+    0.449
+   ],
+   "part": "test"
+  },
+  "mor_0518.jpg": {
+   "truth": [
+    "data172/MOR0427"
+   ],
+   "rank": 1,
+   "guess": [
+    "data172/MOR0427",
+    "data159/P008A",
+    "data217/ASL12",
+    "data10/P006",
+    "data215/MB7"
+   ],
+   "score": [
+    0.976,
+    0.932,
+    0.678,
+    0.632,
+    0.492
+   ],
+   "part": "test"
+  },
+  "mor_0519.jpg": {
+   "truth": [
+    "data181/MOR0519"
+   ],
+   "rank": 10,
+   "guess": [
+    "data164/PA90",
+    "data190/MOR0815",
+    "data0/FEZ1",
+    "data183/RAY4",
+    "data190/SPA0710"
+   ],
+   "score": [
+    0.613,
+    0.592,
+    0.57,
+    0.478,
+    0.449
+   ],
+   "part": "tune"
+  },
+  "mor_0606.jpg": {
+   "truth": [
+    "data172/MOR0606"
+   ],
+   "rank": 537,
+   "guess": [
+    "data215/AL3",
+    "data208/CL41",
+    "data217/ASL17",
+    "data0/SYR0517B",
+    "data0/S48P2"
+   ],
+   "score": [
+    0.79,
+    0.685,
+    0.541,
+    0.463,
+    0.437
+   ],
+   "part": "test"
+  },
+  "mor_0617.jpg": {
+   "truth": [
+    "data189/MOR0330"
+   ],
+   "rank": 3,
+   "guess": [
+    "data0/SYR0517B",
+    "data177/NC02C",
+    "data189/MOR0330",
+    "data190/MOR0815",
+    "data195/N16"
+   ],
+   "score": [
+    0.976,
+    0.703,
+    0.673,
+    0.63,
+    0.627
+   ],
+   "part": "test"
+  },
+  "mor_0620.jpg": {
+   "truth": [
+    "data166/P155",
+    "data21/P35"
+   ],
+   "rank": 1,
+   "guess": [
+    "data166/P155",
+    "data195/N4",
+    "data208/CL60",
+    "data190/MOR0421",
+    "data0/SYR0517B"
+   ],
+   "score": [
+    0.969,
+    0.672,
+    0.488,
+    0.437,
+    0.411
+   ],
+   "part": "test"
+  },
+  "mor_0704.jpg": {
+   "truth": [
+    "data190/MOR0704"
+   ],
+   "rank": 105,
+   "guess": [
+    "data186/P275",
+    "data164/PA90",
+    "data159/P218",
+    "data208/CL41",
+    "data150/F224"
+   ],
+   "score": [
+    0.771,
+    0.756,
+    0.681,
+    0.601,
+    0.46
+   ],
+   "part": "test"
+  },
+  "mor_0705.jpg": {
+   "truth": [
+    "data190/MOR0607"
+   ],
+   "rank": 84,
+   "guess": [
+    "data174/EGY1008",
+    "data187/F2",
+    "data195/N1",
+    "data0/FEZ1",
+    "data194/FEZ1"
+   ],
+   "score": [
+    0.776,
+    0.731,
+    0.681,
+    0.624,
+    0.599
+   ],
+   "part": "tune"
+  },
+  "mor_0711.jpg": {
+   "truth": [
+    "data182/AL01"
+   ],
+   "rank": 678,
+   "guess": [
+    "data183/SPA0107",
+    "data15/CM052",
+    "data0/FEZ1",
+    "data159/P218",
+    "data0/S48P4"
+   ],
+   "score": [
+    0.756,
+    0.642,
+    0.545,
+    0.443,
+    0.357
+   ],
+   "part": "test"
+  },
+  "mor_0719.jpg": {
+   "truth": [
+    "data181/MOR0719"
+   ],
+   "rank": 1,
+   "guess": [
+    "data181/MOR0719",
+    "data193/KONYA3",
+    "data211/BON38",
+    "data190/MOR2841X",
+    "data8/PG229"
+   ],
+   "score": [
+    0.96,
+    0.889,
+    0.806,
+    0.777,
+    0.541
+   ],
+   "part": "test"
+  },
+  "mor_0803.jpg": {
+   "truth": [
+    "data173/MOR0803"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/MOR0803",
+    "data152/C122C",
+    "data184/DS4",
+    "data193/KONYA3",
+    "data203/S32A"
+   ],
+   "score": [
+    0.966,
+    0.749,
+    0.733,
+    0.653,
+    0.592
+   ],
+   "part": "test"
+  },
+  "mor_0805.jpg": {
+   "truth": [
+    "data164/P146"
+   ],
+   "rank": 3,
+   "guess": [
+    "data173/MOR0803",
+    "data190/MOR0808",
+    "data164/P146",
+    "data152/C122C",
+    "data164/P141B"
+   ],
+   "score": [
+    0.786,
+    0.732,
+    0.718,
+    0.66,
+    0.589
+   ],
+   "part": "test"
+  },
+  "mor_0814.jpg": {
+   "truth": [
+    "data190/MOR0814",
+    "data8/PG155"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0814",
+    "data187/F2",
+    "data198/KON2",
+    "data8/PG155",
+    "data10/P017"
+   ],
+   "score": [
+    0.968,
+    0.723,
+    0.459,
+    0.436,
+    0.321
+   ],
+   "part": "tune"
+  },
+  "mor_0815.jpg": {
+   "truth": [
+    "data190/MOR0815"
+   ],
+   "rank": 6,
+   "guess": [
+    "data195/N16",
+    "data181/MOR0837",
+    "data194/FEZ1",
+    "data190/MOR0607",
+    "data194/LEON1"
+   ],
+   "score": [
+    0.896,
+    0.873,
+    0.599,
+    0.59,
+    0.56
+   ],
+   "part": "test"
+  },
+  "mor_0824.jpg": {
+   "truth": [
+    "data150/F224"
+   ],
+   "rank": 2,
+   "guess": [
+    "data159/P218",
+    "data150/F224",
+    "data164/P234",
+    "data217/ASL17",
+    "data186/P275"
+   ],
+   "score": [
+    0.82,
+    0.608,
+    0.6,
+    0.547,
+    0.541
+   ],
+   "part": "test"
+  },
+  "mor_0833.jpg": {
+   "truth": [
+    "data177/J43C"
+   ],
+   "rank": 241,
+   "guess": [
+    "data208/CL44",
+    "data182/BL012301",
+    "data10/P018",
+    "data195/N1",
+    "data159/P218"
+   ],
+   "score": [
+    0.702,
+    0.372,
+    0.364,
+    0.323,
+    0.314
+   ],
+   "part": "test"
+  },
+  "mor_0837.jpg": {
+   "truth": [
+    "data181/MOR0837"
+   ],
+   "rank": 2,
+   "guess": [
+    "data152/C124A",
+    "data181/MOR0837",
+    "data166/F19",
+    "data166/F15",
+    "data152/C122C"
+   ],
+   "score": [
+    0.727,
+    0.723,
+    0.676,
+    0.676,
+    0.556
+   ],
+   "part": "test"
+  },
+  "mor_0901.jpg": {
+   "truth": [
+    "data173/MOR0901"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/MOR0901",
+    "data193/KONYA3",
+    "data10/P006",
+    "data191/ROMAN39",
+    "data204/DM1"
+   ],
+   "score": [
+    0.994,
+    0.518,
+    0.32,
+    0.297,
+    0.241
+   ],
+   "part": "tune"
+  },
+  "mor_0910.jpg": {
+   "truth": [
+    "data190/MOR0910"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0910",
+    "data162/P066B",
+    "data0/FEZ1",
+    "data191/FEZ5",
+    "data183/SPA0107"
+   ],
+   "score": [
+    0.96,
+    0.689,
+    0.5,
+    0.334,
+    0.319
+   ],
+   "part": "test"
+  },
+  "mor_0912.jpg": {
+   "truth": [
+    "data166/P83"
+   ],
+   "rank": 1,
+   "guess": [
+    "data166/P83",
+    "data193/KONYA3",
+    "data196/N1",
+    "data0/FEZ1",
+    "data190/MOR0815"
+   ],
+   "score": [
+    0.97,
+    0.909,
+    0.676,
+    0.636,
+    0.531
+   ],
+   "part": "test"
+  },
+  "mor_1209.jpg": {
+   "truth": [
+    "data172/MOR0323"
+   ],
+   "rank": 8,
+   "guess": [
+    "data193/KONYA3",
+    "data191/FEZ5",
+    "data211/BON38",
+    "data205/P77",
+    "data8/PG229"
+   ],
+   "score": [
+    0.943,
+    0.76,
+    0.716,
+    0.681,
+    0.669
+   ],
+   "part": "test"
+  },
+  "mor_1213.jpg": {
+   "truth": [
+    "data164/P146"
+   ],
+   "rank": 4,
+   "guess": [
+    "data164/P141B",
+    "data190/MOR0808",
+    "data152/C122B",
+    "data164/P146",
+    "data205/P77"
+   ],
+   "score": [
+    0.692,
+    0.616,
+    0.584,
+    0.57,
+    0.419
+   ],
+   "part": "test"
+  },
+  "mor_1214.jpg": {
+   "truth": [
+    "data164/P146"
+   ],
+   "rank": 2,
+   "guess": [
+    "data152/C122B",
+    "data164/P146",
+    "data175/MOR0321",
+    "data190/MOR0808",
+    "data190/MOR0910"
+   ],
+   "score": [
+    0.818,
+    0.569,
+    0.566,
+    0.563,
+    0.499
+   ],
+   "part": "tune"
+  },
+  "mor_1216.jpg": {
+   "truth": [
+    "data164/P146"
+   ],
+   "rank": 1,
+   "guess": [
+    "data164/P146",
+    "data152/C122B",
+    "data191/FEZ5",
+    "data164/P141B",
+    "data152/C125"
+   ],
+   "score": [
+    0.859,
+    0.795,
+    0.594,
+    0.536,
+    0.519
+   ],
+   "part": "test"
+  },
+  "mor_1219.jpg": {
+   "truth": [
+    "data187/P81",
+    "data167/P81"
+   ],
+   "rank": 11,
+   "guess": [
+    "data215/MIR19",
+    "data166/F15",
+    "data152/C129B",
+    "data189/MOR0405",
+    "data152/C122C"
+   ],
+   "score": [
+    0.89,
+    0.843,
+    0.82,
+    0.78,
+    0.594
+   ],
+   "part": "test"
+  },
+  "mor_1220.jpg": {
+   "truth": [
+    "data173/MOR1220"
+   ],
+   "rank": 27,
+   "guess": [
+    "data194/MOR2801X",
+    "data164/PA90",
+    "data10/P000",
+    "data195/N1",
+    "data215/AL2"
+   ],
+   "score": [
+    0.777,
+    0.7,
+    0.595,
+    0.498,
+    0.379
+   ],
+   "part": "test"
+  },
+  "mor_1227.jpg": {
+   "truth": [
+    "data172/MOR0323"
+   ],
+   "rank": 7,
+   "guess": [
+    "data191/FEZ3",
+    "data205/P77",
+    "data8/PG229",
+    "data191/FEZ5",
+    "data152/C129B"
+   ],
+   "score": [
+    0.731,
+    0.692,
+    0.548,
+    0.49,
+    0.413
+   ],
+   "part": "test"
+  },
+  "mor_1236.jpg": {
+   "truth": [
+    "data164/P236A"
+   ],
+   "rank": 322,
+   "guess": [
+    "data159/P218",
+    "data152/C123",
+    "data164/PA90",
+    "data214/DW1A",
+    "data209/AL1"
+   ],
+   "score": [
+    0.926,
+    0.739,
+    0.583,
+    0.536,
+    0.526
+   ],
+   "part": "tune"
+  },
+  "mor_1237.jpg": {
+   "truth": [
+    "data190/MOR1237"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR1237",
+    "data194/FEZ1",
+    "data191/FEZ1",
+    "data194/LEON9",
+    "data196/N3"
+   ],
+   "score": [
+    0.921,
+    0.628,
+    0.606,
+    0.576,
+    0.308
+   ],
+   "part": "test"
+  },
+  "mor_1502.jpg": {
+   "truth": [
+    "data175/MOR1502"
+   ],
+   "rank": 1,
+   "guess": [
+    "data175/MOR1502",
+    "data183/RAY7",
+    "data188/ERD1",
+    "data208/CL41",
+    "data159/P218"
+   ],
+   "score": [
+    0.98,
+    0.532,
+    0.418,
+    0.329,
+    0.318
+   ],
+   "part": "test"
+  },
+  "mor_1503.jpg": {
+   "truth": [
+    "data18/SEV"
+   ],
+   "rank": 1,
+   "guess": [
+    "data18/SEV",
+    "data166/P63BMB",
+    "data190/MOR0601",
+    "data205/P63",
+    "data189/MOR0331"
+   ],
+   "score": [
+    0.884,
+    0.796,
+    0.639,
+    0.586,
+    0.582
+   ],
+   "part": "test"
+  },
+  "mor_1505.jpg": {
+   "truth": [
+    "data190/MOR1505"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR1505",
+    "data187/F2",
+    "data190/SPA0710",
+    "data189/MOR0331",
+    "data173/SPA0615"
+   ],
+   "score": [
+    0.958,
+    0.685,
+    0.593,
+    0.551,
+    0.538
+   ],
+   "part": "test"
+  },
+  "mor_2410x.jpg": {
+   "truth": [
+    "data173/MOR2410"
+   ],
+   "rank": 99,
+   "guess": [
+    "data217/ASL17",
+    "data217/MB1",
+    "data216/CORDOBA1",
+    "data193/ISMUS1",
+    "data198/KON2"
+   ],
+   "score": [
+    0.913,
+    0.721,
+    0.611,
+    0.593,
+    0.519
+   ],
+   "part": "tune"
+  },
+  "mor_2429x.jpg": {
+   "truth": [
+    "data173/MOR2429"
+   ],
+   "rank": 3,
+   "guess": [
+    "data208/CL60",
+    "data159/P218",
+    "data173/MOR2429",
+    "data198/KON2",
+    "data217/ASL17"
+   ],
+   "score": [
+    0.622,
+    0.596,
+    0.579,
+    0.562,
+    0.493
+   ],
+   "part": "test"
+  },
+  "mor_2442x.jpg": {
+   "truth": [
+    "data0/RD1"
+   ],
+   "rank": 11,
+   "guess": [
+    "data152/C122C",
+    "data215/MIR19",
+    "data152/C124A",
+    "data190/MOR0910",
+    "data173/MOR0803"
+   ],
+   "score": [
+    0.849,
+    0.595,
+    0.592,
+    0.554,
+    0.535
+   ],
+   "part": "test"
+  },
+  "mor_2443x.jpg": {
+   "truth": [
+    "data194/MOR2443X"
+   ],
+   "rank": 8,
+   "guess": [
+    "data194/FEZ1",
+    "data159/P218",
+    "data195/N1",
+    "data188/ERD1",
+    "data174/F170"
+   ],
+   "score": [
+    0.989,
+    0.925,
+    0.551,
+    0.53,
+    0.5
+   ],
+   "part": "test"
+  },
+  "mor_2602x.jpg": {
+   "truth": [
+    "data173/MOR2602"
+   ],
+   "rank": 4,
+   "guess": [
+    "data164/PA90",
+    "data191/ROMAN95",
+    "data172/EGY1006",
+    "data173/MOR2602",
+    "data173/SPA2309"
+   ],
+   "score": [
+    0.778,
+    0.697,
+    0.596,
+    0.586,
+    0.458
+   ],
+   "part": "test"
+  },
+  "mor_2635x.jpg": {
+   "truth": [
+    "data18/R37B"
+   ],
+   "rank": 2,
+   "guess": [
+    "data187/F2",
+    "data18/R37B",
+    "data18/P4B",
+    "data190/SPA0426X",
+    "data208/CL44"
+   ],
+   "score": [
+    0.741,
+    0.676,
+    0.666,
+    0.655,
+    0.645
+   ],
+   "part": "tune"
+  },
+  "mor_2640x.jpg": {
+   "truth": [
+    "data184/ALCA1"
+   ],
+   "rank": 7,
+   "guess": [
+    "data18/P4B",
+    "data164/PA90",
+    "data18/SEV2",
+    "data189/AJL1",
+    "data208/CL55"
+   ],
+   "score": [
+    0.93,
+    0.622,
+    0.555,
+    0.507,
+    0.451
+   ],
+   "part": "test"
+  },
+  "mor_2801x.jpg": {
+   "truth": [
+    "data194/MOR2801X"
+   ],
+   "rank": 2,
+   "guess": [
+    "data209/BON11",
+    "data194/MOR2801X",
+    "data215/AL3",
+    "data159/P218",
+    "data195/N7"
+   ],
+   "score": [
+    0.879,
+    0.806,
+    0.599,
+    0.562,
+    0.561
+   ],
+   "part": "test"
+  },
+  "mor_2804x.jpg": {
+   "truth": [
+    "data190/MOR2804X"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR2804X",
+    "data164/PA90",
+    "data187/F2",
+    "data166/P82TR",
+    "data163/JR40"
+   ],
+   "score": [
+    0.813,
+    0.762,
+    0.756,
+    0.662,
+    0.646
+   ],
+   "part": "test"
+  },
+  "mor_2811x.jpg": {
+   "truth": [
+    "data190/MOR2811X"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR2811X",
+    "data4/P55MR",
+    "data164/PA90",
+    "data208/CL3",
+    "data195/N4"
+   ],
+   "score": [
+    0.827,
+    0.808,
+    0.528,
+    0.394,
+    0.384
+   ],
+   "part": "test"
+  },
+  "mor_2829x.jpg": {
+   "truth": [
+    "data209/BON11"
+   ],
+   "rank": 21,
+   "guess": [
+    "data195/N12",
+    "data173/FIG3",
+    "data174/NC2",
+    "data159/P218",
+    "data215/AL3"
+   ],
+   "score": [
+    0.896,
+    0.81,
+    0.784,
+    0.584,
+    0.555
+   ],
+   "part": "tune"
+  },
+  "mor_2834x.jpg": {
+   "truth": [
+    "data190/MOR2834X"
+   ],
+   "rank": 126,
+   "guess": [
+    "data216/CORDOBA1",
+    "data198/KON2",
+    "data188/ERD1",
+    "data217/ASL17",
+    "data164/PA90"
+   ],
+   "score": [
+    0.698,
+    0.474,
+    0.456,
+    0.441,
+    0.429
+   ],
+   "part": "test"
+  },
+  "mor_3632x.jpg": {
+   "truth": [
+    "data190/MOR3632X"
+   ],
+   "rank": 80,
+   "guess": [
+    "data205/P63",
+    "data10/P023-D",
+    "data166/P71TL",
+    "data190/MOR2804X",
+    "data191/ROMAN64"
+   ],
+   "score": [
+    0.948,
+    0.902,
+    0.744,
+    0.44,
+    0.398
+   ],
+   "part": "test"
+  },
+  "mor_3633x.jpg": {
+   "truth": [
+    "data174/NC8"
+   ],
+   "rank": 1,
+   "guess": [
+    "data174/NC8",
+    "data18/P4B",
+    "data159/P218",
+    "data208/CL60",
+    "data188/ERD1"
+   ],
+   "score": [
+    0.922,
+    0.587,
+    0.555,
+    0.465,
+    0.464
+   ],
+   "part": "test"
+  },
+  "spa_0111.jpg": {
+   "truth": [
+    "data8/PG299"
+   ],
+   "rank": 37,
+   "guess": [
+    "data161/E303A",
+    "data164/PA90",
+    "data190/MOR0815",
+    "data188/ERD1",
+    "data191/ROMAN47"
+   ],
+   "score": [
+    0.676,
+    0.455,
+    0.397,
+    0.323,
+    0.304
+   ],
+   "part": "test"
+  },
+  "spa_0118.jpg": {
+   "truth": [
+    "data150/F228"
+   ],
+   "rank": 1,
+   "guess": [
+    "data150/F228",
+    "data8/PG261",
+    "data162/MALD1",
+    "data195/N10",
+    "data164/P236A"
+   ],
+   "score": [
+    0.984,
+    0.792,
+    0.758,
+    0.741,
+    0.704
+   ],
+   "part": "tune"
+  },
+  "spa_0204.jpg": {
+   "truth": [
+    "data5/J43A"
+   ],
+   "rank": 1,
+   "guess": [
+    "data5/J43A",
+    "data191/ROMAN39",
+    "data173/MOR0901",
+    "data0/FEZ1",
+    "data195/N16"
+   ],
+   "score": [
+    0.934,
+    0.832,
+    0.533,
+    0.414,
+    0.251
+   ],
+   "part": "test"
+  },
+  "spa_0205.jpg": {
+   "truth": [
+    "data18/GS13D"
+   ],
+   "rank": 1,
+   "guess": [
+    "data18/GS13D",
+    "data164/PA90",
+    "data8/PG365",
+    "data193/KONYA3",
+    "data191/ROMAN79"
+   ],
+   "score": [
+    0.96,
+    0.522,
+    0.453,
+    0.434,
+    0.405
+   ],
+   "part": "test"
+  },
+  "spa_0207.jpg": {
+   "truth": [
+    "data159/P052A"
+   ],
+   "rank": 1,
+   "guess": [
+    "data159/P052A",
+    "data169/P181D3",
+    "data217/MIRX2",
+    "data0/FEZ1",
+    "data164/PA90"
+   ],
+   "score": [
+    0.973,
+    0.871,
+    0.506,
+    0.333,
+    0.293
+   ],
+   "part": "test"
+  },
+  "spa_0218.jpg": {
+   "truth": [
+    "data18/C55"
+   ],
+   "rank": 1,
+   "guess": [
+    "data18/C55",
+    "data187/F2",
+    "data216/CORDOBA1",
+    "data111/G08A",
+    "data216/MIR26"
+   ],
+   "score": [
+    0.926,
+    0.775,
+    0.726,
+    0.496,
+    0.463
+   ],
+   "part": "test"
+  },
+  "spa_0301.jpg": {
+   "truth": [
+    "data190/MOR0410"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/MOR0410",
+    "data0/FEZ1",
+    "data164/PA90",
+    "data191/SPA0807",
+    "data187/F2"
+   ],
+   "score": [
+    0.856,
+    0.468,
+    0.467,
+    0.448,
+    0.417
+   ],
+   "part": "tune"
+  },
+  "spa_0408x.jpg": {
+   "truth": [
+    "data9/M060"
+   ],
+   "rank": 1,
+   "guess": [
+    "data9/M060",
+    "data217/ASL17",
+    "data159/P218",
+    "data155/F34",
+    "data212/BON85"
+   ],
+   "score": [
+    0.965,
+    0.59,
+    0.468,
+    0.334,
+    0.296
+   ],
+   "part": "test"
+  },
+  "spa_0424x.jpg": {
+   "truth": [
+    "data164/A233"
+   ],
+   "rank": 77,
+   "guess": [
+    "data217/ASL17",
+    "data10/P018",
+    "data216/AS13",
+    "data184/EGY0709",
+    "data214/MIR11"
+   ],
+   "score": [
+    0.768,
+    0.38,
+    0.309,
+    0.271,
+    0.269
+   ],
+   "part": "test"
+  },
+  "spa_0426x.jpg": {
+   "truth": [
+    "data190/SPA0426X"
+   ],
+   "rank": 12,
+   "guess": [
+    "data0/FEZ1",
+    "data177/MOR0206",
+    "data208/CL60",
+    "data190/MOR1505",
+    "data174/F170"
+   ],
+   "score": [
+    0.787,
+    0.69,
+    0.627,
+    0.558,
+    0.533
+   ],
+   "part": "test"
+  },
+  "spa_0429x.jpg": {
+   "truth": [
+    "data162/MALD1"
+   ],
+   "rank": 2,
+   "guess": [
+    "data0/SYR0517B",
+    "data162/MALD1",
+    "data0/FEZ1",
+    "data164/PA90",
+    "data186/P275"
+   ],
+   "score": [
+    0.911,
+    0.816,
+    0.507,
+    0.498,
+    0.468
+   ],
+   "part": "test"
+  },
+  "spa_0434x.jpg": {
+   "truth": [
+    "data190/SPA0434X"
+   ],
+   "rank": 9,
+   "guess": [
+    "data208/CL60",
+    "data159/P218",
+    "data212/BON78",
+    "data164/PA90",
+    "data177/MOR0206"
+   ],
+   "score": [
+    0.641,
+    0.503,
+    0.404,
+    0.385,
+    0.382
+   ],
+   "part": "tune"
+  },
+  "spa_0519x.jpg": {
+   "truth": [
+    "data182/AL01"
+   ],
+   "rank": 288,
+   "guess": [
+    "data174/SPA1700A",
+    "data164/PA90",
+    "data159/P218",
+    "data216/SK9",
+    "data217/MIRX4"
+   ],
+   "score": [
+    0.946,
+    0.533,
+    0.431,
+    0.357,
+    0.338
+   ],
+   "part": "test"
+  },
+  "spa_0524x.jpg": {
+   "truth": [
+    "data189/ALHAMK"
+   ],
+   "rank": 1,
+   "guess": [
+    "data189/ALHAMK",
+    "data187/F2",
+    "data150/F169",
+    "data159/P218",
+    "data184/VA1"
+   ],
+   "score": [
+    0.831,
+    0.721,
+    0.644,
+    0.633,
+    0.604
+   ],
+   "part": "test"
+  },
+  "spa_0536x.jpg": {
+   "truth": [
+    "data175/SPA0536X"
+   ],
+   "rank": 40,
+   "guess": [
+    "data215/AL3",
+    "data217/ASL17",
+    "data188/ERD1",
+    "data193/ISMUS1",
+    "data217/MB1"
+   ],
+   "score": [
+    0.693,
+    0.642,
+    0.474,
+    0.438,
+    0.418
+   ],
+   "part": "test"
+  },
+  "spa_0615.jpg": {
+   "truth": [
+    "data173/SPA0615"
+   ],
+   "rank": 2,
+   "guess": [
+    "data0/FEZ1",
+    "data173/SPA0615",
+    "data159/P218",
+    "data177/C5",
+    "data187/F2"
+   ],
+   "score": [
+    0.77,
+    0.73,
+    0.651,
+    0.628,
+    0.591
+   ],
+   "part": "test"
+  },
+  "spa_0710.jpg": {
+   "truth": [
+    "data190/SPA0710"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/SPA0710",
+    "data193/ISMUS1",
+    "data191/ROMAN47",
+    "data166/P155",
+    "data195/N16"
+   ],
+   "score": [
+    0.979,
+    0.511,
+    0.49,
+    0.429,
+    0.407
+   ],
+   "part": "tune"
+  },
+  "spa_0712.jpg": {
+   "truth": [
+    "data150/F218"
+   ],
+   "rank": 1251,
+   "guess": [
+    "data159/P218",
+    "data187/F2",
+    "data198/KON2",
+    "data216/SK9",
+    "data195/N4"
+   ],
+   "score": [
+    0.824,
+    0.593,
+    0.449,
+    0.42,
+    0.315
+   ],
+   "part": "test"
+  },
+  "spa_0719.jpg": {
+   "truth": [
+    "data173/SPA0719"
+   ],
+   "rank": 4,
+   "guess": [
+    "data173/SPA0615",
+    "data166/P71TL",
+    "data174/F170",
+    "data173/SPA0719",
+    "data195/FEZ1"
+   ],
+   "score": [
+    0.714,
+    0.563,
+    0.555,
+    0.499,
+    0.474
+   ],
+   "part": "test"
+  },
+  "spa_0807.jpg": {
+   "truth": [
+    "data191/SPA0807"
+   ],
+   "rank": 22,
+   "guess": [
+    "data190/MOR0410",
+    "data166/P71TL",
+    "data163/E331A",
+    "data159/P218",
+    "data190/MOR0815"
+   ],
+   "score": [
+    0.922,
+    0.753,
+    0.736,
+    0.734,
+    0.541
+   ],
+   "part": "test"
+  },
+  "spa_0810.jpg": {
+   "truth": [
+    "data177/CM014"
+   ],
+   "rank": 297,
+   "guess": [
+    "data174/SPA1700A",
+    "data187/F2",
+    "data216/AS13",
+    "data195/N4",
+    "data164/PA90"
+   ],
+   "score": [
+    0.966,
+    0.59,
+    0.456,
+    0.447,
+    0.412
+   ],
+   "part": "test"
+  },
+  "spa_0900x.jpg": {
+   "truth": [
+    "data10/P007"
+   ],
+   "rank": 9,
+   "guess": [
+    "data8/F421",
+    "data186/K3",
+    "data198/KON2",
+    "data164/PA90",
+    "data216/MIR26"
+   ],
+   "score": [
+    0.878,
+    0.863,
+    0.782,
+    0.753,
+    0.635
+   ],
+   "part": "tune"
+  },
+  "spa_0934x.jpg": {
+   "truth": [
+    "data164/P141B"
+   ],
+   "rank": 170,
+   "guess": [
+    "data174/SPA1700A",
+    "data216/SK9",
+    "data208/CL58",
+    "data217/ASL17",
+    "data195/N4"
+   ],
+   "score": [
+    0.788,
+    0.609,
+    0.46,
+    0.421,
+    0.401
+   ],
+   "part": "test"
+  },
+  "spa_1009.jpg": {
+   "truth": [
+    "data10/P042"
+   ],
+   "rank": 1,
+   "guess": [
+    "data10/P042",
+    "data193/KONYA3",
+    "data0/BOK1",
+    "data194/LEON6",
+    "data164/PA90"
+   ],
+   "score": [
+    0.93,
+    0.75,
+    0.713,
+    0.508,
+    0.43
+   ],
+   "part": "test"
+  },
+  "spa_1303.jpg": {
+   "truth": [
+    "data150/F172"
+   ],
+   "rank": 30,
+   "guess": [
+    "data188/ERD1",
+    "data186/P397",
+    "data185/VA1",
+    "data193/ISMUS1",
+    "data195/N14"
+   ],
+   "score": [
+    0.801,
+    0.787,
+    0.657,
+    0.511,
+    0.5
+   ],
+   "part": "test"
+  },
+  "spa_1321.jpg": {
+   "truth": [
+    "data177/NC02C"
+   ],
+   "rank": 140,
+   "guess": [
+    "data175/SPA0522X",
+    "data0/SYR0517B",
+    "data0/S48P2",
+    "data175/MUL128K",
+    "data216/CORDOBA1"
+   ],
+   "score": [
+    0.836,
+    0.796,
+    0.532,
+    0.532,
+    0.464
+   ],
+   "part": "test"
+  },
+  "spa_1413.jpg": {
+   "truth": [
+    "data150/F227"
+   ],
+   "rank": 1,
+   "guess": [
+    "data150/F227",
+    "data8/PG261",
+    "data195/N10",
+    "data150/F224",
+    "data166/P71TL"
+   ],
+   "score": [
+    0.967,
+    0.838,
+    0.797,
+    0.769,
+    0.727
+   ],
+   "part": "tune"
+  },
+  "spa_1606x.jpg": {
+   "truth": [
+    "data191/FIG7"
+   ],
+   "rank": 100,
+   "guess": [
+    "data191/FIG8",
+    "data187/F2",
+    "data164/PA90",
+    "data193/KONYA2",
+    "data194/FEZ1"
+   ],
+   "score": [
+    0.568,
+    0.561,
+    0.518,
+    0.474,
+    0.471
+   ],
+   "part": "test"
+  },
+  "spa_1621x.jpg": {
+   "truth": [
+    "data163/E755"
+   ],
+   "rank": 10,
+   "guess": [
+    "data215/AL1",
+    "data187/F2",
+    "data198/KON2",
+    "data193/P234R",
+    "data18/P4B"
+   ],
+   "score": [
+    0.819,
+    0.374,
+    0.317,
+    0.303,
+    0.299
+   ],
+   "part": "test"
+  },
+  "spa_1700x.jpg": {
+   "truth": [
+    "data174/SPA1700A"
+   ],
+   "rank": 1,
+   "guess": [
+    "data174/SPA1700A",
+    "data192/ALH1",
+    "data194/FEZ1",
+    "data164/PA90",
+    "data217/MIRX4"
+   ],
+   "score": [
+    0.985,
+    0.923,
+    0.775,
+    0.683,
+    0.589
+   ],
+   "part": "test"
+  },
+  "spa_1722x.jpg": {
+   "truth": [
+    "data212/BON78"
+   ],
+   "rank": 118,
+   "guess": [
+    "data164/PA90",
+    "data194/FEZ1",
+    "data159/P218",
+    "data208/CL60",
+    "data150/F227"
+   ],
+   "score": [
+    0.877,
+    0.515,
+    0.41,
+    0.404,
+    0.307
+   ],
+   "part": "test"
+  },
+  "spa_1902.jpg": {
+   "truth": [
+    "data10/P042"
+   ],
+   "rank": 2,
+   "guess": [
+    "data193/KONYA3",
+    "data10/P042",
+    "data211/BON38",
+    "data164/PA90",
+    "data19/R13"
+   ],
+   "score": [
+    0.909,
+    0.865,
+    0.818,
+    0.788,
+    0.458
+   ],
+   "part": "tune"
+  },
+  "spa_1908.jpg": {
+   "truth": [
+    "data177/P069"
+   ],
+   "rank": 1,
+   "guess": [
+    "data177/P069",
+    "data0/BOK1",
+    "data0/FEZ1",
+    "data182/MAK6",
+    "data193/KONYA3"
+   ],
+   "score": [
+    0.98,
+    0.697,
+    0.601,
+    0.594,
+    0.586
+   ],
+   "part": "test"
+  },
+  "spa_1914.jpg": {
+   "truth": [
+    "data18/W85"
+   ],
+   "rank": 23,
+   "guess": [
+    "data208/FE1",
+    "data216/MIR26",
+    "data156/F11",
+    "data208/OK16",
+    "data164/PA90"
+   ],
+   "score": [
+    0.798,
+    0.756,
+    0.69,
+    0.482,
+    0.335
+   ],
+   "part": "test"
+  },
+  "spa_1919.jpg": {
+   "truth": [
+    "data163/JR40",
+    "data190/JR40"
+   ],
+   "rank": 1,
+   "guess": [
+    "data190/JR40",
+    "data163/JR40",
+    "data166/P82TR",
+    "data163/JR38a",
+    "data198/KON2"
+   ],
+   "score": [
+    0.986,
+    0.683,
+    0.584,
+    0.572,
+    0.515
+   ],
+   "part": "test"
+  },
+  "spa_2008x.jpg": {
+   "truth": [
+    "data111/G08A"
+   ],
+   "rank": 337,
+   "guess": [
+    "data217/ASL17",
+    "data216/CORDOBA1",
+    "data188/ERD1",
+    "data164/PA90",
+    "data191/ROMAN47"
+   ],
+   "score": [
+    0.713,
+    0.683,
+    0.617,
+    0.569,
+    0.411
+   ],
+   "part": "test"
+  },
+  "spa_2010x.jpg": {
+   "truth": [
+    "data192/SPA2010X"
+   ],
+   "rank": 1328,
+   "guess": [
+    "data164/PA90",
+    "data193/ISMUS1",
+    "data194/FEZ1",
+    "data0/S48P4",
+    "data191/ROMAN79"
+   ],
+   "score": [
+    0.649,
+    0.56,
+    0.436,
+    0.316,
+    0.273
+   ],
+   "part": "tune"
+  },
+  "spa_2015x.jpg": {
+   "truth": [
+    "data1/E2"
+   ],
+   "rank": 5,
+   "guess": [
+    "data216/CORDOBA1",
+    "data161/E303A",
+    "data217/MIRX4",
+    "data164/PA90",
+    "data1/E2"
+   ],
+   "score": [
+    0.724,
+    0.69,
+    0.614,
+    0.603,
+    0.586
+   ],
+   "part": "test"
+  },
+  "spa_2017x.jpg": {
+   "truth": [
+    "data147/F254F"
+   ],
+   "rank": 1080,
+   "guess": [
+    "data175/MAK1",
+    "data159/P218",
+    "data0/SYR0517B",
+    "data191/ROMAN47",
+    "data164/PA90"
+   ],
+   "score": [
+    0.705,
+    0.673,
+    0.596,
+    0.565,
+    0.543
+   ],
+   "part": "test"
+  },
+  "spa_2021x.jpg": {
+   "truth": [
+    "data163/JR116"
+   ],
+   "rank": 135,
+   "guess": [
+    "data207/BM1",
+    "data217/ASL17",
+    "data164/PA90",
+    "data191/ROMAN47",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.786,
+    0.634,
+    0.601,
+    0.539,
+    0.478
+   ],
+   "part": "test"
+  },
+  "spa_2103x.jpg": {
+   "truth": [
+    "data192/SPA2103X"
+   ],
+   "rank": 225,
+   "guess": [
+    "data0/SYR0517B",
+    "data217/ASL17",
+    "data1/E2",
+    "data159/P218",
+    "data197/SYR0222"
+   ],
+   "score": [
+    0.84,
+    0.678,
+    0.641,
+    0.631,
+    0.502
+   ],
+   "part": "test"
+  },
+  "spa_2120xd.jpg": {
+   "truth": [
+    "data150/P18A"
+   ],
+   "rank": 603,
+   "guess": [
+    "data150/F228",
+    "data198/KON2",
+    "data159/P218",
+    "data150/F227",
+    "data188/ERD1"
+   ],
+   "score": [
+    0.725,
+    0.673,
+    0.533,
+    0.442,
+    0.433
+   ],
+   "part": "tune"
+  },
+  "spa_2122x.jpg": {
+   "truth": [
+    "data173/SPA2122"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/SPA2122",
+    "data189/AJL1",
+    "data188/ERD1",
+    "data193/KONYA3",
+    "data161/E303A"
+   ],
+   "score": [
+    0.868,
+    0.714,
+    0.709,
+    0.489,
+    0.382
+   ],
+   "part": "test"
+  },
+  "spa_2215.jpg": {
+   "truth": [
+    "data173/SPA2215"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/SPA2215",
+    "data190/MOR0410",
+    "data217/MB1",
+    "data211/BON40",
+    "data175/MOR0411"
+   ],
+   "score": [
+    0.986,
+    0.886,
+    0.816,
+    0.622,
+    0.486
+   ],
+   "part": "test"
+  },
+  "spa_2307.jpg": {
+   "truth": [
+    "data159/P218"
+   ],
+   "rank": 3,
+   "guess": [
+    "data196/BP2",
+    "data183/RAY4",
+    "data159/P218",
+    "data164/PA90",
+    "data163/JR38a"
+   ],
+   "score": [
+    0.86,
+    0.853,
+    0.848,
+    0.436,
+    0.402
+   ],
+   "part": "test"
+  },
+  "spa_2309.jpg": {
+   "truth": [
+    "data173/SPA2309"
+   ],
+   "rank": 1,
+   "guess": [
+    "data173/SPA2309",
+    "data191/ROMAN109",
+    "data190/SPA0426X",
+    "data217/ASL20",
+    "data164/P141A"
+   ],
+   "score": [
+    0.969,
+    0.787,
+    0.534,
+    0.422,
+    0.366
+   ],
+   "part": "test"
+  },
+  "spa_2311.jpg": {
+   "truth": [
+    "data9/H424"
+   ],
+   "rank": 1,
+   "guess": [
+    "data9/H424",
+    "data173/SPA2309",
+    "data8/PL3",
+    "data164/P141A",
+    "data187/F2"
+   ],
+   "score": [
+    0.986,
+    0.944,
+    0.7,
+    0.657,
+    0.582
+   ],
+   "part": "tune"
+  },
+  "spa_2315.jpg": {
+   "truth": [
+    "data162/P058"
+   ],
+   "rank": 1,
+   "guess": [
+    "data162/P058",
+    "data195/N2",
+    "data195/N16",
+    "data191/ROMAN47",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.966,
+    0.444,
+    0.383,
+    0.335,
+    0.304
+   ],
+   "part": "test"
+  },
+  "spa_2318.jpg": {
+   "truth": [
+    "data177/P069"
+   ],
+   "rank": 50,
+   "guess": [
+    "data200/MA1",
+    "data190/MOR0815",
+    "data180/C3d21C",
+    "data164/C2",
+    "data195/N16"
+   ],
+   "score": [
+    0.749,
+    0.711,
+    0.597,
+    0.525,
+    0.483
+   ],
+   "part": "test"
+  },
+  "spa_2319.jpg": {
+   "truth": [
+    "data15/CM022"
+   ],
+   "rank": 1,
+   "guess": [
+    "data15/CM022",
+    "data18/GS13D",
+    "data18/C173",
+    "data0/S48P4",
+    "data183/RAY9"
+   ],
+   "score": [
+    0.954,
+    0.914,
+    0.528,
+    0.397,
+    0.334
+   ],
+   "part": "test"
+  },
+  "spa_2504.jpg": {
+   "truth": [
+    "data18/SEV2"
+   ],
+   "rank": 1,
+   "guess": [
+    "data18/SEV2",
+    "data184/MOR1014",
+    "data187/F2",
+    "data159/P218",
+    "data208/CL41"
+   ],
+   "score": [
+    0.983,
+    0.857,
+    0.815,
+    0.689,
+    0.501
+   ],
+   "part": "test"
+  },
+  "spa_2505.jpg": {
+   "truth": [
+    "data152/C101"
+   ],
+   "rank": 75,
+   "guess": [
+    "data18/SEV",
+    "data214/DW1A",
+    "data153/P164",
+    "data216/N1",
+    "data205/P63"
+   ],
+   "score": [
+    0.894,
+    0.464,
+    0.422,
+    0.381,
+    0.378
+   ],
+   "part": "tune"
+  },
+  "spa_2713.jpg": {
+   "truth": [
+    "data18/CM020"
+   ],
+   "rank": 4,
+   "guess": [
+    "data173/SPA2309",
+    "data198/KON2",
+    "data211/BON38",
+    "data18/CM020",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.975,
+    0.578,
+    0.547,
+    0.462,
+    0.461
+   ],
+   "part": "test"
+  },
+  "spa_2803.jpg": {
+   "truth": [
+    "data18/C55"
+   ],
+   "rank": 3,
+   "guess": [
+    "data216/CORDOBA1",
+    "data188/ERD1",
+    "data18/C55",
+    "data193/ISMUS1",
+    "data216/AS13"
+   ],
+   "score": [
+    0.682,
+    0.549,
+    0.449,
+    0.431,
+    0.418
+   ],
+   "part": "test"
+  },
+  "spa_2929.jpg": {
+   "truth": [
+    "data173/SPA2929"
+   ],
+   "rank": 4,
+   "guess": [
+    "data164/PA90",
+    "data217/MB1",
+    "data8/PL3",
+    "data173/SPA2929",
+    "data194/FEZ1"
+   ],
+   "score": [
+    0.87,
+    0.828,
+    0.789,
+    0.688,
+    0.59
+   ],
+   "part": "test"
+  },
+  "syr_0123.jpg": {
+   "truth": [
+    "data11/P093"
+   ],
+   "rank": 13,
+   "guess": [
+    "data191/ROMAN7",
+    "data216/MIR26",
+    "data10/P018",
+    "data198/KON2",
+    "data217/ASL17"
+   ],
+   "score": [
+    0.746,
+    0.564,
+    0.525,
+    0.466,
+    0.462
+   ],
+   "part": "test"
+  },
+  "syr_0125.jpg": {
+   "truth": [
+    "data10/P029"
+   ],
+   "rank": 1152,
+   "guess": [
+    "data217/MB1",
+    "data217/ASL17",
+    "data216/CORDOBA1",
+    "data192/SPA2005X",
+    "data164/PA90"
+   ],
+   "score": [
+    0.952,
+    0.86,
+    0.523,
+    0.478,
+    0.445
+   ],
+   "part": "tune"
+  },
+  "syr_0129.jpg": {
+   "truth": [
+    "data11/P093"
+   ],
+   "rank": 175,
+   "guess": [
+    "data191/ROMAN7",
+    "data216/MIR26",
+    "data10/P018",
+    "data217/ASL17",
+    "data192/TUR0334"
+   ],
+   "score": [
+    0.685,
+    0.682,
+    0.556,
+    0.505,
+    0.504
+   ],
+   "part": "test"
+  },
+  "syr_0130.jpg": {
+   "truth": [
+    "data174/SYR0130"
+   ],
+   "rank": 6,
+   "guess": [
+    "data217/ASL12",
+    "data6/CM057B",
+    "data19/R5",
+    "data192/ROMAN7",
+    "data201/JWW10"
+   ],
+   "score": [
+    0.917,
+    0.687,
+    0.484,
+    0.445,
+    0.416
+   ],
+   "part": "test"
+  },
+  "syr_0212.jpg": {
+   "truth": [
+    "data10/P007"
+   ],
+   "rank": 20,
+   "guess": [
+    "data193/TAI1",
+    "data0/FEZ1",
+    "data188/B99",
+    "data217/ASL17",
+    "data186/K3"
+   ],
+   "score": [
+    0.908,
+    0.777,
+    0.591,
+    0.567,
+    0.521
+   ],
+   "part": "test"
+  },
+  "syr_0306.jpg": {
+   "truth": [
+    "data192/SYR0237"
+   ],
+   "rank": 5,
+   "guess": [
+    "data164/PA90",
+    "data4/P20T",
+    "data217/ASL17",
+    "data0/FEZ1",
+    "data192/SYR0237"
+   ],
+   "score": [
+    0.813,
+    0.765,
+    0.701,
+    0.508,
+    0.419
+   ],
+   "part": "test"
+  },
+  "syr_0428.jpg": {
+   "truth": [
+    "data10/P018"
+   ],
+   "rank": 30,
+   "guess": [
+    "data161/E303A",
+    "data166/P155",
+    "data164/PA90",
+    "data216/CORDOBA1",
+    "data195/N1"
+   ],
+   "score": [
+    0.655,
+    0.639,
+    0.627,
+    0.485,
+    0.479
+   ],
+   "part": "tune"
+  },
+  "syr_0502.jpg": {
+   "truth": [
+    "data161/P222"
+   ],
+   "rank": 245,
+   "guess": [
+    "data184/VA7",
+    "data217/ASL17",
+    "data201/JWW6",
+    "data181/MOR0501",
+    "data188/B153"
+   ],
+   "score": [
+    0.686,
+    0.656,
+    0.545,
+    0.456,
+    0.436
+   ],
+   "part": "test"
+  },
+  "syr_0504.jpg": {
+   "truth": [
+    "data162/P077"
+   ],
+   "rank": 6,
+   "guess": [
+    "data198/KON2",
+    "data217/ASL17",
+    "data150/F227",
+    "data159/P218",
+    "data164/P234"
+   ],
+   "score": [
+    0.809,
+    0.618,
+    0.551,
+    0.5,
+    0.484
+   ],
+   "part": "test"
+  },
+  "syr_0505.jpg": {
+   "truth": [
+    "data161/P222"
+   ],
+   "rank": 336,
+   "guess": [
+    "data201/JWW6",
+    "data217/ASL17",
+    "data181/L90",
+    "data210/CL54",
+    "data10/P018"
+   ],
+   "score": [
+    0.691,
+    0.641,
+    0.547,
+    0.541,
+    0.5
+   ],
+   "part": "test"
+  },
+  "syr_0510.jpg": {
+   "truth": [
+    "data180/SYR0510"
+   ],
+   "rank": 133,
+   "guess": [
+    "data217/ASL17",
+    "data193/ISMUS1",
+    "data0/FEZ1",
+    "data164/PA90",
+    "data0/S48P2"
+   ],
+   "score": [
+    0.885,
+    0.74,
+    0.739,
+    0.382,
+    0.289
+   ],
+   "part": "test"
+  },
+  "syr_0516.jpg": {
+   "truth": [
+    "data15/A222"
+   ],
+   "rank": 499,
+   "guess": [
+    "data217/MB1",
+    "data0/S48P2",
+    "data5/J30A",
+    "data4/P75MR",
+    "data195/N1"
+   ],
+   "score": [
+    0.636,
+    0.565,
+    0.431,
+    0.326,
+    0.315
+   ],
+   "part": "tune"
+  },
+  "syr_0605.jpg": {
+   "truth": [
+    "data182/SYR0605"
+   ],
+   "rank": 38,
+   "guess": [
+    "data217/ASL17",
+    "data164/PA90",
+    "data198/AL2",
+    "data10/P018",
+    "data184/EGY0709"
+   ],
+   "score": [
+    0.874,
+    0.765,
+    0.715,
+    0.593,
+    0.571
+   ],
+   "part": "test"
+  },
+  "syr_0611.jpg": {
+   "truth": [
+    "data173/SYR0611"
+   ],
+   "rank": 8,
+   "guess": [
+    "data198/KON2",
+    "data217/ASL17",
+    "data192/ASH1",
+    "data215/AL3",
+    "data163/JR179"
+   ],
+   "score": [
+    0.789,
+    0.707,
+    0.706,
+    0.683,
+    0.633
+   ],
+   "part": "test"
+  },
+  "syr_0617.jpg": {
+   "truth": [
+    "data198/AL2"
+   ],
+   "rank": 2,
+   "guess": [
+    "data217/ASL17",
+    "data198/AL2",
+    "data159/P218",
+    "data164/PA90",
+    "data10/P018"
+   ],
+   "score": [
+    0.959,
+    0.738,
+    0.583,
+    0.579,
+    0.48
+   ],
+   "part": "test"
+  },
+  "syr_0620.jpg": {
+   "truth": [
+    "data161/P282"
+   ],
+   "rank": 63,
+   "guess": [
+    "data217/ASL17",
+    "data159/P218",
+    "data168/WAH1",
+    "data150/F227",
+    "data169/P165"
+   ],
+   "score": [
+    0.823,
+    0.796,
+    0.741,
+    0.583,
+    0.537
+   ],
+   "part": "test"
+  },
+  "syr_0700.jpg": {
+   "truth": [
+    "data12/P174"
+   ],
+   "rank": 49,
+   "guess": [
+    "data164/PA90",
+    "data217/ASL17",
+    "data187/F2",
+    "data188/ERD1",
+    "data216/MIR26"
+   ],
+   "score": [
+    0.743,
+    0.433,
+    0.389,
+    0.305,
+    0.297
+   ],
+   "part": "tune"
+  },
+  "syr_0704.jpg": {
+   "truth": [
+    "data162/P077"
+   ],
+   "rank": 1,
+   "guess": [
+    "data162/P077",
+    "data201/JWW6",
+    "data217/ASL17",
+    "data198/KON2",
+    "data210/CL54"
+   ],
+   "score": [
+    0.982,
+    0.796,
+    0.781,
+    0.645,
+    0.572
+   ],
+   "part": "test"
+  },
+  "syr_0719.jpg": {
+   "truth": [
+    "data15/A222"
+   ],
+   "rank": 551,
+   "guess": [
+    "data164/PA90",
+    "data193/KONYA3",
+    "data4/P75MR",
+    "data161/E303A",
+    "data5/J30A"
+   ],
+   "score": [
+    0.88,
+    0.506,
+    0.487,
+    0.288,
+    0.254
+   ],
+   "part": "test"
+  },
+  "syr_0722.jpg": {
+   "truth": [
+    "data12/P185"
+   ],
+   "rank": 87,
+   "guess": [
+    "data184/DS6",
+    "data216/MB6",
+    "data0/SYR0517B",
+    "data164/PA90",
+    "data0/FEZ1"
+   ],
+   "score": [
+    0.779,
+    0.662,
+    0.618,
+    0.545,
+    0.539
+   ],
+   "part": "test"
+  },
+  "tur_0105.jpg": {
+   "truth": [
+    "data10/P027"
+   ],
+   "rank": 352,
+   "guess": [
+    "data217/ASL17",
+    "data198/KON2",
+    "data0/ALB",
+    "data161/E303A",
+    "data216/SK9"
+   ],
+   "score": [
+    0.88,
+    0.857,
+    0.55,
+    0.514,
+    0.502
+   ],
+   "part": "test"
+  },
+  "tur_0108.jpg": {
+   "truth": [
+    "data193/TUR0108"
+   ],
+   "rank": 1,
+   "guess": [
+    "data193/TUR0108",
+    "data194/FEZ1",
+    "data8/PG248",
+    "data188/TUR1",
+    "data12/P182-C"
+   ],
+   "score": [
+    0.789,
+    0.65,
+    0.554,
+    0.472,
+    0.443
+   ],
+   "part": "tune"
+  },
+  "tur_0118.jpg": {
+   "truth": [
+    "data21/P39"
+   ],
+   "rank": 4,
+   "guess": [
+    "data0/SYR0517B",
+    "data172/IND0336",
+    "data164/PA90",
+    "data21/P39",
+    "data15/A376"
+   ],
+   "score": [
+    0.877,
+    0.7,
+    0.699,
+    0.604,
+    0.487
+   ],
+   "part": "test"
+  },
+  "tur_0126.jpg": {
+   "truth": [
+    "data192/TUR0126"
+   ],
+   "rank": 2,
+   "guess": [
+    "data217/ASL17",
+    "data192/TUR0126",
+    "data201/JWW6",
+    "data198/KON2",
+    "data191/ROMAN34"
+   ],
+   "score": [
+    0.768,
+    0.71,
+    0.662,
+    0.588,
+    0.494
+   ],
+   "part": "test"
+  },
+  "tur_0128.jpg": {
+   "truth": [
+    "data162/P076"
+   ],
+   "rank": 1032,
+   "guess": [
+    "data166/P57",
+    "data208/CL44",
+    "data164/PA90",
+    "data159/P218",
+    "data194/FEZ1"
+   ],
+   "score": [
+    0.878,
+    0.815,
+    0.727,
+    0.577,
+    0.46
+   ],
+   "part": "test"
+  },
+  "tur_0129.jpg": {
+   "truth": [
+    "data192/TUR0129"
+   ],
+   "rank": 5,
+   "guess": [
+    "data217/ASL17",
+    "data210/CL54",
+    "data0/S48P2",
+    "data8/F421",
+    "data192/TUR0129"
+   ],
+   "score": [
+    0.818,
+    0.724,
+    0.586,
+    0.564,
+    0.562
+   ],
+   "part": "test"
+  },
+  "tur_0130.jpg": {
+   "truth": [
+    "data12/P174"
+   ],
+   "rank": 87,
+   "guess": [
+    "data161/E303A",
+    "data216/CORDOBA1",
+    "data164/PA90",
+    "data188/ERD1",
+    "data193/KONYA3"
+   ],
+   "score": [
+    0.556,
+    0.505,
+    0.485,
+    0.316,
+    0.305
+   ],
+   "part": "tune"
+  },
+  "tur_0132.jpg": {
+   "truth": [
+    "data13/F52"
+   ],
+   "rank": 46,
+   "guess": [
+    "data217/ASL17",
+    "data198/KON2",
+    "data208/CL44",
+    "data181/L90",
+    "data8/F421"
+   ],
+   "score": [
+    0.964,
+    0.534,
+    0.453,
+    0.436,
+    0.378
+   ],
+   "part": "test"
+  },
+  "tur_0133.jpg": {
+   "truth": [
+    "data194/TUR0124"
+   ],
+   "rank": 397,
+   "guess": [
+    "data159/P218",
+    "data10/P018",
+    "data8/PG320",
+    "data217/ASL17",
+    "data198/KON2"
+   ],
+   "score": [
+    0.787,
+    0.752,
+    0.627,
+    0.586,
+    0.504
+   ],
+   "part": "test"
+  },
+  "tur_0207.jpg": {
+   "truth": [
+    "data194/TUR0124"
+   ],
+   "rank": 142,
+   "guess": [
+    "data217/ASL17",
+    "data208/CL64",
+    "data159/P218",
+    "data214/MIR16",
+    "data195/N1"
+   ],
+   "score": [
+    0.753,
+    0.655,
+    0.624,
+    0.489,
+    0.465
+   ],
+   "part": "test"
+  },
+  "tur_0210.jpg": {
+   "truth": [
+    "data192/TUR0210"
+   ],
+   "rank": 7,
+   "guess": [
+    "data10/P018",
+    "data199/MIR5",
+    "data12/P182-C",
+    "data192/TUR0334",
+    "data18/RIG3"
+   ],
+   "score": [
+    0.821,
+    0.791,
+    0.758,
+    0.639,
+    0.601
+   ],
+   "part": "test"
+  },
+  "tur_0212.jpg": {
+   "truth": [
+    "data187/TUR0212"
+   ],
+   "rank": 1,
+   "guess": [
+    "data187/TUR0212",
+    "data211/BON49",
+    "data0/FEZ1",
+    "data217/ASL17",
+    "data187/F2"
+   ],
+   "score": [
+    0.976,
+    0.626,
+    0.549,
+    0.495,
+    0.417
+   ],
+   "part": "tune"
+  },
+  "tur_0215.jpg": {
+   "truth": [
+    "data192/TUR0215"
+   ],
+   "rank": 1,
+   "guess": [
+    "data192/TUR0215",
+    "data111/G08A",
+    "data217/MB1",
+    "data180/SYR0510",
+    "data164/PA90"
+   ],
+   "score": [
+    0.877,
+    0.803,
+    0.761,
+    0.711,
+    0.434
+   ],
+   "part": "test"
+  },
+  "tur_0216.jpg": {
+   "truth": [
+    "data192/TUR0216"
+   ],
+   "rank": 2,
+   "guess": [
+    "data217/ASL17",
+    "data192/TUR0216",
+    "data111/G08A",
+    "data0/FEZ1",
+    "data214/DW1A"
+   ],
+   "score": [
+    0.825,
+    0.757,
+    0.755,
+    0.655,
+    0.584
+   ],
+   "part": "test"
+  },
+  "tur_0218.jpg": {
+   "truth": [
+    "data182/SH01"
+   ],
+   "rank": 15,
+   "guess": [
+    "data180/SYR0510",
+    "data200/SHAF20",
+    "data174/FIG10",
+    "data193/TAI1",
+    "data217/ASL17"
+   ],
+   "score": [
+    0.846,
+    0.842,
+    0.815,
+    0.778,
+    0.75
+   ],
+   "part": "test"
+  },
+  "tur_0309.jpg": {
+   "truth": [
+    "data18/RIG3"
+   ],
+   "rank": 1,
+   "guess": [
+    "data18/RIG3",
+    "data198/KON2",
+    "data214/MIR17",
+    "data19/R7",
+    "data188/TUR2"
+   ],
+   "score": [
+    0.967,
+    0.935,
+    0.831,
+    0.522,
+    0.499
+   ],
+   "part": "test"
+  },
+  "tur_0318.jpg": {
+   "truth": [
+    "data158/P185"
+   ],
+   "rank": 268,
+   "guess": [
+    "data217/MB1",
+    "data193/KONYA3",
+    "data195/N16",
+    "data164/PA90",
+    "data196/N4"
+   ],
+   "score": [
+    0.812,
+    0.669,
+    0.477,
+    0.472,
+    0.466
+   ],
+   "part": "tune"
+  },
+  "tur_0334.jpg": {
+   "truth": [
+    "data192/TUR0334"
+   ],
+   "rank": 512,
+   "guess": [
+    "data159/P218",
+    "data164/PA90",
+    "data21/P81D",
+    "data174/SPA1700A",
+    "data163/JR40"
+   ],
+   "score": [
+    0.762,
+    0.719,
+    0.656,
+    0.535,
+    0.487
+   ],
+   "part": "test"
+  },
+  "tur_0534.jpg": {
+   "truth": [
+    "data185/AJL10"
+   ],
+   "rank": 552,
+   "guess": [
+    "data183/SPA0107",
+    "data164/PA90",
+    "data0/FEZ1",
+    "data174/SPA1700A",
+    "data8/PL3"
+   ],
+   "score": [
+    0.823,
+    0.647,
+    0.641,
+    0.615,
+    0.541
+   ],
+   "part": "test"
+  },
+  "tur_0622.jpg": {
+   "truth": [
+    "data10/P023-D",
+    "data10/P023"
+   ],
+   "rank": 31,
+   "guess": [
+    "data159/P218",
+    "data216/CORDOBA1",
+    "data164/PA90",
+    "data198/KON2",
+    "data188/ERD1"
+   ],
+   "score": [
+    0.806,
+    0.794,
+    0.686,
+    0.617,
+    0.511
+   ],
+   "part": "test"
+  },
+  "tur_0731.jpg": {
+   "truth": [
+    "data12/P179",
+    "data12/P179-A"
+   ],
+   "rank": 31,
+   "guess": [
+    "data18/RIG3",
+    "data12/P182-B",
+    "data208/FE7",
+    "data10/P018",
+    "data217/ASL17"
+   ],
+   "score": [
+    0.715,
+    0.69,
+    0.541,
+    0.519,
+    0.475
+   ],
+   "part": "test"
+  },
+  "tur_0732.jpg": {
+   "truth": [
+    "data175/TUR0732"
+   ],
+   "rank": 276,
+   "guess": [
+    "data159/P218",
+    "data18/RIG3",
+    "data164/PA90",
+    "data208/CL49",
+    "data188/B153"
+   ],
+   "score": [
+    0.798,
+    0.418,
+    0.347,
+    0.335,
+    0.302
+   ],
+   "part": "tune"
+  },
+  "tur_0829.jpg": {
+   "truth": [
+    "data174/TUR0829"
+   ],
+   "rank": 1,
+   "guess": [
+    "data174/TUR0829",
+    "data216/CORDOBA1",
+    "data195/N1",
+    "data198/AJL8",
+    "data164/PA90"
+   ],
+   "score": [
+    0.986,
+    0.717,
+    0.467,
+    0.341,
+    0.307
+   ],
+   "part": "test"
+  },
+  "tur_0902.jpg": {
+   "truth": [
+    "data11/P051",
+    "data185/AJL6"
+   ],
+   "rank": 980,
+   "guess": [
+    "data159/P218",
+    "data163/JR40",
+    "data195/N4",
+    "data186/P275",
+    "data163/JR38a"
+   ],
+   "score": [
+    0.848,
+    0.781,
+    0.405,
+    0.365,
+    0.364
+   ],
+   "part": "test"
+  },
+  "tur_0905.jpg": {
+   "truth": [
+    "data4/P20BR"
+   ],
+   "rank": 21,
+   "guess": [
+    "data217/MB1",
+    "data159/P218",
+    "data192/HILL1",
+    "data217/ASL21",
+    "data187/F2"
+   ],
+   "score": [
+    0.942,
+    0.867,
+    0.785,
+    0.746,
+    0.717
+   ],
+   "part": "test"
+  },
+  "tur_0915.jpg": {
+   "truth": [
+    "data192/TUR0915"
+   ],
+   "rank": 870,
+   "guess": [
+    "data0/FEZ1",
+    "data159/P218",
+    "data188/ERD1",
+    "data164/PA90",
+    "data163/JR38a"
+   ],
+   "score": [
+    0.642,
+    0.635,
+    0.625,
+    0.595,
+    0.469
+   ],
+   "part": "test"
+  },
+  "tur_1116.jpg": {
+   "truth": [
+    "data17/P199"
+   ],
+   "rank": 116,
+   "guess": [
+    "data217/ASL17",
+    "data208/CL64",
+    "data0/S48P2",
+    "data194/FEZ1",
+    "data212/BON84"
+   ],
+   "score": [
+    0.853,
+    0.524,
+    0.424,
+    0.406,
+    0.405
+   ],
+   "part": "tune"
+  },
+  "tur_1130.jpg": {
+   "truth": [
+    "data172/IND0336"
+   ],
+   "rank": 7,
+   "guess": [
+    "data164/PA90",
+    "data198/BR7-A",
+    "data194/FEZ1",
+    "data0/S48P2",
+    "data211/BON72"
+   ],
+   "score": [
+    0.716,
+    0.668,
+    0.63,
+    0.589,
+    0.39
+   ],
+   "part": "test"
+  }
+ }
+}

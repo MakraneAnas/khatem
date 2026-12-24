@@ -19,6 +19,14 @@ h1:focus { outline: none; }   /* focused after a move, so a screen reader says w
 .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: 1.25rem var(--pad) .25rem; }
 .name { font-size: 1.9rem; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
 .tag { color: var(--dim); }
+.menu { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-left: auto; }
+.menu a { padding: .45rem 0; font-weight: 600; text-decoration: none; }
+.menu a:hover, .menu [aria-current=page] { text-decoration: underline; text-underline-offset: .3em; }
+@media (min-width: 761px) and (max-width: 1100px) { .tag { display: none; } }
+@media (max-width: 760px) {
+  .menu { flex: 1 1 100%; margin: 0; }
+  :root:not([data-page=home]) .tag, :root[data-page=photo] .menu { display: none; }   /* the photo needs the room */
+}
 main { padding: 0 var(--pad) 2.5rem; min-height: 70vh; }
 .credit { padding: 1.25rem var(--pad) 2rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
 .error { color: var(--rose); }
@@ -35,6 +43,13 @@ button:hover, select:hover, input:hover, .button:hover { border-color: var(--dim
 /* Home, and the rows of large buttons it shares with the photo's pages */
 #home h1 { margin-top: .9rem; font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; }
 #home h2 { margin: 2rem 0 .75rem; font-size: 1.35rem; }
+.beside { display: none; margin: 0; }
+@media (min-width: 900px) {
+  .intro { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 32rem); align-items: center; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: 1rem; }
+  .beside:not([hidden]) { display: block; }
+}
+.beside svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.beside figcaption { margin-top: .4rem; color: var(--dim); font-size: .85rem; }
 .lead { max-width: 38rem; margin: .4rem 0; font-size: 1.1rem; }
 #home .dim { max-width: 38rem; margin: .4rem 0; }
 #home .tries .dim { margin-top: .9rem; }
@@ -47,7 +62,7 @@ button:hover, select:hover, input:hover, .button:hover { border-color: var(--dim
 .said { margin: .7rem 0 0; color: var(--dim); }
 .said.error { color: var(--rose); }
 .samples { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(45%, 11rem), 1fr)); max-width: 70rem; }
-.samples button { display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left; border-radius: 12px; }
+.samples button { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; text-align: left; border-radius: 12px; }
 .samples button:hover { border-color: var(--eme); }
 .samples img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .samples span { display: block; padding: .5rem .65rem .6rem; line-height: 1.3; }
@@ -122,6 +137,21 @@ progress { display: block; width: 100%; height: .5rem; margin: .5rem 0 0; accent
 .nothing { margin: 1.4rem 0 .6rem; }
 .nothing summary { padding: .6rem 1.2rem; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-weight: 650; }
 .nothing p { max-width: 44rem; margin: .7rem 0; }
+.keep { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.keep p { flex: 1 1 100%; margin: .2rem 0; }
+.keep label { flex: 1 1 14rem; max-width: 24rem; display: flex; flex-direction: column; gap: .2rem; color: var(--dim); font-size: .85rem; }
+.keep input, .keep button { min-height: 2.7rem; }
+.keep button { font-weight: 650; }
+.keep :disabled { opacity: .6; cursor: default; }
+
+/* The walls kept in this browser */
+.walls { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.walls > li { display: grid; gap: .8rem 1.2rem; padding: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+@media (min-width: 600px) { .walls > li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+.walls img { display: block; max-width: 100%; max-height: 24rem; border-radius: 8px; }
+.walls h2 { margin: 0; font-size: 1.25rem; }
+.walls p { margin: .3rem 0; }
+.walls ol { margin: .3rem 0 .8rem; padding-left: 1.4rem; line-height: 1.7; }
 .print { color: var(--dim); font-size: .85rem; }
 @media (min-width: 600px) {
   .found { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 0 1.5rem; }
@@ -149,7 +179,7 @@ progress { display: block; width: 100%; height: .5rem; margin: .5rem 0 0; accent
 .back + h1 { margin-top: .2rem; }
 .facts { margin: 0 0 1rem; color: var(--dim); }
 .drawing { margin: 0 0 1.5rem; }
-.drawing svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.drawing svg { display: block; width: min(100%, max(18rem, (100svh - 11rem) * var(--ratio))); height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .drawing figcaption { margin-top: .4rem; color: var(--dim); font-size: .9rem; }
 .passport { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem clamp(1rem, 3vw, 1.75rem) 1.25rem; }
 .passport h2 { margin: .2rem 0 .35rem; font-size: 1.4rem; }
@@ -177,9 +207,84 @@ progress { display: block; width: 100%; height: .5rem; margin: .5rem 0 0; accent
 .dot { flex: none; width: .65rem; height: .65rem; border-radius: 50%; }
 .source { margin: 1.25rem 0 0; }
 
+/* Its colours. The strip stays at the bottom of the screen while the drawing is on it: a new colour is seen as it's chosen. */
+.studio { margin: 0 0 1.6rem; }
+.studio .drawing { margin: 0; }
+.studio .drawing [data-g] { cursor: pointer; }
+.colours { display: flex; flex-wrap: wrap; gap: .3rem 2.5rem; margin: 0 -4px; padding: .5rem 4px .7rem; background: var(--bg); }
+@media (min-height: 640px) { .colours { position: sticky; bottom: 0; } }
+.colours fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.colours legend { padding: 0 0 .3rem; color: var(--dim); font-size: .8rem; }
+.swatches, .glazes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.swatches { max-height: 7rem; margin: -5px; padding: 5px; overflow: auto; }   /* a few drawings have dozens of colours */
+.swatches input, .glazes [style] { appearance: none; flex: none; width: 2.4rem; height: 2.4rem; margin: 0; padding: 0; cursor: pointer;
+  background: var(--c); border: 1px solid var(--dim); border-radius: 8px; }
+.glazes [style] { border-radius: 50%; }
+.swatches input:checked { outline: 3px solid var(--eme); outline-offset: 1px; }
+.swatches input:focus-visible { box-shadow: 0 0 0 5px var(--ink); }
+.swatches label, .any { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; cursor: pointer; }
+.any { padding-left: .2rem; }
+.any input { width: 2.4rem; height: 2.4rem; padding: .2rem; cursor: pointer; }
+
 /* The export panel */
+.workbench h2 { margin: 0 0 .6rem; font-size: 1.4rem; }
 .export { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; margin: 0 0 1.5rem; }
 .export label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--dim); }
 .export input { width: 7.5rem; }
 .export button { font-weight: 650; }
 .export .hint { flex: 1 1 100%; margin: 0; color: var(--dim); font-size: .9rem; }
+.export details { flex: 1 1 100%; margin: 0; }
+.export details[open] { display: flow-root; padding-bottom: .4rem; }
+.export details label { display: inline-flex; margin: .2rem 1rem .6rem 0; vertical-align: bottom; }
+.export .check { flex-direction: row; align-items: center; min-height: 2.7rem; gap: .5rem; color: var(--ink); font-size: .95rem; }
+.export .check input { width: 1.3rem; height: 1.3rem; accent-color: var(--eme); }
+.files { flex: 1 1 100%; display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: .5rem .9rem; margin: .2rem 0; }
+.files dd { margin: 0; color: var(--dim); font-size: .9rem; }
+.files button { width: 100%; }
+
+/* How well it works */
+#how h2 { margin: 2.6rem 0 .6rem; font-size: 1.4rem; }
+#how > :is(p, .limits, .forest, .hero, .pairs, details) { max-width: 46rem; }
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; margin: .6rem 0 1rem; }
+.hero strong { font-size: clamp(4.2rem, 15vw, 6.5rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.hero p { flex: 1 1 17rem; margin: 0; font-size: 1.15rem; }
+.limits { padding-left: 1.2rem; }
+.limits li { margin: .5rem 0; }
+.forest { width: 100%; margin: 1rem 0; border-collapse: collapse; table-layout: fixed; }
+.forest caption { padding: 0 0 .4rem; text-align: left; color: var(--dim); font-size: .9rem; }
+.forest thead { color: var(--dim); font-size: .8rem; }
+.forest :is(th, td) { padding: .3rem 0; text-align: left; font-weight: 400; line-height: 1.25; }
+.forest thead :first-child { width: clamp(5.8rem, 32%, 13rem); }
+.forest thead :last-child, .forest td:last-child { width: 6.6rem; padding-left: 1.1rem; }
+.forest .group th { padding-top: .9rem; font-weight: 650; }
+.forest small { display: block; color: var(--dim); font-size: .8rem; }
+.forest .main th, .forest .main td { font-weight: 650; }
+.forest .main small { font-weight: 400; }
+.forest td { font-variant-numeric: tabular-nums; }
+.forest .plot { position: relative; }
+.plot > * { position: absolute; }
+.plot i { top: 0; bottom: 0; width: 1px; background: var(--line); }
+.plot .zero { background: var(--dim); }
+.reach { top: 50%; height: 2px; margin-top: -1px; background: var(--dim); }
+.at { top: 50%; width: 10px; height: 10px; margin: -5px; background: var(--dim); border-radius: 50%; box-shadow: 0 0 0 2px var(--bg); }
+.main .reach { height: 4px; margin-top: -2px; background: var(--eme); }
+.main .at { width: 14px; height: 14px; margin: -7px; background: var(--eme); }
+.scale { position: relative; height: 1.5rem; }
+.scale span { position: absolute; top: .2rem; transform: translateX(-50%); color: var(--dim); font-size: .78rem; }
+.plain { width: 100%; border-collapse: collapse; }
+.plain :is(th, td) { padding: .35rem .5rem .35rem 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+.plain thead th { color: var(--dim); font-size: .85rem; }
+.plain td { font-variant-numeric: tabular-nums; }
+.pairs { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .5rem; }
+.pairs li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.pairs img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.pairs .names { color: var(--dim); font-size: .85rem; }
+.pairs .names :last-child { grid-column: 2 / 5; }
+.misses { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.miss { display: flex; flex-direction: column; padding: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.miss > img { width: 100%; height: 15rem; object-fit: contain; border-radius: 8px; }
+.miss h3 { margin: .7rem 0 0; font-size: 1.05rem; line-height: 1.25; }
+.miss p { margin: .2rem 0 .7rem; }
+.miss .print { margin: auto 0 0; padding-top: .7rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; font-size: .9rem; line-height: 1.25; }
+.two img { display: block; width: 100%; height: auto; margin-bottom: .3rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; }

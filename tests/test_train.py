@@ -9,6 +9,7 @@ from khatem import maps, paths, train
 
 
 @pytest.mark.gpu
+@pytest.mark.catalogue
 def test_a_short_run_is_saved_and_logged(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
     maps.build(["data169/P165", "data5/J09A"], tmp_path / "maps")
@@ -41,6 +42,7 @@ def test_pattern_free_walls_need_the_check_first(tmp_path, monkeypatch):
 
 
 @pytest.mark.gpu
+@pytest.mark.catalogue
 def test_a_short_run_with_pattern_free_walls(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
     maps.build(["data169/P165", "data5/J09A"], tmp_path / "maps")

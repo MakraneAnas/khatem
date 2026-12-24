@@ -34,7 +34,9 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "gpu: needs the graphics card",
+    "gpu: needs an NVIDIA graphics card",
+    "catalogue: needs the catalogue's drawings, research/catalogue.zip",
+    "network: needs the research's first network, research/model/ident.pt",
     "net: needs the internet",
 ]
-addopts = "-m 'not net'"
+addopts = "-m 'not net' -rfEs"

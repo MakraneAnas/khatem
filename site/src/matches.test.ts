@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
+import { view } from "./draw";
 import { unit } from "./fixtures";
-import { percent, truth, verdict } from "./matches";
-import { view } from "./pattern";
+import { percent } from "./html";
+import { truth, verdict } from "./matches";
 import type { Answer } from "./recognise";
 import type { Sample } from "./shot";
 

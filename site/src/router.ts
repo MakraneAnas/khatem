@@ -1,15 +1,16 @@
 /** Pages live in the address's hash, so the site needs no server. */
 
-export type Route = { page: "home" | "browse" | "photo" | "matches" } | { page: "pattern", id: string };
+type Own = "browse" | "photo" | "matches" | "saved" | "how";   // each at its own name
+export type Route = { page: "home" | Own } | { page: "pattern", id: string };
 
-/** "#/p/<id>" is a pattern page, "#/browse", "#/photo" and "#/matches" are themselves, and anything else is home. */
+/** "#/p/<id>" is a pattern page, "#/browse" and the like are themselves, and anything else is home. */
 export function route(hash: string): Route {
   const p = /^#\/p\/(.+)$/.exec(hash);
   if (p) {
     try { return { page: "pattern", id: decodeURIComponent(p[1]) }; } catch { return { page: "pattern", id: p[1] }; }
   }
-  const own = /^#\/(browse|photo|matches)$/.exec(hash);
-  return { page: own ? own[1] as "browse" | "photo" | "matches" : "home" };
+  const own = /^#\/(browse|photo|matches|saved|how)$/.exec(hash);
+  return { page: own ? own[1] as Own : "home" };
 }
 
 /** Where a visit ends up. A reload forgets the photo, so its page leads home. Matches without an answer lead to the photo. */

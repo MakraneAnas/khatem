@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khatem, the video</title>
+<link rel="icon" href="data:,">
+<!-- What record.mjs films: the real app in a frame of a phone's size, a line of words above it, and a finger. -->
+<style>
+@font-face { font-family: Grotesque; src: url(font.woff2) format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+body { position: relative; width: 540px; height: 960px; overflow: hidden; background: #0F1836; color: #ECEADB; font: 700 25px/1.22 Grotesque, sans-serif; letter-spacing: -.01em; }
+#say { position: absolute; z-index: 3; left: 72px; width: 396px; top: 0; height: 112px; display: flex; align-items: center; transition: opacity .22s; text-wrap: balance; }
+iframe { position: absolute; left: 75px; top: 114px; width: 390px; height: 822px; border: 0; border-radius: 28px; background: #ECEADB; box-shadow: 0 0 0 5px #26356E; }
+#finger { position: absolute; z-index: 2; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid #fff; background: rgb(208 138 18 / .5);
+  box-shadow: 0 2px 10px rgb(0 0 0 / .35); pointer-events: none; transform: translate(270px, 1010px); opacity: 0; transition: opacity .3s; }
+#finger.here { opacity: 1; }
+#finger.down { background: rgb(208 138 18 / .85); scale: .82; }
+.full { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; pointer-events: none; background: #0F1836; }
+.full.on { opacity: 1; z-index: 2; }
+.full img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.full.on img { animation: near 9s linear forwards; }
+@keyframes near { from { transform: scale(1); } to { transform: scale(1.09); } }
+#say.over { left: 0; width: 100%; padding: 0 40px; height: 150px; background: linear-gradient(#0F1836E6, #0F183600); }
+#end { display: flex; flex-direction: column; padding: 150px 56px 48px; }
+#end svg { width: 104px; } #end h1 { font-size: 72px; line-height: 1; margin: 30px 0 26px; letter-spacing: -.03em; font-weight: 800; }
+#end .score { font-size: 30px; line-height: 1.28; font-weight: 600; } #end .where { margin-top: 34px; font-size: 24px; color: #5CC5A6; }
+#end small { margin-top: auto; font-size: 14.5px; line-height: 1.45; font-weight: 450; color: #B9BED6; letter-spacing: 0; }
+</style>
+<div id="say"></div>
+<iframe src="../" title="Khatem"></iframe>
+<div id="finger"></div>
+<div class="full" id="front"><img alt=""></div>
+<div class="full" id="close"><img alt=""></div>
+<div class="full" id="end"></div>
+<script>
+const get = css => document.querySelector(css), wait = ms => new Promise(r => setTimeout(r, ms)), app = () => get("iframe").contentWindow;
+/** Calls `f` with 0 to 1, slow at both ends, for `ms`. */
+const ease = (ms, f) => new Promise(done => {
+  const from = performance.now(), step = () => { const t = Math.min(1, (performance.now() - from) / ms); f(t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2); t < 1 ? requestAnimationFrame(step) : done(1); };
+  step();
+});
+let at = [270, 1010], rest = 0;
+const here = () => { clearTimeout(rest); get("#finger").classList.add("here"); };
+window.stage = {
+  async say(text, over = false) { const s = get("#say"); s.style.opacity = 0; await wait(230); s.textContent = text; s.classList.toggle("over", over); s.style.opacity = 1; return 1; },
+  put(x, y) { at = [x, y]; get("#finger").style.transform = `translate(${x}px, ${y}px)`; return 1; },
+  move(x, y, ms) { here(); const [a, b] = at; return ease(ms, k => this.put(a + (x - a) * k, b + (y - b) * k)); },
+  /** Once lifted it fades away, so that it hides nothing. */
+  press(down) { here(); get("#finger").classList.toggle("down", down); if (!down) rest = setTimeout(() => get("#finger").classList.remove("here"), 450); return 1; },
+  /** The middle of a part of the app, as a place on the stage. */
+  where(css) { const f = get("iframe").getBoundingClientRect(), r = app().document.querySelector(css).getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; },
+  /** Scrolls the app until the top of a part is `gap` below the top of its screen. */
+  scroll(css, gap, ms) { const w = app(), from = w.scrollY, to = css ? from + w.document.querySelector(css).getBoundingClientRect().y - gap : 0; return ease(ms, k => w.scrollTo(0, from + (to - from) * k)); },
+  async show(id, src) { const box = get(id); if (src) { box.firstElementChild.src = src; await box.firstElementChild.decode(); } box.classList.add("on"); return 1; },
+  hide(id) { get(id).classList.remove("on"); return 1; },
+  async end(address, credits) {
+    const r = await (await fetch("../results/results.json")).json(), five = r.scores[0]["5"], star = await (await fetch("../icon.svg")).text();
+    get("#end").innerHTML = `${star}<h1>Khatem</h1><p class="score">On ${r.n} tiled walls it had never seen, the right pattern was in its first five answers for ${five.hits}.</p>
+      <p class="where">${address}</p><small>${credits}</small>`;
+    get("#say").style.opacity = 0; return this.show("#end");
+  },
+};
+</script>
+</html>

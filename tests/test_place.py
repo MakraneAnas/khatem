@@ -53,3 +53,11 @@ def test_any_photo_naming_the_alhambra_is_the_alhambra_but_granada_alone_is_not(
     assert (r["tiers"], r["building"]) == ({"a/4": 1}, ["Alhambra"])
     r = place.rank("Albaicín, Granada", LIB)
     assert (r["tiers"], r["building"]) == ({"a/4": 1}, [])
+
+def test_whether_a_record_names_the_very_building():
+    yes = [("Tomb of Moulay Ishmael, Meknes", "Mausoleum of Moulay Ismail, Meknes, Morocco"), ("Alcazar, Seville", "Alcazar of Seville, Hall of the Ambassors"),
+           ("Royal Palace, Fez", "Royal Palace, Fez, Morocco"), ("Alhambra", "Alhambra, Sala de los Reyes")]
+    no = [("Tomb of Moulay Ishmael, Meknes", "Moulay Ishmael Mosque, Fez, Morocco"),   # the same name in another city
+          ("Royal Palace, Fez", "Fez, Morocco"), ("Royal Palace, Fez", "Royal Palace, Rabat, Morocco"), ("Alcazar, Seville", "Museum, Seville"),
+          ("Moulay Idriss Zaouia, Fez", "Fez, Morocco"), ("Ben Youssef Madrasah, Marrakesh", "Museum of Marrakesh")]
+    assert [place.names(*x) for x in yes + no] == [True] * len(yes) + [False] * len(no)

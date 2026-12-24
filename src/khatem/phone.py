@@ -35,8 +35,8 @@ RECIPE = {"sizes": list(crops.SIZES), "most": 3, "least": 70, "input": 160, "lon
 LICENCE = "https://creativecommons.org/licenses/by-nc-sa/2.0/"
 CHECKS = 16   # made images the browser answers before it trusts its graphics chip
 # The home page's photos, all from the validation side: three Khatem gets right, one it gets wrong, and one whose
-# pattern the library doesn't have.
-SAMPLES = ("3cf9d1758349#0", "8c865514d9ba#0", "3a07adbf7dc9#0", "3f459d906c09#0", "dcd141132618#0")
+# pattern the library doesn't have. With each, what tells it from another photo of the same building.
+SAMPLES = {"3cf9d1758349#0": "a pillar", "8c865514d9ba#0": "", "3a07adbf7dc9#0": "", "3f459d906c09#0": "a doorway", "dcd141132618#0": ""}
 
 
 def view(img: np.ndarray, corners, longest: int = RECIPE["longest"]) -> np.ndarray:
@@ -227,7 +227,7 @@ def samples(out: Path | None = None) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
     for p in chosen:
         photo = paths.PHOTOS / p["file"]
-        row = {"file": photo.name, "thumb": f"{photo.stem}-thumb.webp", "place": p["building"], "corners": p["corners"],
+        row = {"file": photo.name, "thumb": f"{photo.stem}-thumb.webp", "place": p["building"] + (f" ({SAMPLES[p['id']]})" if SAMPLES[p["id"]] else ""), "corners": p["corners"],
                "patterns": p["patterns"], "author": re.split(r" >| from ", p["artist"])[0],   # Flickr adds a slogan and a town
                "licence": p["licence"], "licence_url": licence_url(p["licence"]), "page": p["page"]}
         shutil.copyfile(photo, out / row["file"])

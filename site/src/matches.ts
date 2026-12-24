@@ -1,8 +1,9 @@
 /** The matches page: the closest drawings beside the part of the wall that was framed, or "Not sure". */
-import { svg } from "./draw";
-import { PATTERNS, esc, photoCredit } from "./html";
+import { svg, view } from "./draw";
+import { PATTERNS, esc, percent, photoCredit } from "./html";
 import { keepAll } from "./offline";
-import { loadPattern, view } from "./pattern";
+import { loadPattern } from "./pattern";
+import { REFUSED, add } from "./saved";
 import type { Answer } from "./recognise";
 import { patternHash } from "./router";
 import type { Sample, Shot } from "./shot";
@@ -13,8 +14,6 @@ const STEP = 5;   // drawings shown at first, and added each time
 export const verdict = (a: Answer): { title: string, text: string } => a.sure
   ? { title: "The closest patterns", text: "Compare them with your wall, and open the one that matches." }
   : { title: "Not sure", text: "No drawing stands out, so this pattern may not be in the library. These are the closest, in case one is right." };
-
-export const percent = (share: number): string => share < .01 ? "under 1%" : `${Math.round(share * 100)}%`;
 
 /** Where the pattern of a sample's label comes among the matches, from 1; 0 when it doesn't. */
 const rank = (s: Sample, m: Match[]): number => m.findIndex(x => s.patterns.includes(x.id)) + 1;
@@ -60,7 +59,14 @@ export function matchesPage(root: HTMLElement, mine: Shot): void {
     </div>
     <details class="nothing"><summary>None of these</summary>
       <p>It may be a pattern the library doesn't have. You can <a href="#/photo">move the corners and try again</a>, or
-        <a href="#/browse">look through all ${PATTERNS}</a>.</p></details>
+        <a href="#/browse">look through all ${PATTERNS}</a>.</p>
+      <form class="keep">
+        <p>Or keep this wall, to look into it later: the part you framed, the date and the five closest patterns. It stays in this browser
+          until you export it or delete it.</p>
+        <label>Where is it? (optional) <input name="place" maxlength="200" autocomplete="off"></label>
+        <button>Save this wall</button>
+        <p class="said" role="status"></p>
+      </form></details>
     <p class="print"></p>`;
   root.querySelector("canvas")!.getContext("2d")!.putImageData(a.crop, 0, 0);
   const list = root.querySelector(".cards")!, last = root.querySelector<HTMLElement>(".more")!;
@@ -83,6 +89,18 @@ export function matchesPage(root: HTMLElement, mine: Shot): void {
     await Promise.all(cards.map(c => fill(c.li, c.m)));
   };
   last.querySelector("button")!.addEventListener("click", () => void more());
+
+  const keep = root.querySelector<HTMLFormElement>(".keep")!, said = keep.querySelector<HTMLElement>(".said")!, save = keep.querySelector("button")!;
+  keep.addEventListener("submit", async e => {
+    e.preventDefault();
+    save.disabled = true; said.className = "said"; said.textContent = "Saving…";
+    try {
+      const photo = await new Promise<Blob>((done, fail) => root.querySelector("canvas")!.toBlob(b => b ? done(b) : fail(new Error(REFUSED)), "image/jpeg", .9));
+      const place = keep.querySelector("input")!, credit = sample && (({ place, author, licence, licence_url, page }) => ({ place, author, licence, licence_url, page }))(sample);
+      await add({ date: new Date().toISOString(), place: place.value.trim(), photo, sure: a.sure, matches: a.matches.slice(0, 5), credit });
+      place.disabled = true; save.textContent = "Saved"; said.innerHTML = `It's in this browser. <a href="#/saved">See your saved walls</a>`;
+    } catch (err) { save.disabled = false; said.className = "said error"; said.textContent = err instanceof Error ? err.message : String(err); }
+  });
 
   void more().then(painted).then(() => {
     mine.ms = performance.now() - mine.asked;

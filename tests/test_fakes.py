@@ -9,6 +9,8 @@ import torch
 from khatem import catalogue, fakes, maps, tiles
 from khatem.fakes import EFFECTS, Fakes
 
+pytestmark = pytest.mark.catalogue
+
 PLAN1 = Path(__file__).parent / "fixtures" / "fakes_plan1.npy"
 
 

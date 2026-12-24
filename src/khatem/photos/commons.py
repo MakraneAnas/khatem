@@ -233,6 +233,17 @@ def download(out: Path) -> int:
     return fetched
 
 
+def download_or_stop(out: Path) -> int:
+    """download(), with a plain message when Wikimedia asks to slow down."""
+    try:
+        return download(out)
+    except urllib.error.HTTPError as e:
+        if e.code != 429:
+            raise
+        raise SystemExit("Wikimedia asks to slow down (HTTP 429). The files so far are kept: "
+                         "run the same command again later to continue.")
+
+
 def mark(out: Path, failed: dict | None = None):
     """Mark near-duplicates and unusable photos among the files on disk, fetching nothing. A candidate with no
     file is "not downloaded", or the error that stopped its download."""
@@ -279,13 +290,7 @@ def main():
         if a.cmd == "mark":
             mark(out)
         else:
-            try:
-                n = download(out)
-            except urllib.error.HTTPError as e:
-                if e.code != 429:
-                    raise
-                raise SystemExit("Wikimedia asks to slow down (HTTP 429). The files so far are kept: "
-                                 "run download again later to continue.")
+            n = download_or_stop(out)
         rows = _read(out / "candidates.jsonl")
         print(f"fetched {n} files; of {len(rows)} candidates, {sum('duplicate_of' in r for r in rows)} near-duplicates "
               f"and {sum('unusable' in r for r in rows)} unusable")

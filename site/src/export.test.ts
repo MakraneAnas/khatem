@@ -14,3 +14,7 @@ test("too many tiles is refused, with the count", () => {
 test("a drawing that doesn't repeat is fitted, not repeated", () => {
   expect(exportSvg({ ...unit, kind: "drawn", cell: [] }, { widthMm: 300, heightMm: 200, cellMm: 50 }).match(/<polygon/g)).toHaveLength(1);
 });
+test("the file has the colours you chose", () => {
+  const s = exportSvg({ ...unit, groups: ["#123456"], ground: "#ff0000" }, { widthMm: 100, heightMm: 100, cellMm: 50 });
+  expect(s).toContain('fill="#123456"'); expect(s).toContain('fill="#ff0000"');
+});

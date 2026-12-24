@@ -11,6 +11,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torchvision
 
+from khatem.library import CREDIT
+
 
 class Net(nn.Module):
     def __init__(self, n: int, pretrained: bool = True):
@@ -30,11 +32,11 @@ class Net(nn.Module):
 
 
 def save(net: Net, ids: list[str], path: Path) -> None:
-    """Write {"net": the state dict on the processor, "ids": ids} to a temporary file, then rename it."""
+    """Write {"net": the state dict on the processor, "ids": ids, "credit": whose drawings it learned} to a temporary file, then rename it."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
-    torch.save(dict(net={k: v.cpu() for k, v in net.state_dict().items()}, ids=list(ids)), tmp)
+    torch.save(dict(net={k: v.cpu() for k, v in net.state_dict().items()}, ids=list(ids), credit=CREDIT), tmp)
     os.replace(tmp, path)
 
 

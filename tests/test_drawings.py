@@ -3,6 +3,8 @@ import pytest
 
 from khatem import catalogue, tiles, views
 
+pytestmark = pytest.mark.catalogue
+
 
 def test_reads_owen_jones_plate_ix_8():
     polys, _ = tiles.read_pdf(catalogue.drawing("data5/J09A"))

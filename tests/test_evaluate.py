@@ -34,6 +34,8 @@ def test_test_photos_need_a_milestone():
         evaluate.run("research/model/ident.pt", "test")
 
 @pytest.mark.gpu
+@pytest.mark.catalogue
+@pytest.mark.network
 def test_a_validation_run_then_a_milestone_run(tmp_path, monkeypatch):
     monkeypatch.setattr(paths, "PHOTOS", tmp_path / "photos"); monkeypatch.setattr(paths, "RUNS", tmp_path / "runs")
     (tmp_path / "photos/raw").mkdir(parents=True)

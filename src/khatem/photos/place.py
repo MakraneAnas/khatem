@@ -60,6 +60,14 @@ def words(text: str) -> list[str]:
     return [_ALIAS.get(w, w) for w in _raw(text)]
 
 
+def names(building: str, text: str) -> bool:
+    """Whether a catalogue text names this very building: by its own name and its city, or by the kind of building and
+    the city when it has no name of its own ("Royal Palace, Fez")."""
+    b = set(words(building)) - _COMMON
+    own = b - _BUILDING - set(_PLACE) - set(_COUNTRY)
+    return (b - _BUILDING if own else b) <= set(words(text))
+
+
 class Places:
     """The library read once: each pattern's regions, the places its title names, and its building parts."""
 

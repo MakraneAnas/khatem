@@ -1,6 +1,6 @@
 # generated: training maps, photos, library renders, runs and the environment
-data/
-runs/
+/data/
+/runs/
 .venv/
 __pycache__/
 *.egg-info/
@@ -24,3 +24,6 @@ site/public/library/
 # the network for the phone and the sample photos, built by python -m khatem.phone
 site/public/model/
 site/public/samples/
+
+# the video, made by tools/video/record.mjs; it is with the release files
+site/public/video/

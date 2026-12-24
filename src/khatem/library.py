@@ -21,11 +21,16 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from scipy.spatial import cKDTree
 
 from khatem import catalogue, cells, paths, records, tiles
 
 CREDIT = "Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0"
 PAGE = "https://tilingsearch.mit.edu/HTML/{}.html"
+LICENCE = "https://creativecommons.org/licenses/by-nc-sa/2.0/"
+# In these, the repeat, or the longest side of a drawing without one, is 1
+SAME = .002    # two tiles whose corners all lie this close are one
+SPECK = 2e-5   # the area below which a loop, where a tile crosses itself, is only two tips that overlap by a hair
 
 
 def render(polys, size: int) -> np.ndarray:
@@ -87,6 +92,39 @@ def hexcolour(c) -> str:
     return "#" + "".join(f"{int(round(min(max(float(v), 0), 1) * 255)):02x}" for v in c)
 
 
+def apart(q: list) -> list[list]:
+    """A tile that crosses itself, cut there into tiles that don't: two halves that meet at their tips are two pieces to
+    cut. A ring, whose hole touches its edge at a corner, crosses nothing and stays whole."""
+    turn = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    n = len(q)
+    for i in range(n):
+        a, b = q[i], q[(i + 1) % n]
+        for j in range(i + 2, n - (i == 0)):
+            c, d = q[j], q[(j + 1) % n]
+            s, t = turn(a, b, c), turn(a, b, d)
+            if s * t < 0 and turn(c, d, a) * turn(c, d, b) < 0:
+                x = [round(v + s / (s - t) * (w - v), 4) for v, w in zip(c, d)]
+                loops = [*apart([x, *q[i + 1:j + 1]]), *apart([x, *q[j + 1:], *q[:i + 1]])]
+                return [p if tiles.area(p) > 0 else p[::-1] for p in loops if abs(tiles.area(p)) > SPECK]
+    return [q]
+
+
+def once(shapes: list[tuple[str, list]], cell: list) -> list[tuple[str, list]]:
+    """The (colour, corners) without those that a later one covers exactly, in place or, in a cell, a repeat further.
+    Some drawings are painted twice, so a laser would cut those tiles twice."""
+    P = [np.array(q, float) for _, q in shapes]
+    C = np.array([p.mean(0) for p in P])
+    if cell:
+        C = np.linalg.solve(np.array(cell, float).T, C.T).T % 1
+        C[C >= 1] = 0   # what % makes of a number just under 0
+    hidden = set()
+    for i, j in cKDTree(C, boxsize=1 if cell else None).query_pairs(SAME):
+        a, b = (P[k] - P[k].mean(0) for k in (i, j))
+        if len(a) == len(b) and cKDTree(b).query(a)[0].max() < SAME:
+            hidden.add(min(i, j))
+    return [s for i, s in enumerate(shapes) if i not in hidden]
+
+
 def _file(pid: str, polys: list, lat: dict) -> dict:
     """The pattern file, y pointing down as in SVG. For "repeats" the tiles are the cell's, its corner at the origin
     and |a| = 1; otherwise the whole drawing, its longest side 1 and its top left at the origin."""
@@ -102,13 +140,11 @@ def _file(pid: str, polys: list, lat: dict) -> dict:
         x0, y0, x1, y1 = cells.box_of(polys); size = max(x1 - x0, y1 - y0)
         shapes, cell = polys, []
         move = lambda p: np.column_stack([(p[:, 0] - x0) / size, (y1 - p[:, 1]) / size])
-    colours, out = {}, []
-    for c, p in shapes:
-        q = tiles.clean([tuple(v) for v in move(np.asarray(p, float))], 1.0)
-        if q is None:
-            continue
-        g = colours.setdefault(hexcolour(c), len(colours))
-        out.append({"g": g, "pts": [[round(float(x), 4), round(float(y), 4)] for x, y in q]})
+    cleaned = ((hexcolour(c), tiles.clean([tuple(v) for v in move(np.asarray(p, float))], 1.0)) for c, p in shapes)
+    whole = [(c, [[round(float(x), 4), round(float(y), 4)] for x, y in q]) for c, q in cleaned if q is not None]
+    kept = once([(c, part) for c, q in whole for part in apart(q)], cell)
+    colours = {}
+    out = [{"g": colours.setdefault(c, len(colours)), "pts": q} for c, q in kept]
     return {"id": pid, "title": r["title"], "page": PAGE.format(pid), "symmetry": r["group"],
             "stars": sorted({int(n) for n, _ in json.loads(r["stars"] or "[]")}), "regions": groups[pid]["g"],
             "kind": lat["kind"], "cell": cell, "groups": list(colours), "tiles": out, "records": records.records(pid),
@@ -143,7 +179,7 @@ def pack(out: Path) -> int:
 
 
 def build_site(ids: list[str], out: Path, lattices: dict | None = None) -> dict:
-    """Write the site's data into `out`: index.json, p/<id>.json, thumbs/<id>.webp (192 px), map.json and the pack.
+    """Write the site's data into `out`: index.json, p/<id>.json, thumbs/<id>.webp (192 px), map.json, CREDIT.txt and the pack.
     `lattices` maps ids to cells.find's answers (data/library/cells.json); missing ones are measured.
     Returns the counts: patterns, each kind, records, and records on the map."""
     out = Path(out)
@@ -161,6 +197,10 @@ def build_site(ids: list[str], out: Path, lattices: dict | None = None) -> dict:
         counts.update({"patterns": 1, p["kind"]: 1, "records": len(p["records"]), "on_map": sum(x["at"] is not None for x in p["records"])})
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "map.json").write_text(json.dumps({"land": atlas()["land"]}, separators=(",", ":")), encoding="utf-8")
+    (out / "CREDIT.txt").write_text(
+        f"The drawings, their thumbnails and their records in this folder come from the {CREDIT}.\n{LICENCE}\n"
+        "No commercial use. Share alike. Changed here: read from the catalogue's files, cut down to one repeat where the\n"
+        "drawing repeats, rounded to 4 decimals, tiles drawn twice kept once, tiles that cross themselves cut there.\n", encoding="utf-8")
     pack(out)
     return dict(counts)
 

@@ -1,9 +1,8 @@
 /** The browse page: filters, the count, and the grid of thumbnails. */
 import { facets, filterIndex, loadIndex, type Filter } from "./data";
-import { svg } from "./draw";
+import { svg, view } from "./draw";
 import { LIBRARY, count, esc } from "./html";
 import { kept } from "./offline";
-import { view } from "./pattern";
 import { patternHash } from "./router";
 
 const options = (values: [string | number, number][], name: (v: string | number) => string): string =>

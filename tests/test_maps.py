@@ -1,8 +1,11 @@
 import json
 
 import numpy as np
+import pytest
 
 from khatem import maps
+
+pytestmark = pytest.mark.catalogue
 
 
 def test_maps_for_two_drawings(tmp_path):

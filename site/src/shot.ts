@@ -6,6 +6,9 @@ import type { Answer } from "./recognise";
 export type Sample = { file: string, thumb: string, place: string, corners: Corner[], patterns: string[],
   author: string, licence: string, licence_url: string, page: string };
 
+/** What a photo by someone else is shown with. */
+export type Credit = Pick<Sample, "place" | "author" | "licence" | "licence_url" | "page">;
+
 /** A photo, its address for the page, its upright size as Khatem keeps it, the frame, and what was found. `asked` is when
  * [ Find ] was pressed, and `ms` how long it took from there to the drawings on screen (0 until then). */
 export type Shot = { url: string, photo: Blob, w: number, h: number, corners: Corner[], answer: Answer | null,

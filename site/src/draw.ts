@@ -12,6 +12,7 @@ export type Rec = {
 export type Pattern = {
   id: string, title: string, page: string, symmetry: string, stars: number[], regions: string[], kind: Kind,
   cell: Point[], groups: string[], tiles: Tile[], records: Rec[], credit: string,
+  ground?: string,   // the background's colour, once someone chose one: the library's files have none
 };
 export type Box = { w: number, h: number };
 
@@ -24,7 +25,7 @@ export function bounds(tiles: Tile[]): [number, number, number, number] {
   return x0 <= x1 ? [x0, y0, x1, y1] : [0, 0, 0, 0];
 }
 
-const repeats = (p: Pattern): boolean => p.kind === "repeats" && p.cell.length === 2;
+export const repeats = (p: Pattern): boolean => p.kind === "repeats" && p.cell.length === 2;
 
 /** The open range of whole numbers i with lo < c + i·k < hi, as [first, last]; k = 0 keeps all or none. */
 function range(c: number, k: number, lo: number, hi: number): [number, number] {
@@ -76,6 +77,23 @@ export function placed(p: Pattern, box: Box, cell: number): Tile[] {
   return out;
 }
 
+/** At most about this many tiles in the page's frame, so a cell of thousands of tiles still draws quickly. */
+const VIEW_TILES = 20000;
+
+/** The frame and the cell size: a few repeats across for a pattern that repeats; a drawing fitted with a margin. The
+ * page's own frame, or one of `w` by `h` with that many repeats across and at most about that many tiles. */
+export function view(p: Pattern, o?: { w: number, h: number, across: number, tiles: number }): { box: Box, cell: number } {
+  const { w, across, tiles } = o ?? { w: 1200, across: 3.5, tiles: VIEW_TILES }, margin = w / 30;
+  if (repeats(p)) {
+    const [a, b] = p.cell, area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1, h = o?.h ?? 600;
+    const cell = Math.max(w / (across * Math.max(1, Math.hypot(b[0], b[1]))), Math.sqrt(p.tiles.length * w * h / (tiles * area)));
+    return { box: { w, h }, cell };
+  }
+  const [x0, y0, x1, y1] = bounds(p.tiles), dw = Math.max(x1 - x0, 1e-9), dh = Math.max(y1 - y0, 1e-9);
+  const h = o?.h ?? Math.round(Math.min(1000, Math.max(360, w * dh / dw)));
+  return { box: { w, h }, cell: Math.min((w - margin) / dw, (h - margin) / dh) * Math.max(dw, dh) };
+}
+
 const num = (v: number): string => String(Math.round(v * 100) / 100);
 
 /** Black lines on a light one-colour drawing, white on a dark one, as the thumbnails have them. */
@@ -84,28 +102,45 @@ function lineColour(hex: string): string {
   return (v[0] + v[1] + v[2]) / 3 > 0.5 ? "#000000" : "#ffffff";
 }
 
+/** A group's fill, and its lines: thin and of the same colour, so that no gap shows between two tiles, or black or white
+ * in a drawing of one colour, which would otherwise be one blot. */
+function inks(p: Pattern, g: number): [string, string] {
+  const fill = p.groups[g] ?? "#888888";
+  return [fill, p.groups.length === 1 ? lineColour(fill) : fill];
+}
+
+/** Gives a drawing already on the page the pattern's colours. */
+export function paint(drawing: Element, p: Pattern): void {
+  for (const e of drawing.querySelectorAll("[data-g]")) {
+    const g = e.getAttribute("data-g")!;
+    if (g === "ground") { if (p.ground) e.setAttribute("fill", p.ground); continue; }
+    const [fill, stroke] = inks(p, Number(g));
+    e.setAttribute("fill", fill); e.setAttribute("stroke", stroke);
+  }
+}
+
 let clips = 0;
 
 /**
  * The <svg> of the tiles in the box, clipped to it. `unit` is appended to width and height ("mm" for an export),
- * `head` goes first inside (an export's title and description). Tiles of one colour in a row share a <g>.
+ * `head` goes first inside (an export's title and description). Tiles of one colour in a row share a <g>, which says
+ * which of the pattern's colours it is.
  */
 export function svg(p: Pattern, box: Box, cell: number, o: { unit?: string, head?: string } = {}): string {
-  const line = p.groups.length === 1 ? lineColour(p.groups[0]) : null;
-  const width = cell / (repeats(p) ? 250 : 900) * (line ? 1 : 0.4);
-  const parts: string[] = [];
+  const width = cell / (repeats(p) ? 250 : 900) * (p.groups.length === 1 ? 1 : 0.4), w = num(box.w), h = num(box.h);
+  const parts: string[] = p.ground ? [`<rect data-g="ground" width="${w}" height="${h}" fill="${p.ground}"/>`] : [];
   let run = -1;
   for (const t of placed(p, box, cell)) {
     if (t.g !== run) {
       if (run >= 0) parts.push("</g>");
       run = t.g;
-      const fill = p.groups[t.g] ?? "#888888";
-      parts.push(`<g fill="${fill}" stroke="${line ?? fill}">`);
+      const [fill, stroke] = inks(p, t.g);
+      parts.push(`<g data-g="${t.g}" fill="${fill}" stroke="${stroke}">`);
     }
     parts.push(`<polygon points="${t.pts.map(([x, y]) => num(x) + "," + num(y)).join(" ")}"/>`);
   }
   if (run >= 0) parts.push("</g>");
-  const id = `frame${++clips}`, w = num(box.w), h = num(box.h), u = o.unit ?? "";
+  const id = `frame${++clips}`, u = o.unit ?? "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}${u}" height="${h}${u}" viewBox="0 0 ${w} ${h}">` +
     (o.head ?? "") + `<defs><clipPath id="${id}"><rect width="${w}" height="${h}"/></clipPath></defs>` +
     `<g clip-path="url(#${id})" stroke-width="${num(Math.max(width, 0.01))}" stroke-linejoin="round">${parts.join("")}</g></svg>`;

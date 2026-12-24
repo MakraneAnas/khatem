@@ -4,20 +4,24 @@ import "./style.css";
 import { browsePage } from "./browse";
 import { framingPage } from "./framing";
 import { homePage } from "./home";
+import { howPage } from "./how";
 import { CREDIT, LICENCE, esc } from "./html";
 import { matchesPage, verdict } from "./matches";
 import { isolate, ready } from "./offline";
 import { patternPage } from "./pattern";
 import { Recogniser, type Answer } from "./recognise";
 import { arrive, hashOf, route, type Route } from "./router";
+import { savedPage } from "./saved";
 import { shot, start, type Sample, type Shot } from "./shot";
 
 type Page = Route["page"];
-const PAGES: Page[] = ["home", "browse", "photo", "matches", "pattern"];
+const PAGES: Page[] = ["home", "browse", "photo", "matches", "pattern", "saved", "how"];
+const MENU: [Page, string][] = [["browse", "Browse"], ["saved", "Saved"], ["how", "How well it works"]];
 
 document.getElementById("app")!.innerHTML = `
   <header class="top"><a class="name" href="#/">Khatem</a>
-    <span class="tag">Geometric patterns of the Mediterranean world, from the Tiling Database</span></header>
+    <span class="tag">Geometric patterns of the Mediterranean world, from the Tiling Database</span>
+    <nav class="menu" aria-label="Pages">${MENU.map(([p, name]) => `<a href="#/${p}">${name}</a>`).join("")}</nav></header>
   <main>${PAGES.map(p => `<section id="${p}" hidden></section>`).join("")}</main>
   <footer class="credit">Drawings and records: ${esc(CREDIT.replace(", CC BY-NC-SA 2.0", ""))},
     <a href="${LICENCE}" rel="license">CC BY-NC-SA 2.0</a>. No commercial use. Share alike.</footer>`;
@@ -27,7 +31,7 @@ let on: Page | null = null, visit = 0, recogniser: Recogniser | undefined, frame
 const left = new Map<Page, number>();   // how far down each page was when it was left
 const filled = new Set<Page>();
 
-/** Home and browse are filled once and kept, so coming back finds them as they were. */
+/** Home, browse and how are filled once and kept, so coming back finds them as they were. */
 async function once(p: Page, fill: (root: HTMLElement) => Promise<void>): Promise<void> {
   if (filled.has(p)) return;
   filled.add(p);
@@ -35,8 +39,10 @@ async function once(p: Page, fill: (root: HTMLElement) => Promise<void>): Promis
 }
 
 async function draw(r: Route, before: Page | null, current: () => boolean): Promise<void> {
-  if (r.page === "home") { document.title = "Khatem"; return once("home", async root => homePage(root, open)); }
+  if (r.page === "home") { document.title = "Khatem: which pattern is this?"; return once("home", async root => homePage(root, open)); }
   if (r.page === "browse") { document.title = "All patterns: Khatem"; return once("browse", browsePage); }
+  if (r.page === "how") { document.title = "How well it works: Khatem"; return once("how", howPage); }
+  if (r.page === "saved") { document.title = "Saved walls: Khatem"; return savedPage(box("saved")); }
   if (r.page === "pattern") return patternPage(box("pattern"), r.id, current, before === "matches");
   const now = shot.now!;
   if (r.page === "photo") {
@@ -69,6 +75,7 @@ async function show(): Promise<void> {
   on = r.page;
   document.documentElement.dataset.page = on;
   for (const p of PAGES) box(p).hidden = p !== on;
+  for (const a of document.querySelectorAll(".menu a")) a.setAttribute("aria-current", a.getAttribute("href") === `#/${on}` ? "page" : "false");
   scrollTo(0, 0);
   try { await draw(r, before, current); } catch (e) {
     if (current()) box(r.page).innerHTML = `<p class="error">${esc(e instanceof Error ? e.message : String(e))}</p>`;
