@@ -1,0 +1,4 @@
+The drawings, their thumbnails and their records in this folder come from the Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan Documentation Center, CC BY-NC-SA 2.0.
+https://creativecommons.org/licenses/by-nc-sa/2.0/
+No commercial use. Share alike. Changed here: read from the catalogue's files, cut down to one repeat where the
+drawing repeats, rounded to 4 decimals, tiles drawn twice kept once, tiles that cross themselves cut there.

@@ -1,0 +1,8 @@
+The pictures in this folder.
+
+Real photos: from Wikimedia Commons, cropped, straightened and made smaller. results.json gives each one's author,
+licence and page. Each picture keeps its photo's licence.
+
+Fake photos: made by Khatem from drawings of the Tiling Database, Brian Wichmann, MIT Libraries and Aga Khan
+Documentation Center, https://tilingsearch.mit.edu/, and shared like them under CC BY-NC-SA 2.0,
+https://creativecommons.org/licenses/by-nc-sa/2.0/
